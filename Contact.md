@@ -187,11 +187,12 @@ This ensures:
 - **Monthly**: Economic discussion (Discord)
 - **Quarterly**: Major updates and releases
 
-### Special Events (Planned)
-- **Testnet Launch Party** (Q1 2025)
-- **Mainnet Launch Celebration** (Q3 2025)
-- **First Billion Users Milestone** (TBD)
-- **Annual O Summit** (TBD)
+### Special Events
+Community events will be announced as the project develops:
+- Development milestones
+- Community gatherings
+- Educational sessions
+- Partnership announcements
 
 ## 📱 Social Media
 
@@ -237,14 +238,14 @@ This ensures:
 - **Inclusivity**: Accessible to everyone
 - **Privacy**: Protect user data
 
-## 💡 Vision for 2030
+## 💡 Vision
 
-By 2030, we envision:
-- 5 billion active users
+Our long-term vision:
+- Billions of active users globally
 - 142 stable O currencies
 - Universal basic income for all participants
-- $50+ trillion in climate restoration funding
-- Reversed mass immigration
+- Unlimited debt-free climate restoration funding
+- Reversed mass immigration through economic stability
 - Thriving local economies worldwide
 - Clean air, water, and soil globally
 

@@ -394,22 +394,19 @@ Or see [Security](Security) for responsible disclosure policy.
 
 ### What's next for O Blockchain?
 
-See our [Roadmap](Home#project-timeline):
-- Q1 2025: Testnet launch
-- Q2 2025: Security audits
-- Q3 2025: Mainnet launch
-- 2025-2030: Global adoption
+The project is actively under development. We're focusing on:
+- Core system stability and security
+- Comprehensive testing
+- Community building
+- Documentation improvements
 
 ### Will there be mobile apps?
 
-Yes! Planned for Q3 2025:
-- iOS app
-- Android app
-- Web interface
+Mobile applications (iOS and Android) are being considered for future development to make O Blockchain accessible to everyone.
 
 ### Will there be a Lightning Network?
 
-Yes, Lightning integration is planned for Layer 2 scaling. See [Lightning Layer 2 Feasibility](Lightning-Layer2-Feasibility) for technical analysis.
+Lightning Network integration is being explored for Layer 2 scaling. See [Lightning Layer 2 Feasibility](Lightning-Layer2-Feasibility) for technical analysis.
 
 ### How can I stay updated?
 

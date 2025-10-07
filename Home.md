@@ -152,15 +152,6 @@ We welcome contributions!
 
 See [Contributing Guide](Contributing) for details.
 
-## 📅 Project Timeline
-
-- **Phase 1**: Core Development ✅ (Complete)
-- **Phase 2**: Testing & Documentation ✅ (Complete)
-- **Phase 3**: Testnet Launch 🔄 (Current)
-- **Phase 4**: Security Audits (Q2 2025)
-- **Phase 5**: Mainnet Launch (Q3 2025)
-- **Phase 6**: Global Adoption (2025-2030)
-
 ## ❓ Quick FAQ
 
 **Q: How is 1 O = 1 liter of water price maintained?**  
