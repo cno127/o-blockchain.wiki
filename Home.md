@@ -76,11 +76,12 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 - Privacy-preserving verification
 - Decentralized trust network
 
-### 4. Universal Basic Income
-- Same purchasing power for everyone
-- Paid in birth country's O currency
+### 4. Universal Basic Income (Long-term Vision)
+- Designed to enable UBI in the future
+- Proposal: Same purchasing power for everyone
+- Would be paid in birth country's O currency
 - No inflation (based on stable water price)
-- Unlimited supply without debt
+- Note: UBI implementation requires significant development and governance
 
 ### 5. Climate Restoration
 - Generate unlimited O for environmental projects
@@ -160,8 +161,8 @@ A: Users measure bottled water prices globally. Stabilization mining creates eco
 **Q: Why 142 currencies instead of one?**  
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.
 
-**Q: How does UBI work?**  
-A: Everyone receives 420 O per month in their birth country's currency. Same purchasing power globally because all O currencies equal 1L of water.
+**Q: What about Universal Basic Income?**  
+A: UBI is a long-term vision. The proposal is 420 O per month in each person's birth currency, providing equal purchasing power globally. However, UBI implementation requires significant development, testing, and governance mechanisms that are not yet in place.
 
 **Q: Is this inflationary?**  
 A: No. Value is tied to water price (constant basic need), not scarcity. Can generate unlimited supply without devaluation.

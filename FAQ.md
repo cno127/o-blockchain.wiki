@@ -85,37 +85,55 @@ Your identity is verified through social connections, not personal information.
 
 No. Unlike fiat currencies, O's value is tied to water price (a constant basic need), not scarcity. We can generate unlimited supply without devaluation because the reference point (water price) remains stable.
 
-### How does Universal Basic Income work?
+### How would Universal Basic Income work?
 
-Everyone receives 420 O per month in their birth country's currency. Since all O currencies equal 1 liter of water globally, everyone gets the same purchasing power regardless of location.
+**Note: UBI is a long-term vision and is not currently implemented.**
 
-### Why 420 O per month?
+The proposal is that everyone would receive 420 O per month in their birth country's currency. Since all O currencies equal 1 liter of water price globally, this would provide the same purchasing power regardless of location.
 
-Based on average water price of ~$1.50/liter, 420 O ≈ $630 USD/month, which is:
+However, implementing UBI requires:
+- Robust identity verification at global scale
+- Governance mechanisms for distribution
+- Economic testing and modeling
+- Community consensus on implementation
+- Significant additional development and testing
+
+UBI is a goal the system is designed to eventually support, not a current feature.
+
+### Why 420 O per month in the proposal?
+
+This is a proposed amount based on economic analysis:
+- Based on average water price of ~$1.50/liter, 420 O ≈ $630 USD/month
 - 7x the cost of basic meals (water cost × 7)
-- Enough to cover basic needs in most countries
-- Adjusted locally through currency-specific O
+- Estimated to cover basic needs in most countries
+- Would be adjusted locally through currency-specific O
+
+**Important**: This is a proposal for future implementation, not a current feature. The actual UBI amount, if implemented, would be determined through community governance and economic modeling.
 
 ### Won't UBI cause inflation?
 
-Not in the O system because:
-- Value is tied to water (constant)
+If UBI were implemented in the O system, it theoretically wouldn't cause inflation because:
+- Value is tied to water price (constant)
 - Supply adjusts dynamically
 - No debt creation
 - Self-stabilizing mechanism
 
-Traditional UBI in fiat currency causes inflation because fiat has no real anchor. O has water as its anchor.
+Traditional UBI in fiat currency causes inflation because fiat has no real anchor. O has water price as its anchor.
 
-### How does this stop immigration?
+**Note**: This is theoretical. Actual UBI implementation would require extensive economic testing and modeling before deployment.
 
-By providing:
-- Economic stability everywhere
-- Equal purchasing power globally
-- Local opportunities through UBI
-- Trust in local currency
-- No incentive to move for money
+### How could this impact immigration?
 
-See [Immigration Impact](Immigration-Impact) for full analysis.
+If UBI were implemented, it could potentially:
+- Provide economic stability everywhere
+- Offer equal purchasing power globally
+- Create local opportunities
+- Build trust in local currencies
+- Reduce economic incentive to migrate
+
+See [Immigration Impact](Immigration-Impact) for full analysis of this long-term vision.
+
+**Note**: These are potential future benefits if UBI is successfully implemented, not current features.
 
 ### How does this fight climate change?
 
