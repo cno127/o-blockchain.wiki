@@ -1,10 +1,16 @@
 # Frequently Asked Questions (FAQ)
 
+## ⚠️ Important Note
+
+**O Blockchain is currently in early development/prototype stage.** This is not production-ready software. The project is designed for discussion, feedback, and architectural exploration.
+
 ## General Questions
 
 ### What is O Blockchain?
 
-O Blockchain is the world's first water-based stablecoin system built on Bitcoin Core. It provides stable, universal currency for all 8 billion people on Earth through a unique water price calibration mechanism.
+O Blockchain is the world's first water price-based stablecoin system built on Bitcoin Core. It's a prototype that demonstrates how to provide stable, universal currency for all 8 billion people on Earth through a unique water price calibration mechanism.
+
+**Current Status**: Early development - a base for discussion and community feedback, not ready for production deployment.
 
 ### Why is it called "O"?
 

@@ -1,6 +1,17 @@
 # Welcome to O Blockchain Wiki
 
-> The world's first water-based stablecoin with built-in Universal Basic Income
+> The world's first water price-based stablecoin - **Early Development / Prototype**
+
+## ⚠️ Development Status
+
+**This is a prototype for discussion and feedback, not production-ready software.**
+
+The O Blockchain is in early development:
+- 🔬 Architectural exploration and concept demonstration
+- 🎯 Built to gather community input and feedback
+- ⚙️ Code focused on prototyping, not production optimization
+- 🧪 Requires extensive testing and development before production use
+- 📝 All suggestions and contributions welcome!
 
 ## 🌍 What is O Blockchain?
 
