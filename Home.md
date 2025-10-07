@@ -139,6 +139,8 @@ Traditional stablecoins peg to USD (unstable, centralized). O pegs to water pric
 ### 2. Multi-Currency Native Design
 Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity. Each O currency maintains its local water price peg (1 O = 1L water), with exchange rates calculated from water price ratios between countries.
 
+**Important**: O currencies only exchange 1:1 when not attached to specific fiat currencies. This is O_ONLY - a universal O currency used when a national fiat currency disappears. O_ONLY still maintains the water price peg (1 O_ONLY = 1L water through measurement and stabilization) but exchanges 1:1 with all O currencies because it's detached from any specific fiat system. This allows inflation correction through water price monitoring regardless of fiat currency status.
+
 ### 3. Decentralized Measurement System
 Users measure water prices globally, with cryptographic proofs and multiple validators. No central price oracle needed.
 
