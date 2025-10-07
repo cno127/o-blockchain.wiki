@@ -72,7 +72,8 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 ### 1. Water Price-Based Stability
 - 1 O = 1 liter of bottled water price (universal basic need)
 - Water prices measured by actual users in each country
-- Resistant to manipulation (basic necessity pricing)
+- O self-adapts to water price changes in fiat currency
+- Maintains 1:1 ratio with water regardless of fiat price fluctuations
 - Same relative value globally
 
 ### 2. Multi-Currency System
@@ -134,7 +135,7 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 ## 💡 Key Innovations
 
 ### 1. First Water Price-Based Stablecoin
-Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need, impossible to manipulate).
+Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need). Since 1 O always equals 1 liter of water price, O's value in fiat currency self-adapts to maintain this ratio, regardless of water price fluctuations in fiat terms.
 
 ### 2. Multi-Currency Native Design
 Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity while maintaining equal value.

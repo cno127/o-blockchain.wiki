@@ -18,11 +18,11 @@ O Blockchain is the world's first water price-based stablecoin system built on B
 
 ### How is O different from other cryptocurrencies?
 
-- **Stability**: Pegged to water price, not fiat or gold
+- **Stability**: Pegged to water price, not fiat or gold. O self-adapts to maintain 1:1 ratio with water
 - **142 Currencies**: Multiple currencies matching national economies
-- **Universal Basic Income**: Built-in UBI system
+- **Universal Basic Income**: Designed to support UBI (long-term vision)
 - **Unlimited Supply**: Can scale to serve all humanity
-- **Water-Based**: Tied to an actual basic human need
+- **Water Price-Based**: Tied to the price of an actual basic human need
 
 ## Technical Questions
 
@@ -348,11 +348,15 @@ No one! It's fully decentralized:
 
 ### What prevents manipulation?
 
-- Decentralized measurements
-- Multiple validators
-- Statistical significance testing
-- Consensus rules
-- Open source transparency
+The system doesn't prevent water price manipulation in fiat terms. Instead:
+- **O self-adapts**: If water prices change in fiat currency, O's value adjusts to maintain 1 O = 1L water
+- **Decentralized measurements**: Users globally measure actual water prices
+- **Multiple validators**: Each measurement requires validation
+- **Statistical significance**: Outliers are filtered through statistical analysis
+- **Consensus rules**: Blockchain enforces measured rates
+- **Open source transparency**: All code and data is public
+
+The key is that 1 O always equals 1 liter of water price, regardless of what that price is in fiat terms. O's purchasing power self-adapts to maintain this ratio.
 
 ### Can governments ban O Blockchain?
 
