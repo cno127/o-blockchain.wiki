@@ -147,9 +147,10 @@ Users measure water prices globally, with cryptographic proofs and multiple vali
 **Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
 
 The system creates economic incentives to enforce the theoretical exchange rate based on user water price measurements. When actors deviate from the measured water price ratio:
-- Deviators (bad actors) pay penalties
-- Stabilizers (good actors) earn these penalties as rewards
-- The system doesn't auto-correct; it incentivizes all actors to respect the measured rate
+- **New coins are created** and distributed to holders of stable currencies (good actors)
+- This **dilutes** the value held by unstable currency holders (bad actors)
+- Bad actors lose purchasing power through dilution, good actors gain through coin rewards
+- The system doesn't auto-correct; it incentivizes all actors to respect the measured rate through economic consequences
 
 ### 5. Unlimited Supply Without Inflation
 Can generate infinite O because value is tied to water price (constant), not scarcity. Perfect for UBI and climate funding.
@@ -168,7 +169,7 @@ See [Contributing Guide](Contributing) for details.
 ## ❓ Quick FAQ
 
 **Q: How is 1 O = 1 liter of water price maintained?**  
-A: Users measure bottled water prices globally. Stabilization mining creates economic incentives (penalties for deviators, rewards for stabilizers) that force all actors to respect the theoretical rate based on measurements.
+A: Users measure bottled water prices globally. When currency exchange rates deviate from measured water price ratios, new coins are created and distributed to stable currency holders. This dilutes unstable currency holders' value, creating economic pressure to maintain proper rates.
 
 **Q: Why 142 currencies instead of one?**  
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.

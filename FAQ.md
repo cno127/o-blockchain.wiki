@@ -33,9 +33,11 @@ Users around the world measure bottled water prices in their local currency. Our
 **Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
 
 When the exchange rate deviates from the theoretical rate (based on measured water prices):
-- **Deviators (bad actors)** pay penalties for not respecting the measured rate
-- **Stabilizers (good actors)** earn these penalties as rewards
-- The system doesn't automatically correct rates; it creates powerful incentives forcing all actors to respect the water price-based theoretical rate
+- **New coins are created** and distributed to holders of stable currencies (good actors)
+- **Unstable currency holders (bad actors)** are diluted - their share of total supply decreases
+- Bad actors lose purchasing power through dilution
+- Good actors gain purchasing power through new coin rewards
+- The system doesn't automatically correct rates; it creates powerful economic incentives (reward/dilution) forcing all actors to respect the water price-based theoretical rate
 
 ### Why 142 currencies instead of one?
 
@@ -53,13 +55,14 @@ Stabilization mining is our unique consensus mechanism based on economic incenti
 
 **How it works**:
 1. Users measure water prices globally, establishing theoretical exchange rates
-2. When actors deviate from these measured rates (bad actors):
-   - They pay penalties/fines
-   - These fines become rewards for those who help stabilize (good actors)
-3. The system doesn't auto-correct prices; it creates powerful economic incentives
-4. All actors are forced to respect the theoretical rate based on water price measurements
+2. When currency exchange rates deviate from these measured rates:
+   - **New coins are created** and given to stable currency holders (good actors)
+   - **Unstable currency holders are diluted** - their percentage of total supply shrinks (bad actors lose value)
+3. The redistribution happens through coin creation, not direct penalties or fines
+4. The system doesn't auto-correct prices; it creates powerful economic incentives through reward/dilution
+5. All actors are economically incentivized to respect the theoretical rate based on water price measurements
 
-The more unstable a currency becomes, the higher the penalties for deviators and rewards for stabilizers, creating a self-balancing incentive system.
+The more unstable a currency becomes, the more coins are created for stable holders and the more dilution unstable holders experience, creating a self-balancing incentive system.
 
 ### How does the measurement system work?
 
