@@ -188,50 +188,48 @@ Enhanced UBI: 700 O per month
   → Still affordable globally
 ```
 
-**Global Fairness:**
+**Global Fairness - Equal Purchasing Power:**
 
-**Scenario 1: User in Switzerland (high cost of living)**
-```
-Receives: 420 OCHF per month
-Water price in Switzerland: 1.80 CHF per liter
-Meal price in Switzerland: 12.60 CHF (7× ratio)
-Meals covered: 420 / 12.60 = 33 meals per month
-```
+**Scenario: Comparing Switzerland and India**
 
-**Scenario 2: User in India (low cost of living)**
+**User in Switzerland:**
 ```
-Receives: 420 OINR per month
-Water price in India: 0.60 INR per liter
-Meal price in India: 4.20 INR (7× ratio)
-Meals covered: 420 / 4.20 = 100 meals per month
+Receives: 420 O per month
+This equals: 420 liters of water purchasing power
+Meal price: 7 liters of water (7× water cost ratio)
+Meals covered: 420 / 7 = 60 meals per month
 ```
 
-**Wait, isn't this unfair?**
-
-**NO! This is perfectly fair because:**
+**User in India:**
 ```
-Purchasing power parity is automatically maintained:
+Receives: 420 O per month
+This equals: 420 liters of water purchasing power
+Meal price: 7 liters of water (7× water cost ratio)
+Meals covered: 420 / 7 = 60 meals per month
+```
 
-In Switzerland:
-  - Higher wages, higher prices
-  - 420 O = survival level (33 meals)
-  - User can work for additional income
-  
-In India:
-  - Lower wages, lower prices
-  - 420 O = comfortable level (100 meals)
-  - Reflects local economic reality
-  
+**Key Point: SAME purchasing power everywhere!**
+
+**Why this works:**
+```
+The measurement is in WATER, not fiat currency:
+
 Both users receive:
-  ✅ Same water-equivalent value (420 liters)
-  ✅ Fair UBI for their local economy
-  ✅ Ability to meet basic needs
-  ✅ Dignity and security
+  ✅ Same water-equivalent value (420 liters of water)
+  ✅ Same number of meals (60 meals)
+  ✅ Same purchasing power for basic needs
+  ✅ Equal treatment regardless of location
+
+The fiat price conversion is irrelevant:
+  - In Switzerland: Water costs more CHF, meals cost more CHF
+  - In India: Water costs less INR, meals cost less INR
+  - But both users get 420 O = 420 liters of water worth
+  - Therefore: SAME purchasing power globally
 ```
 
 **The beauty of water calibration:**
 ```
-Water price reflects TRUE cost of living in each region:
+Because everything is measured in water, not fiat:
   - Energy costs
   - Labor costs
   - Infrastructure costs
