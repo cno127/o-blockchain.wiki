@@ -580,7 +580,43 @@ Result:
   ✅ Human right, not privilege
 ```
 
-**Rule 5: Privacy by Default**
+**Rule 5: Proof of Life (End-of-Life Management)**
+```
+Mechanism: Periodic activity verification
+  - Regular "proof of life" challenges (every 3-6 months)
+  - Simple user response required (accept notification, sign transaction)
+  - Social validation through BrightID network
+  - Endorsers confirm user is still active
+  
+Process:
+  1. System sends periodic verification request
+  2. User responds within 30-day window
+  3. If no response → Social verification triggered
+  4. BrightID network checks with endorsers
+  5. If confirmed deceased → Account gracefully closed
+  6. UBI payments cease → Funds redistributed to active users
+  
+Benefits:
+  ✅ Prevents fraud (no UBI to deceased persons)
+  ✅ Respectful (no surveillance, just periodic check-in)
+  ✅ Privacy-preserving (no death certificates required)
+  ✅ Community-verified (social network validation)
+  ✅ Fail-safe (multiple validation layers)
+  
+Grace periods:
+  - First missed response: 30-day extension + social check
+  - Extended absence: Additional 60-day verification period
+  - Confirmed death: Immediate account closure
+  - False positive: Easy reactivation by user
+  
+Result:
+  ✅ Fair to living users (no fraud)
+  ✅ Dignified process (no bureaucracy)
+  ✅ System integrity maintained
+  ✅ Prevents resource waste
+```
+
+**Rule 6: Privacy by Default**
 ```
 O Blockchain design:
   ✅ Pseudonymous transactions
