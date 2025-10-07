@@ -51,7 +51,7 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 - **Currencies**: 142 O currencies (one per national currency)
 - **Countries**: 195+ countries and territories covered
 - **Target Users**: 8 billion people (all of humanity)
-- **UBI Proposal**: 420 O per month (basic needs coverage)
+- **UBI Proposal**: To be determined by community governance (basic needs coverage)
 - **Consensus**: Hybrid PoW (33%) / PoB (67%)
 - **Block Time**: 10 minutes (Bitcoin Core)
 - **Inflation**: Dynamic based on currency stability needs
@@ -162,7 +162,7 @@ A: Users measure bottled water prices globally. Stabilization mining creates eco
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.
 
 **Q: What about Universal Basic Income?**  
-A: UBI is a long-term vision. The proposal is 420 O per month in each person's birth currency, providing equal purchasing power globally. However, UBI implementation requires significant development, testing, and governance mechanisms that are not yet in place.
+A: UBI is a long-term vision. If implemented, everyone would receive a monthly amount in their birth currency, providing equal purchasing power globally. The specific amount would be determined by community governance based on economic analysis. UBI implementation requires significant development, testing, and governance mechanisms that are not yet in place.
 
 **Q: Is this inflationary?**  
 A: No. Value is tied to water price (constant basic need), not scarcity. Can generate unlimited supply without devaluation.

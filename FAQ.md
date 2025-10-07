@@ -89,26 +89,40 @@ No. Unlike fiat currencies, O's value is tied to water price (a constant basic n
 
 **Note: UBI is a long-term vision and is not currently implemented.**
 
-The proposal is that everyone would receive 420 O per month in their birth country's currency. Since all O currencies equal 1 liter of water price globally, this would provide the same purchasing power regardless of location.
+If implemented, everyone would receive a monthly amount in their birth country's currency. Since all O currencies equal 1 liter of water price globally, this would provide the same purchasing power regardless of location.
 
-However, implementing UBI requires:
+**The specific UBI amount would be determined by community governance**, not predetermined by developers. The community would decide based on:
+- Economic analysis and modeling
+- Cost of basic needs globally
+- Sustainability considerations
+- Democratic consensus
+
+Implementing UBI requires:
 - Robust identity verification at global scale
-- Governance mechanisms for distribution
+- Governance mechanisms for distribution and decision-making
 - Economic testing and modeling
-- Community consensus on implementation
+- Community consensus on both implementation and amount
 - Significant additional development and testing
 
 UBI is a goal the system is designed to eventually support, not a current feature.
 
-### Why 420 O per month in the proposal?
+### How would the UBI amount be determined?
 
-This is a proposed amount based on economic analysis:
-- Based on average water price of ~$1.50/liter, 420 O ≈ $630 USD/month
-- 7x the cost of basic meals (water cost × 7)
-- Estimated to cover basic needs in most countries
-- Would be adjusted locally through currency-specific O
+The UBI amount is **not predetermined**. It would be decided by the global community through democratic governance.
 
-**Important**: This is a proposal for future implementation, not a current feature. The actual UBI amount, if implemented, would be determined through community governance and economic modeling.
+Factors the community might consider:
+- Cost of basic needs (food, shelter, water, healthcare)
+- Regional economic differences (already reflected in currency-specific O)
+- Economic sustainability and modeling
+- Input from economists, policymakers, and citizens
+- Real-world testing and adjustment
+
+Example considerations that have been discussed:
+- Some suggest amounts equivalent to $400-700 USD/month in purchasing power
+- Others propose tying it to multiples of water cost (e.g., 7x for basic meals)
+- Final decision would emerge from community consensus
+
+**Important**: Any UBI implementation would be a community decision through governance mechanisms, not imposed by developers.
 
 ### Won't UBI cause inflation?
 
