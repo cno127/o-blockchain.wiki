@@ -26,18 +26,27 @@ O Blockchain is the world's first water price-based stablecoin system built on B
 
 ## Technical Questions
 
-### How is 1 O = 1 liter of water price maintained?
+### How are exchange rates maintained between O currencies?
 
-Users around the world measure bottled water prices in their local currency. Our stabilization mining system creates economic incentives to maintain this ratio:
+Users around the world measure bottled water prices in their local currency. Exchange rates are calculated from water price ratios:
+
+**Exchange Rate Formula:**
+```
+If water in USA = $1.50/liter (O_USD)
+And water in Europe = €1.20/liter (O_EUR)
+Then theoretical exchange rate: 1 O_USD = 1.25 O_EUR (1.50 / 1.20)
+```
 
 **Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
 
-When the exchange rate deviates from the theoretical rate (based on measured water prices):
+When the market exchange rate deviates from the theoretical rate (based on measured water prices):
 - **New coins are created** and distributed to holders of stable currencies (good actors)
 - **Unstable currency holders (bad actors)** are diluted - their share of total supply decreases
 - Bad actors lose purchasing power through dilution
 - Good actors gain purchasing power through new coin rewards
 - The system doesn't automatically correct rates; it creates powerful economic incentives (reward/dilution) forcing all actors to respect the water price-based theoretical rate
+
+**Note**: O_ONLY is a special universal currency that exchanges 1:1 with all O currencies (used when a national currency disappears).
 
 ### Why 142 currencies instead of one?
 

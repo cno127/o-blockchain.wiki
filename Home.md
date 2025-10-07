@@ -72,9 +72,9 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 ### 1. Water Price-Based Stability
 - 1 O = 1 liter of bottled water price (universal basic need)
 - Water prices measured by actual users in each country
-- O self-adapts to water price changes in fiat currency
-- Maintains 1:1 ratio with water regardless of fiat price fluctuations
-- Same relative value globally
+- Exchange rates calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR)
+- Economic incentives (coin creation for stable holders, dilution of unstable holders) force actors to maintain theoretical exchange rates
+- Same relative value globally (1 O always equals 1 liter of water in each currency)
 
 ### 2. Multi-Currency System
 - 142 separate O currencies (O_USD, O_EUR, O_JPY, etc.)
@@ -134,7 +134,7 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 ## 💡 Key Innovations
 
 ### 1. First Water Price-Based Stablecoin
-Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need). Since 1 O always equals 1 liter of water price, O's value in fiat currency self-adapts to maintain this ratio, regardless of water price fluctuations in fiat terms.
+Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need). Exchange rates between O currencies are calculated from water price ratios: if water costs $1.50 in USA and €1.20 in Europe, then 1 O_USD should exchange for 1.25 O_EUR (1.50/1.20). Economic incentives (not automatic correction) force market actors to maintain these theoretical rates.
 
 ### 2. Multi-Currency Native Design
 Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity while maintaining equal value.
@@ -167,8 +167,8 @@ See [Contributing Guide](Contributing) for details.
 
 ## ❓ Quick FAQ
 
-**Q: How is 1 O = 1 liter of water price maintained?**  
-A: Users measure bottled water prices globally. When currency exchange rates deviate from measured water price ratios, new coins are created and distributed to stable currency holders. This dilutes unstable currency holders' value, creating economic pressure to maintain proper rates.
+**Q: How are exchange rates maintained?**  
+A: Users measure bottled water prices globally. Theoretical exchange rates are calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR). When market rates deviate from this, new coins are created and given to stable currency holders, diluting unstable holders. This creates economic pressure to maintain the theoretical water price-based rates.
 
 **Q: Why 142 currencies instead of one?**  
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.
