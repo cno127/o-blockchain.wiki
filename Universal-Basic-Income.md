@@ -1,10 +1,34 @@
-# O Coin: The Perfect Universal Basic Income Currency
+# O Coin: Theoretical Analysis as a Universal Basic Income Currency
 
-## 🌍 **Why O Coin is Uniquely Suited for Global UBI**
+## ⚠️ Important Disclaimer
+
+**This document explores ONE POSSIBLE theoretical implementation of UBI using O Coin.**
+
+- **Not a concrete proposal**: UBI implementation is NOT currently planned or designed
+- **Theoretical exploration**: This analyzes why O Coin's design could support UBI
+- **Community decision**: Any actual UBI would require extensive community governance, economic modeling, and global consensus
+- **Early stage**: O Blockchain is in prototype/development - UBI is a long-term vision only
+- **Open question**: Whether and how to implement UBI would be decided by the community, not developers
+
+**This document exists to:**
+- Explain O Coin's theoretical suitability for UBI
+- Explore one possible approach
+- Stimulate discussion and research
+- Demonstrate the economic properties that make it possible
+
+**It does NOT:**
+- Propose a specific UBI implementation
+- Commit to any UBI amounts or mechanisms
+- Represent a development roadmap
+- Make promises about future features
+
+---
+
+## 🌍 **Why O Coin's Design Could Support Global UBI**
 
 Universal Basic Income (UBI) has been proposed as a solution to poverty, inequality, and technological unemployment. However, every UBI proposal faces fundamental challenges: What currency to use? How to maintain stability? How to ensure fairness across borders? How to prevent inflation?
 
-**The O Blockchain solves all of these challenges.**
+**O Blockchain's design addresses these challenges theoretically.**
 
 ---
 
@@ -23,7 +47,7 @@ Fiat currencies (USD, EUR, etc.):
 ❌ Result: UBI loses value, doesn't solve poverty
 ```
 
-### **The O Coin Solution:**
+### **How O Coin Could Work:**
 ```
 O Coin is calibrated to water price:
   - 1 O = 1 liter of water (universal constant)
@@ -90,7 +114,7 @@ UBI in EUR:
 ❌ Result: Not universal, perpetuates inequality
 ```
 
-### **The O Coin Solution:**
+### **How O Coin Could Address This:**
 ```
 O Coin supports 142 currencies:
   - OUSD (USA), OEUR (Europe), OJPY (Japan)
@@ -285,7 +309,7 @@ Problems:
 ❌ Result: Cannot provide universal UBI
 ```
 
-### **The O Coin Solution: Unlimited, Debt-Free Creation**
+### **How O Coin's Design Could Enable This:**
 
 **How O Coin is Created:**
 ```
@@ -441,7 +465,7 @@ Result:
   - Excluded from economy
 ```
 
-### **The O Coin Solution: Decentralized, Fair, Transparent**
+### **How O Coin's Design Addresses Governance:**
 
 **Blockchain Governance:**
 ```
