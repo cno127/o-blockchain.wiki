@@ -1,4 +1,18 @@
-# How O Coin's Unlimited Supply Fights Climate Change
+# How O Coin's Unlimited Supply Could Help Fight Climate Change
+
+## ⚠️ Important Disclaimer
+
+**This document is a theoretical analysis of O Coin's potential for climate funding.**
+
+- **Theoretical exploration**: Analyzes how O Coin's unlimited supply could fund climate restoration
+- **Not a concrete plan**: Climate funding mechanisms are not currently implemented
+- **Community decision**: Any climate funding would require community governance and consensus
+- **Prototype stage**: O Blockchain is in early development
+- **Research purpose**: Explores economic possibilities and stimulates discussion
+
+**This document explores the theoretical potential of debt-free money creation for climate restoration. It is NOT a commitment to specific climate programs or funding mechanisms.**
+
+---
 
 ## 🌍 **The Climate Funding Paradox: Why Traditional Economics Fails the Planet**
 
@@ -12,7 +26,7 @@ Under the current economic model:
 - Short-term profit > Long-term survival
 - Debt-based money limits action
 
-**O Coin changes everything. Unlimited, debt-free currency makes planetary restoration not just possible—but inevitable.**
+**O Coin's unlimited supply could theoretically change this. Debt-free currency could make planetary restoration economically feasible.**
 
 ---
 
