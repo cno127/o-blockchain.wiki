@@ -3,18 +3,14 @@
 ---
 
 **📚 Getting Started**
-- [Quick Start](Quick-Start-Guide)
 - [Installation](Installation)
-- [Rename Guide](Rename-To-O-Guide)
 - [Testing](Testing-Guide)
   - [Testnet](Testnet-Testing-Guide)
-  - [Deployment](Test-Deployment-Guide)
 
 ---
 
 **🏗️ Architecture**
 - [Overview](Architecture-Overview)
-- [Multi-Currency](Multi-Currency-Architecture)
 - [Blockchain](Blockchain-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
 - [Stabilization](Stabilization-Mining)
@@ -38,7 +34,6 @@
 ---
 
 **🌍 Currency Coverage**
-- [Currency Registry](Currency-Registry)
 - [Country Mapping](Country-Mapping)
 - [Coverage Summary](Coverage-Summary)
 
@@ -50,27 +45,12 @@
 - [Measurements](Measurement-Scalability)
 - [Transaction Volume](Transaction-Volume-Analysis)
 - [High TPS Strategy](High-TPS-Strategy)
-- [Lightning Layer 2](Lightning-Layer2-Feasibility)
 
 ---
 
 **🔧 Technical Guides**
 - [Currency Exchange](Currency-Exchange)
 - [RPC Commands](RPC-Commands)
-
----
-
-**📊 Project Status**
-- [Implementation](Implementation-Status)
-- [Deployment Ready](Deployment-Ready)
-- [Integration](Integration-Summary)
-- [Compilation](Compilation-Success)
-
----
-
-**🔬 Research**
-- [Adoption Simulation](Blockchain-Simulation)
-- [Developer Strategy](Developer-Strategy)
 
 ---
 
