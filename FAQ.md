@@ -20,9 +20,16 @@ O Blockchain is the world's first water-based stablecoin system built on Bitcoin
 
 ## Technical Questions
 
-### How is 1 O = 1 liter of water maintained?
+### How is 1 O = 1 liter of water price maintained?
 
-Users around the world measure bottled water prices in their local currency. Our stabilization mining system automatically adjusts the coin supply to maintain this ratio. When prices deviate, miners receive rewards to stabilize the currency.
+Users around the world measure bottled water prices in their local currency. Our stabilization mining system creates economic incentives to maintain this ratio:
+
+**Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
+
+When the exchange rate deviates from the theoretical rate (based on measured water prices):
+- **Deviators (bad actors)** pay penalties for not respecting the measured rate
+- **Stabilizers (good actors)** earn these penalties as rewards
+- The system doesn't automatically correct rates; it creates powerful incentives forcing all actors to respect the water price-based theoretical rate
 
 ### Why 142 currencies instead of one?
 
@@ -34,7 +41,19 @@ Different countries have different price levels and economic conditions. By havi
 
 ### What is stabilization mining?
 
-Stabilization mining is our unique consensus mechanism where miners receive rewards proportional to currency volatility. The more unstable a currency becomes, the higher the rewards to fix it. This creates a self-balancing economic system.
+Stabilization mining is our unique consensus mechanism based on economic incentives, not automatic correction.
+
+**Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
+
+**How it works**:
+1. Users measure water prices globally, establishing theoretical exchange rates
+2. When actors deviate from these measured rates (bad actors):
+   - They pay penalties/fines
+   - These fines become rewards for those who help stabilize (good actors)
+3. The system doesn't auto-correct prices; it creates powerful economic incentives
+4. All actors are forced to respect the theoretical rate based on water price measurements
+
+The more unstable a currency becomes, the higher the penalties for deviators and rewards for stabilizers, creating a self-balancing incentive system.
 
 ### How does the measurement system work?
 
@@ -64,7 +83,7 @@ Your identity is verified through social connections, not personal information.
 
 ### Is O inflationary?
 
-No. Unlike fiat currencies, O's value is tied to water (a constant basic need), not scarcity. We can generate unlimited supply without devaluation because the reference point (water) remains stable.
+No. Unlike fiat currencies, O's value is tied to water price (a constant basic need), not scarcity. We can generate unlimited supply without devaluation because the reference point (water price) remains stable.
 
 ### How does Universal Basic Income work?
 

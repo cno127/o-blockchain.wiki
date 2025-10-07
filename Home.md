@@ -58,10 +58,10 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 
 ## 🎯 Core Features
 
-### 1. Water-Based Stability
-- 1 O = 1 liter of bottled water (universal basic need)
-- Measured by actual users in each country
-- Resistant to manipulation (basic necessity)
+### 1. Water Price-Based Stability
+- 1 O = 1 liter of bottled water price (universal basic need)
+- Water prices measured by actual users in each country
+- Resistant to manipulation (basic necessity pricing)
 - Same relative value globally
 
 ### 2. Multi-Currency System
@@ -121,8 +121,8 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 
 ## 💡 Key Innovations
 
-### 1. First Water-Based Stablecoin
-Traditional stablecoins peg to USD (unstable, centralized). O pegs to water (universal basic need, impossible to manipulate).
+### 1. First Water Price-Based Stablecoin
+Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need, impossible to manipulate).
 
 ### 2. Multi-Currency Native Design
 Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity while maintaining equal value.
@@ -130,11 +130,16 @@ Unlike other cryptos with one token, O has 142 currencies to match real-world ec
 ### 3. Decentralized Measurement System
 Users measure water prices globally, with cryptographic proofs and multiple validators. No central price oracle needed.
 
-### 4. Dynamic Stabilization Mining
-Miners earn rewards proportional to currency volatility. More unstable = higher rewards = faster stabilization.
+### 4. Incentive-Based Stabilization Mining
+**Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
+
+The system creates economic incentives to enforce the theoretical exchange rate based on user water price measurements. When actors deviate from the measured water price ratio:
+- Deviators (bad actors) pay penalties
+- Stabilizers (good actors) earn these penalties as rewards
+- The system doesn't auto-correct; it incentivizes all actors to respect the measured rate
 
 ### 5. Unlimited Supply Without Inflation
-Can generate infinite O because value is tied to water (constant), not scarcity. Perfect for UBI and climate funding.
+Can generate infinite O because value is tied to water price (constant), not scarcity. Perfect for UBI and climate funding.
 
 ## 🤝 Contributing
 
@@ -158,8 +163,8 @@ See [Contributing Guide](Contributing) for details.
 
 ## ❓ Quick FAQ
 
-**Q: How is 1 O = 1 liter of water maintained?**  
-A: Users measure bottled water prices globally. Stabilization mining adjusts supply to maintain this ratio.
+**Q: How is 1 O = 1 liter of water price maintained?**  
+A: Users measure bottled water prices globally. Stabilization mining creates economic incentives (penalties for deviators, rewards for stabilizers) that force all actors to respect the theoretical rate based on measurements.
 
 **Q: Why 142 currencies instead of one?**  
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.
@@ -168,7 +173,7 @@ A: Matches real-world economics. Different countries have different price levels
 A: Everyone receives 420 O per month in their birth country's currency. Same purchasing power globally because all O currencies equal 1L of water.
 
 **Q: Is this inflationary?**  
-A: No. Value is tied to water (constant basic need), not scarcity. Can generate unlimited supply without devaluation.
+A: No. Value is tied to water price (constant basic need), not scarcity. Can generate unlimited supply without devaluation.
 
 **Q: How do you prevent Sybil attacks?**  
 A: BrightID proof-of-personhood ensures one person = one identity. Decentralized social graph verification.
