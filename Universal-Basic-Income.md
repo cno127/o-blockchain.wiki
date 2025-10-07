@@ -673,16 +673,6 @@ This is ALREADY a form of UBI!
   - Automatic, no bureaucracy
 ```
 
-**Enhance for UBI:**
-```
-Modify stabilization mining to:
-  1. Always distribute minimum amount (even when stable)
-  2. Increase distribution during instabilities
-  3. Guarantee 420 O per month per person (minimum)
-  
-Result: Guaranteed UBI with stability bonus
-```
-
 ### **Option 2: Dedicated UBI Mining**
 
 **New Block Reward Structure:**
