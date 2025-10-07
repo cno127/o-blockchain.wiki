@@ -237,21 +237,23 @@ Result: Better to stay in Mexico!
 
 **The Water Calibration Magic:**
 ```
-Why same UBI value = different outcomes:
+With O currency, we have SAME purchasing power in all countries:
 
-Water price reflects TRUE cost of living:
-  - Mexico: Lower costs → water cheaper → UBI goes further
-  - USA: Higher costs → water pricier → UBI covers less
+Water price calibration ensures equal real value:
+  - 420 O = 420 liters of water purchasing power
+  - In Mexico: 420 O = 60 meals (7× water ratio)
+  - In USA: 420 O = 60 meals (7× water ratio)
+  - In India: 420 O = 60 meals (7× water ratio)
   
-This is FAIR because:
-  - Wages in Mexico are lower (but so are costs)
-  - Wages in USA are higher (but so are costs)
-  - Water calibration automatically adjusts for this
+This works because O is measured in WATER, not fiat:
+  - Mexico: Water costs less in pesos, meals cost less in pesos
+  - USA: Water costs more in dollars, meals cost more in dollars
+  - But 420 O buys THE SAME amount everywhere
   
 UBI value:
   420 O = Same number of liters everywhere
        = Same REAL value globally
-       = Different LOCAL purchasing power (correctly)
+       = Same purchasing power worldwide (equal)
 ```
 
 **Migration Incentive Eliminated:**
