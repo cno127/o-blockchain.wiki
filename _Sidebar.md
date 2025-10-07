@@ -11,6 +11,7 @@
 
 **🏗️ Architecture**
 - [Overview](Architecture-Overview)
+- [Alternatives](Architecture-Alternatives)
 - [Blockchain](Blockchain-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
 - [Stabilization](Stabilization-Mining)
