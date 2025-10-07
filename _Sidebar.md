@@ -57,6 +57,7 @@
 
 **🤝 Community**
 - [Contributing](Contributing)
+- [Security](Security)
 - [FAQ](FAQ)
 - [Contact](Contact)
 
