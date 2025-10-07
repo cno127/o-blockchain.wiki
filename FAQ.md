@@ -1,0 +1,411 @@
+# Frequently Asked Questions (FAQ)
+
+## General Questions
+
+### What is O Blockchain?
+
+O Blockchain is the world's first water-based stablecoin system built on Bitcoin Core. It provides stable, universal currency for all 8 billion people on Earth through a unique water price calibration mechanism.
+
+### Why is it called "O"?
+
+"O" represents the chemical symbol for Oxygen in water (H₂O), symbolizing the fundamental element that sustains all life. The name reflects our commitment to creating a currency based on basic human needs.
+
+### How is O different from other cryptocurrencies?
+
+- **Stability**: Pegged to water price, not fiat or gold
+- **142 Currencies**: Multiple currencies matching national economies
+- **Universal Basic Income**: Built-in UBI system
+- **Unlimited Supply**: Can scale to serve all humanity
+- **Water-Based**: Tied to an actual basic human need
+
+## Technical Questions
+
+### How is 1 O = 1 liter of water maintained?
+
+Users around the world measure bottled water prices in their local currency. Our stabilization mining system automatically adjusts the coin supply to maintain this ratio. When prices deviate, miners receive rewards to stabilize the currency.
+
+### Why 142 currencies instead of one?
+
+Different countries have different price levels and economic conditions. By having one O currency per national currency (O_USD, O_EUR, O_JPY, etc.), we can:
+- Match real-world economics
+- Maintain relevance to local prices
+- Allow easy mental calculation
+- Preserve national economic sovereignty
+
+### What is stabilization mining?
+
+Stabilization mining is our unique consensus mechanism where miners receive rewards proportional to currency volatility. The more unstable a currency becomes, the higher the rewards to fix it. This creates a self-balancing economic system.
+
+### How does the measurement system work?
+
+1. Qualified users receive invitations to measure water prices
+2. They submit measurements (online or offline) with proof
+3. Multiple validators confirm each measurement
+4. Statistical analysis ensures accuracy
+5. Prices feed into stabilization system
+
+See [Measurement System Overview](Measurement-System-Overview) for details.
+
+### What prevents Sybil attacks?
+
+We integrate with BrightID, a decentralized proof-of-personhood system that ensures one person = one identity without collecting personal data. BrightID uses social graph analysis to prevent fake accounts.
+
+### Is my privacy protected?
+
+Yes! BrightID verification doesn't require:
+- Government ID
+- Personal data collection
+- Centralized databases
+- Geographic restrictions
+
+Your identity is verified through social connections, not personal information.
+
+## Economic Questions
+
+### Is O inflationary?
+
+No. Unlike fiat currencies, O's value is tied to water (a constant basic need), not scarcity. We can generate unlimited supply without devaluation because the reference point (water) remains stable.
+
+### How does Universal Basic Income work?
+
+Everyone receives 420 O per month in their birth country's currency. Since all O currencies equal 1 liter of water globally, everyone gets the same purchasing power regardless of location.
+
+### Why 420 O per month?
+
+Based on average water price of ~$1.50/liter, 420 O ≈ $630 USD/month, which is:
+- 7x the cost of basic meals (water cost × 7)
+- Enough to cover basic needs in most countries
+- Adjusted locally through currency-specific O
+
+### Won't UBI cause inflation?
+
+Not in the O system because:
+- Value is tied to water (constant)
+- Supply adjusts dynamically
+- No debt creation
+- Self-stabilizing mechanism
+
+Traditional UBI in fiat currency causes inflation because fiat has no real anchor. O has water as its anchor.
+
+### How does this stop immigration?
+
+By providing:
+- Economic stability everywhere
+- Equal purchasing power globally
+- Local opportunities through UBI
+- Trust in local currency
+- No incentive to move for money
+
+See [Immigration Impact](Immigration-Impact) for full analysis.
+
+### How does this fight climate change?
+
+O can generate unlimited coins without debt to fund:
+- Massive reforestation
+- Ocean cleanup
+- Renewable energy
+- Carbon capture
+- Soil restoration
+
+Traditional economies can't do this because they require ROI and create debt. See [Climate Change Solution](Climate-Change-Solution) for details.
+
+## Scalability Questions
+
+### Can O scale to 8 billion users?
+
+Yes, but it requires:
+- Moving user registry to LevelDB (from in-memory)
+- Layer 1 optimizations (10x block size, 1min blocks)
+- Layer 2 solutions (Lightning Network)
+- Target: 100K+ TPS
+
+See [Scalability Overview](Scalability-Overview) for technical details.
+
+### What is the current TPS?
+
+Currently: ~7 TPS (Bitcoin Core baseline)
+
+Planned:
+- Layer 1: 700 TPS (10x improvement)
+- Layer 2: 100K+ TPS (Lightning)
+
+See [High TPS Strategy](High-TPS-Strategy) for roadmap.
+
+### How long until mainnet launch?
+
+**Timeline:**
+- Phase 3: Testnet Launch (Q1 2025) - Current
+- Phase 4: Security Audits (Q2 2025)
+- Phase 5: Mainnet Launch (Q3 2025)
+- Phase 6: Global Adoption (2025-2030)
+
+## Currency Questions
+
+### Which currencies are supported?
+
+142 O currencies matching major national currencies across:
+- Americas (32 currencies)
+- Europe (44 currencies)
+- Asia (35 currencies)
+- Africa (23 currencies)
+- Oceania (8 currencies)
+
+See [Currency Registry](Currency-Registry) for complete list.
+
+### How do I exchange O currencies?
+
+Use the built-in exchange system:
+```bash
+bitcoin-cli exchangecurrency "O_USD" "O_EUR" 100.00
+```
+
+Exchange rates are calculated from water prices and enforced by blockchain consensus. See [Currency Exchange](Currency-Exchange) for details.
+
+### What happens if a national currency disappears?
+
+We have a currency lifecycle system:
+- Automatic detection of disappeared currencies
+- Conversion to O_ONLY (universal O currency)
+- Users retain value
+- Emergency stabilization if needed
+
+## Mining Questions
+
+### How does mining work?
+
+O Blockchain uses hybrid Proof-of-Work (PoW) and Proof-of-Business (PoB):
+- 33% PoW: Traditional Bitcoin mining
+- 67% PoB: Business participation rewards
+
+Plus stabilization mining for maintaining currency stability.
+
+### What are the mining rewards?
+
+- **Block Reward**: 50 O (constant, no halving)
+- **Stabilization Rewards**: Dynamic based on volatility
+- **Total Supply**: Unlimited (stablecoin nature)
+
+### Why no halving?
+
+Halving creates scarcity, which increases value over time. Stablecoins need stable value, so we maintain constant rewards to ensure predictable inflation and stability.
+
+### Can I mine O Blockchain?
+
+Yes! You can:
+- Run a full node
+- Participate in PoW mining
+- Become a business miner (PoB)
+- Earn stabilization rewards
+
+See [Installation](Installation) to get started.
+
+## Participation Questions
+
+### How do I get started?
+
+1. [Install](Installation) O Blockchain
+2. Create a wallet
+3. Get verified with BrightID
+4. Start receiving UBI
+5. Participate in measurements
+
+See [Quick Start Guide](Quick-Start-Guide) for step-by-step instructions.
+
+### How do I get invited to measure water prices?
+
+The system automatically sends invitations to qualified users based on:
+- BrightID verification
+- Geographic distribution
+- Measurement gaps
+- Statistical needs
+
+You'll receive an invite ID to submit measurements.
+
+### What devices can I use?
+
+- **Desktop**: Linux, macOS, Windows
+- **Mobile**: iOS and Android (coming soon)
+- **Web**: Browser interface (planned)
+- **CLI**: Command-line interface (current)
+
+### Is there a GUI wallet?
+
+Currently command-line only. GUI wallet is planned for:
+- Desktop (Q2 2025)
+- Mobile (Q3 2025)
+- Web (Q4 2025)
+
+## Development Questions
+
+### Can I contribute to O Blockchain?
+
+Absolutely! We welcome:
+- Code contributions
+- Documentation improvements
+- Testing and bug reports
+- Translation
+- Community support
+
+See [Contributing](Contributing) for guidelines.
+
+### What programming languages are used?
+
+- **Core**: C++ (Bitcoin Core base)
+- **RPC**: JSON-RPC
+- **Testing**: Python
+- **Build**: CMake
+
+### Where is the source code?
+
+GitHub: [https://github.com/cno127/o-blockchain](https://github.com/cno127/o-blockchain)
+
+License: MIT (fully open source)
+
+### How can I test without mainnet?
+
+Use regtest mode for local testing:
+```bash
+bitcoind -regtest -daemon
+bitcoin-cli -regtest createwallet "test"
+bitcoin-cli -regtest generatetoaddress 101 $(bitcoin-cli -regtest getnewaddress)
+```
+
+See [Testing Guide](Testing-Guide) for complete instructions.
+
+## Economic Model Questions
+
+### Who controls O Blockchain?
+
+No one! It's fully decentralized:
+- Community governance
+- Open source code
+- Consensus-based decisions
+- No central authority
+
+### How is this funded?
+
+- Open source development (volunteer)
+- Future: Community treasury from mining
+- No pre-mine, no ICO, no VC funding
+- Fair launch for everyone
+
+### What prevents manipulation?
+
+- Decentralized measurements
+- Multiple validators
+- Statistical significance testing
+- Consensus rules
+- Open source transparency
+
+### Can governments ban O Blockchain?
+
+They can try, but:
+- Fully decentralized (no servers to shut down)
+- Global network (impossible to stop everywhere)
+- BrightID works without government permission
+- Designed for censorship resistance
+
+However, we also have compliance features for jurisdictions that want to regulate rather than ban.
+
+## Comparison Questions
+
+### How is O different from Bitcoin?
+
+| Feature | Bitcoin | O Blockchain |
+|---------|---------|--------------|
+| **Value** | Scarcity | Water price |
+| **Goal** | Store of value | Medium of exchange |
+| **Supply** | Limited (21M) | Unlimited |
+| **Stability** | Volatile | Stable |
+| **Currencies** | 1 (BTC) | 142 (O_USD, etc.) |
+| **UBI** | No | Yes (420/month) |
+
+### How is O different from USDT/USDC?
+
+| Feature | USDT/USDC | O Blockchain |
+|---------|-----------|--------------|
+| **Backing** | USD reserves | Water price |
+| **Control** | Centralized | Decentralized |
+| **Audits** | Required | Transparent |
+| **Freeze** | Can freeze funds | Cannot freeze |
+| **Global** | No | Yes (142 currencies) |
+| **UBI** | No | Yes |
+
+### How is O different from other stablecoins?
+
+O is the only stablecoin:
+- Pegged to a physical basic need (water)
+- With multiple currencies (142)
+- With built-in UBI
+- Fully decentralized measurement
+- Designed for climate funding
+
+## Support Questions
+
+### Where can I get help?
+
+- **Wiki**: [This wiki](Home)
+- **Discord**: discord.gg/oblockchain
+- **Telegram**: t.me/oblockchain
+- **GitHub Issues**: [Report bugs](https://github.com/cno127/o-blockchain/issues)
+
+### I found a bug, what do I do?
+
+1. Check if already reported on [GitHub Issues](https://github.com/cno127/o-blockchain/issues)
+2. If new, create detailed bug report
+3. Include: OS, version, steps to reproduce
+4. Tag as "bug"
+
+### I have a feature request
+
+1. Check [GitHub Discussions](https://github.com/cno127/o-blockchain/discussions)
+2. If new, create feature request
+3. Explain use case and benefits
+4. Community will discuss and vote
+
+### How do I report security issues?
+
+**Do NOT create public issues for security vulnerabilities!**
+
+Email: security@o.international (coming soon)
+
+Or see [Security](Security) for responsible disclosure policy.
+
+## Future Plans
+
+### What's next for O Blockchain?
+
+See our [Roadmap](Home#project-timeline):
+- Q1 2025: Testnet launch
+- Q2 2025: Security audits
+- Q3 2025: Mainnet launch
+- 2025-2030: Global adoption
+
+### Will there be mobile apps?
+
+Yes! Planned for Q3 2025:
+- iOS app
+- Android app
+- Web interface
+
+### Will there be a Lightning Network?
+
+Yes, Lightning integration is planned for Layer 2 scaling. See [Lightning Layer 2 Feasibility](Lightning-Layer2-Feasibility) for technical analysis.
+
+### How can I stay updated?
+
+- Follow on Twitter: [@OBlockchain](https://twitter.com/OBlockchain)
+- Join Discord: discord.gg/oblockchain
+- Star on GitHub: [o-blockchain](https://github.com/cno127/o-blockchain)
+- Watch releases: [GitHub Releases](https://github.com/cno127/o-blockchain/releases)
+
+---
+
+**Didn't find your answer?**
+
+Ask on [Discord](https://discord.gg/oblockchain) or [create a discussion](https://github.com/cno127/o-blockchain/discussions) on GitHub!
+
+---
+
+*Last updated: 2025-01-06*
+
