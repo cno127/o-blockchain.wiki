@@ -4,31 +4,25 @@
 
 We're building a global movement to create fair, stable money for all humanity. Join us!
 
-## 💬 Community Channels
+## 💬 Contact Information
 
-### Discord
-**Primary community hub for real-time discussion**
+### Website
+**Official project website**
 
-- Server: `discord.gg/oblockchain`
-- Channels:
-  - `#general` - General discussion
-  - `#development` - Technical development
-  - `#help` - Get support
-  - `#measurements` - Water price measurements
-  - `#ubi-discussion` - Universal Basic Income
-  - `#proposals` - Governance and proposals
+- **URL**: [https://o.international](https://o.international)
+- Project information, updates, and resources
 
-### Telegram
-**Quick updates and announcements**
+### Email Support
+**Get help and support**
 
-- Channel: `t.me/oblockchain`
-- Announcements, news, and community chat
+- **Email**: support@o.international
+- For questions, support, and general inquiries
+- **Response time**: We'll respond as soon as possible
 
-### Twitter/X
-**Follow for updates**
+### Community Channels
+**Coming soon**
 
-- Handle: [@OBlockchain](https://twitter.com/OBlockchain)
-- Latest news, announcements, and ecosystem updates
+We're planning to set up community channels for discussion and collaboration. Check back soon for updates!
 
 ## 💻 Development
 
@@ -48,35 +42,24 @@ See our [Contributing Guide](Contributing) for:
 - Pull request process
 - Community standards
 
-## 📧 Email (Coming Soon)
+## 📧 Email Contacts
 
-### General Inquiries
-- **Email**: contact@o.international *(coming soon)*
-- **Response time**: 2-3 business days
+### General Inquiries & Support
+- **Email**: support@o.international
+- **For**: Questions, support, general inquiries
+- **Response time**: We'll respond as soon as possible
 
 ### Security Issues
-- **Email**: security@o.international *(coming soon)*
+- **Email**: security@o.international
 - **For**: Responsible disclosure of security vulnerabilities
 - **See**: [Security Policy](Security) for details
+- **Important**: Do NOT create public issues for security vulnerabilities
 
-### Press & Media
-- **Email**: press@o.international *(coming soon)*
-- **For**: Media inquiries, interviews, press kits
+## 🌐 Website
 
-### Partnerships
-- **Email**: partners@o.international *(coming soon)*
-- **For**: Business partnerships, integrations, collaborations
-
-## 🌐 Website (Coming Soon)
-
-Official website launching soon:
-- **URL**: [o.international](https://o.international)
-- Features:
-  - Project overview
-  - Interactive demos
-  - Download links
-  - Documentation
-  - Community resources
+Official website:
+- **URL**: [https://o.international](https://o.international)
+- Project information and updates
 
 ## 📚 Resources
 
@@ -194,36 +177,31 @@ Community events will be announced as the project develops:
 - Educational sessions
 - Partnership announcements
 
-## 📱 Social Media
+## 📱 Online Presence
 
-### Current
-- **Twitter/X**: [@OBlockchain](https://twitter.com/OBlockchain)
-- **Discord**: discord.gg/oblockchain
-- **Telegram**: t.me/oblockchain
+### Active
 - **GitHub**: [cno127/o-blockchain](https://github.com/cno127/o-blockchain)
+- **Website**: [https://o.international](https://o.international)
+- **Email**: support@o.international
 
-### Coming Soon
-- **Reddit**: r/oblockchain
-- **YouTube**: O Blockchain Official
-- **LinkedIn**: O Blockchain Project
-- **Medium**: O Blockchain Blog
+### Social Media
+**Coming soon** - We'll announce social media channels when they're ready
 
 ## 🆘 Support
 
 ### Quick Help
 - **FAQ**: [Frequently Asked Questions](FAQ)
-- **Discord**: `#help` channel
+- **Email**: support@o.international
 - **GitHub Issues**: [Search existing issues](https://github.com/cno127/o-blockchain/issues)
 
 ### Report Issues
 - **Bugs**: [GitHub Issues](https://github.com/cno127/o-blockchain/issues/new)
-- **Security**: Email security@o.international (coming soon)
+- **Security**: Email security@o.international
 - **Documentation**: Edit wiki or create issue
 
 ### Feature Requests
 - **GitHub Discussions**: [Request features](https://github.com/cno127/o-blockchain/discussions)
-- **Discord**: Discuss in `#proposals`
-- **Community Vote**: Popular requests get prioritized
+- **Email**: support@o.international
 
 ## 🎯 Mission Statement
 
@@ -276,14 +254,13 @@ Our long-term vision:
 
 We're excited to have you join the O Blockchain community!
 
-**Choose your platform:**
+**Contact options:**
 
-| Platform | Best For | Link |
-|----------|----------|------|
-| **Discord** | Real-time chat, support | discord.gg/oblockchain |
-| **Telegram** | Quick updates | t.me/oblockchain |
-| **Twitter** | News and announcements | @OBlockchain |
-| **GitHub** | Code and technical | github.com/cno127/o-blockchain |
+| Platform | Purpose | Link |
+|----------|---------|------|
+| **Website** | Project information | [o.international](https://o.international) |
+| **Email** | Support & inquiries | support@o.international |
+| **GitHub** | Code & development | [github.com/cno127/o-blockchain](https://github.com/cno127/o-blockchain) |
 | **Wiki** | Documentation | [This wiki](Home) |
 
 ---

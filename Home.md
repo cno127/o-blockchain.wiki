@@ -124,9 +124,8 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 - **Releases**: [Releases](https://github.com/cno127/o-blockchain/releases)
 
 ### Community
-- **Discord**: discord.gg/oblockchain
-- **Telegram**: t.me/oblockchain
-- **Twitter/X**: [@OBlockchain](https://twitter.com/OBlockchain)
+- **Website**: [o.international](https://o.international)
+- **Email**: support@o.international
 
 ### Documentation
 - **Bitcoin Core Docs**: [doc/](https://github.com/cno127/o-blockchain/tree/main/doc)

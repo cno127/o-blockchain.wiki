@@ -455,8 +455,8 @@ Lightning Network integration is being explored for Layer 2 scaling. See [Lightn
 
 ### How can I stay updated?
 
-- Follow on Twitter: [@OBlockchain](https://twitter.com/OBlockchain)
-- Join Discord: discord.gg/oblockchain
+- Visit our website: [o.international](https://o.international)
+- Email us: support@o.international
 - Star on GitHub: [o-blockchain](https://github.com/cno127/o-blockchain)
 - Watch releases: [GitHub Releases](https://github.com/cno127/o-blockchain/releases)
 
@@ -464,7 +464,7 @@ Lightning Network integration is being explored for Layer 2 scaling. See [Lightn
 
 **Didn't find your answer?**
 
-Ask on [Discord](https://discord.gg/oblockchain) or [create a discussion](https://github.com/cno127/o-blockchain/discussions) on GitHub!
+Email us at support@o.international or [create a discussion](https://github.com/cno127/o-blockchain/discussions) on GitHub!
 
 ---
 

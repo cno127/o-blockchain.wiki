@@ -63,5 +63,6 @@
 
 **🔗 Links**
 - [Main Repo](https://github.com/cno127/o-blockchain)
-- [Discord](https://discord.gg/oblockchain)
+- [Website](https://o.international)
+- [Email Support](mailto:support@o.international)
 
