@@ -137,7 +137,7 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need). Exchange rates between O currencies are calculated from water price ratios: if water costs $1.50 in USA and €1.20 in Europe, then 1 O_USD should exchange for 1.25 O_EUR (1.50/1.20). Economic incentives (not automatic correction) force market actors to maintain these theoretical rates.
 
 ### 2. Multi-Currency Native Design
-Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity while maintaining equal value.
+Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity. Each O currency maintains its local water price peg (1 O = 1L water), with exchange rates calculated from water price ratios between countries.
 
 ### 3. Decentralized Measurement System
 Users measure water prices globally, with cryptographic proofs and multiple validators. No central price oracle needed.
