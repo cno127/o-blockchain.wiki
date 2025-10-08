@@ -19,8 +19,7 @@
 ---
 
 **📏 Measurement**
-- [Overview](Measurement-System-Overview)
-- [Global Policy](Global-Measurement-Policy)
+- [Measurement System](Measurement-System-Overview)
 - [Volume Validation](Volume-Validation-System)
 
 ---
