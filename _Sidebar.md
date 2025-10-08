@@ -14,9 +14,7 @@
 - [Alternatives](Architecture-Alternatives)
 - [Blockchain](Blockchain-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
-- [Stabilization](Stabilization-Mining)
-  - [Dynamic Factor](Dynamic-Stabilization-Factor)
-  - [Improvements](Stabilization-Improvements)
+- [Stabilization System](Stabilization-System)
 
 ---
 
