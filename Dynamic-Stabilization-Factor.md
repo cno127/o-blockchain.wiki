@@ -82,7 +82,7 @@ Stabilization Factor
 **Scenario:**
 - Currency: OUSD
 - Water price in USD (measured): $1.20/L → Expected: 1 OUSD = $1.20
-- Observed OUSD exchange rate: 1.35 OUSD = $1.00
+- Observed OUSD exchange rate: 1 OUSD = $1.35
 - Deviation: 12% (stability_ratio = 0.12)
 
 **Calculation:**
@@ -109,7 +109,7 @@ Recipients: ~840 users (2 O each)
 **Scenario:**
 - Currency: OEUR
 - Water price in EUR (measured): €1.00/L → Expected: 1 OEUR = €1.00
-- Observed OEUR exchange rate: 1.22 OEUR = €1.00
+- Observed OEUR exchange rate: 1 OEUR = €1.22
 - Deviation: 22% (stability_ratio = 0.22)
 
 **Calculation:**
@@ -136,7 +136,7 @@ Recipients: ~3,740 users (2 O each)
 **Scenario:**
 - Currency: OARS (Argentine Peso)
 - Water price in ARS (measured): 850 ARS/L → Expected: 1 OARS = 850 ARS
-- Observed OARS exchange rate: 1,318 OARS = 850 ARS
+- Observed OARS exchange rate: 1 OARS = 1,318 ARS
 - Deviation: 55% (stability_ratio = 0.55)
 
 **Calculation:**
@@ -163,7 +163,7 @@ Recipients: ~23,375 users (2 O each)
 **Scenario:**
 - Currency: OVEF (Venezuelan Bolivar)
 - Water price in VEF (measured): 50,000 VEF/L → Expected: 1 OVEF = 50,000 VEF
-- Observed OVEF exchange rate: 105,000 OVEF = 50,000 VEF
+- Observed OVEF exchange rate: 1 OVEF = 105,000 VEF
 - Deviation: 110% (stability_ratio = 1.10)
 
 **Calculation:**
