@@ -18,8 +18,6 @@ Why? Economic pressure:
   - Self-correcting economic system
 ```
 
-### **Real-World Analogy:**
-
 **🏢 Think of it like a Global Apartment Building:**
 
 ```
