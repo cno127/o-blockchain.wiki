@@ -48,16 +48,19 @@ Every 10 measurements OR Every day at midnight:
 For each O currency (e.g., OUSD):
 
 1. Water Price in USD (fiat currency)
-   Expected: Should equal 1.0 (1 liter = 1 O coin)
-   Observed: Average from measurements
+   Observed: Average from user measurements (e.g., $1.20/L)
+   This creates the O coin value: 1 OUSD = $1.20
 
 2. Exchange Rate: OUSD ↔ USD
-   Expected (theoretical): Water price in USD (e.g., $1.20/L)
-   Observed: Average from market measurements
+   Expected (theoretical): Based on water price (e.g., 1 OUSD = $1.20)
+   Observed: Average from user exchange rate measurements
    
 3. Stability Check:
    If observed exchange rate ≈ water price → STABLE ✅
    If observed exchange rate ≠ water price → UNSTABLE ❌
+
+Note: Water price is observed and measured per fiat currency,
+      and that creates the O coin value, not the other way around.
 ```
 
 ### **Step 2: Instability Detection**
