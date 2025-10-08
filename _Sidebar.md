@@ -4,8 +4,7 @@
 
 **📚 Getting Started**
 - [Installation](Installation)
-- [Testing](Testing-Guide)
-  - [Testnet](Testnet-Testing-Guide)
+- [Testing Guide](Testing-Guide)
 
 ---
 

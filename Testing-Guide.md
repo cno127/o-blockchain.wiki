@@ -1,67 +1,275 @@
-# 🌊 O Blockchain - Help & Support
+# O Blockchain Testing Guide
 
-## 🚀 **Quick Start Guide**
+## 🧪 **Testing the O Blockchain**
 
-### **1. Building the O Blockchain**
+This comprehensive guide shows you how to test the O Blockchain on regtest (regression test network), which is perfect for development and testing all features including measurements, stabilization, and multi-currency support.
+
+---
+
+## 🚀 **Quick Start**
+
+### **1. Build O Blockchain**
+
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd bitcoin
+git clone https://github.com/cno127/o-blockchain.git
+cd o-blockchain
 
 # Build the system
 mkdir build && cd build
 cmake ..
 make -j$(nproc)
-
-# Run a single node
-cd ..
-./src/bitcoind -regtest -daemon
 ```
 
-### **2. Running Multi-Node Simulation**
+### **2. Start in Regtest Mode**
+
 ```bash
-# Setup simulation environment
-cd simulation
-./setup_simulation.sh
+cd /Users/o/bitcoin
 
-# Start 5 nodes
-./start_nodes.sh
+# Start the daemon in regtest mode
+./build/bin/bitcoind -regtest -daemon
 
-# Connect nodes
-./connect_nodes.sh
+# Wait a few seconds for it to start
+sleep 3
 
-# Start mining
-./start_mining.sh
+# Check it's running
+./build/bin/bitcoin-cli -regtest getblockchaininfo
 ```
 
-### **3. Basic Operations**
+### **3. Create Wallet and Generate Initial Blocks**
+
 ```bash
-# Check system status
-bitcoin-cli getblockchaininfo
-bitcoin-cli getmeasurementstatistics
-bitcoin-cli getstabilizationstatus
+# Create a wallet
+./build/bin/bitcoin-cli -regtest createwallet "test"
 
-# Initialize exchange rates
-bitcoin-cli initializeexchangerates
+# Generate a new address to receive mining rewards
+ADDRESS=$(./build/bin/bitcoin-cli -regtest getnewaddress)
 
-# Create measurement invitations
-bitcoin-cli createinvites "USD" 10
+# Mine 101 blocks (need 100 confirmations for coinbase maturity)
+./build/bin/bitcoin-cli -regtest generatetoaddress 101 $ADDRESS
+
+# Check your balance (should have 700 * 101 = 70,700 O)
+./build/bin/bitcoin-cli -regtest getbalance
+```
+
+### **4. Test Basic O Blockchain Features**
+
+```bash
+# List all O currencies
+./build/bin/bitcoin-cli -regtest listocurrencies
+
+# Test measurement readiness
+./build/bin/bitcoin-cli -regtest checkmeasurementreadiness "water_price" "USD"
+
+# Get stability status
+./build/bin/bitcoin-cli -regtest getstabilitystatus "OUSD"
+
+# Check measurement statistics
+./build/bin/bitcoin-cli -regtest getmeasurementstatistics
+
+# Get all unstable currencies
+./build/bin/bitcoin-cli -regtest getunstablecurrencies
 ```
 
 ---
 
-## 📚 **Documentation Structure**
+## 📋 **Complete Testing Workflows**
 
-### **Main Documentation Files**
-- **[README.md](README.md)** - Project overview and quick start
-- **[O_BLOCKCHAIN_COMPLETE_SYSTEM.md](O_BLOCKCHAIN_COMPLETE_SYSTEM.md)** - Complete system documentation
-- **[RPC_COMMANDS_REFERENCE.md](RPC_COMMANDS_REFERENCE.md)** - All RPC commands reference
-- **[HELP.md](HELP.md)** - This help file
+### **Test 1: Water Price Measurement Submission**
 
-### **Simulation & Testing**
-- **[simulation/README.md](simulation/README.md)** - Multi-node simulation guide
-- **[simulation/BUILD_AND_TEST_RESULTS.md](simulation/BUILD_AND_TEST_RESULTS.md)** - Build and test results
-- **[simulation/COMPREHENSIVE_TEST_RESULTS.md](simulation/COMPREHENSIVE_TEST_RESULTS.md)** - Comprehensive test results
+```bash
+# Note: This is a conceptual example - actual RPC interface may vary
+
+# Submit a water price measurement
+./build/bin/bitcoin-cli -regtest submitwaterprice \
+  '{
+    "currency_code": "USD",
+    "price": 150,
+    "volume": 1.0,
+    "volume_unit": "L",
+    "source_url": "https://walmart.com/water",
+    "invite_id": "YOUR_INVITE_ID_HERE"
+  }'
+
+# Check if it was accepted
+./build/bin/bitcoin-cli -regtest getmeasurementstatistics
+```
+
+### **Test 2: Volume Validation**
+
+```bash
+# Test metric system (0.9L - 1.1L)
+# Valid: 1.0L
+./build/bin/bitcoin-cli -regtest submitwaterprice \
+  '{"currency_code": "EUR", "price": 120, "volume": 1.0, "volume_unit": "L", ...}'
+
+# Valid: 950mL (0.95L)
+./build/bin/bitcoin-cli -regtest submitwaterprice \
+  '{"currency_code": "EUR", "price": 114, "volume": 950, "volume_unit": "mL", ...}'
+
+# Test imperial system (30-37 fl oz)
+# Valid: 33.8 fl oz
+./build/bin/bitcoin-cli -regtest submitwaterprice \
+  '{"currency_code": "USD", "price": 100, "volume": 33.8, "volume_unit": "fl oz", ...}'
+
+# Invalid: Too small (500mL = 0.5L)
+./build/bin/bitcoin-cli -regtest submitwaterprice \
+  '{"currency_code": "EUR", "price": 60, "volume": 500, "volume_unit": "mL", ...}'
+# Expected: Rejected - volume out of range
+```
+
+**Volume Conversion Tests:**
+```
+Test 1: Metric system (1.0L)
+  Price: 150 cents, Volume: 1.0L
+  Expected price/L: 150 cents/L
+
+Test 2: Metric system (950mL)
+  Price: 143 cents, Volume: 950mL = 0.95L
+  Expected price/L: 143 / 0.95 = 150 cents/L
+
+Test 3: Imperial system (33.8 fl oz)
+  Price: 150 cents, Volume: 33.8 fl oz ≈ 1.0L
+  Expected price/L: 150 cents/L
+
+Test 4: Invalid volume (500mL = 0.5L)
+  Expected: REJECTED (below 0.9L minimum)
+
+Test 5: Invalid volume (2.0L)
+  Expected: REJECTED (above 1.1L maximum)
+```
+
+### **Test 3: Exchange Rate Measurement**
+
+```bash
+# Submit OUSD ↔ USD exchange rate
+./build/bin/bitcoin-cli -regtest submitexchangerate \
+  '{
+    "from_currency": "OUSD",
+    "to_currency": "USD",
+    "exchange_rate": 1.2,
+    "source_url": "https://exchangerate.com",
+    "invite_id": "YOUR_INVITE_ID_HERE"
+  }'
+```
+
+### **Test 4: Currency Stability Detection**
+
+```bash
+# Manually recalculate currency stability
+./build/bin/bitcoin-cli -regtest recalculatecurrencystability 1000
+
+# Check stability status for OUSD
+./build/bin/bitcoin-cli -regtest getstabilitystatus "OUSD"
+
+# Expected output:
+# {
+#   "currency": "OUSD",
+#   "status": "STABLE" or "UNSTABLE",
+#   "water_price": 1.50,
+#   "exchange_rate": 1.50,
+#   "deviation": 0.00 or 0%,
+#   ...
+# }
+```
+
+### **Test 5: Stabilization Mining**
+
+```bash
+# Get list of unstable currencies
+./build/bin/bitcoin-cli -regtest getunstablecurrencies
+
+# Get stabilization statistics
+./build/bin/bitcoin-cli -regtest getstabilizationstats
+
+# Mine a block and check if stabilization coins were created
+./build/bin/bitcoin-cli -regtest generatetoaddress 1 $ADDRESS
+
+# Check stabilization history
+./build/bin/bitcoin-cli -regtest getstabilizationhistory "OUSD" 0 1000
+```
+
+### **Test 6: Measurement Invitations**
+
+```bash
+# Create water price measurement invites
+./build/bin/bitcoin-cli -regtest createinvites 10 "water_price" "USD"
+
+# Create exchange rate measurement invites
+./build/bin/bitcoin-cli -regtest createinvites 10 "exchange_rate" "OUSD"
+
+# Check and create automatic invitations
+./build/bin/bitcoin-cli -regtest checkandcreateinvitations
+
+# Monitor measurement targets
+./build/bin/bitcoin-cli -regtest monitormeasurementtargets
+```
+
+### **Test 7: Blocked Region Measurements**
+
+```bash
+# Test external user measuring blocked region
+# User from Switzerland measuring China water prices
+
+# Should work:
+# - User country: CH (allowed)
+# - Target region: CN (blocked)
+# - User type: External
+# - Expected: Measurement accepted, full rewards
+
+# Should fail:
+# - User country: CN (blocked)
+# - Target region: CN (blocked)
+# - User type: Local
+# - Expected: Measurement rejected (legal protection)
+```
+
+---
+
+## 🔧 **Advanced Testing: Multi-Node Setup**
+
+### **Setup Multiple Nodes:**
+
+Create a test network with multiple nodes to test consensus and p2p features.
+
+**Node 1 (Port 18444):**
+```bash
+./build/bin/bitcoind -regtest -daemon \
+  -port=18444 \
+  -rpcport=18443 \
+  -datadir=/tmp/o-node1
+```
+
+**Node 2 (Port 18445):**
+```bash
+./build/bin/bitcoind -regtest -daemon \
+  -port=18445 \
+  -rpcport=18446 \
+  -datadir=/tmp/o-node2 \
+  -connect=127.0.0.1:18444
+```
+
+**Node 3 (Port 18447):**
+```bash
+./build/bin/bitcoind -regtest -daemon \
+  -port=18447 \
+  -rpcport=18448 \
+  -datadir=/tmp/o-node3 \
+  -connect=127.0.0.1:18444
+```
+
+### **Test Consensus:**
+
+```bash
+# Mine on node 1
+./build/bin/bitcoin-cli -regtest -rpcport=18443 generatetoaddress 1 $ADDRESS
+
+# Check all nodes have same block
+./build/bin/bitcoin-cli -regtest -rpcport=18443 getblockcount
+./build/bin/bitcoin-cli -regtest -rpcport=18446 getblockcount
+./build/bin/bitcoin-cli -regtest -rpcport=18448 getblockcount
+# All should show same height
+```
 
 ---
 
@@ -70,55 +278,125 @@ bitcoin-cli createinvites "USD" 10
 ### **System Monitoring**
 ```bash
 # Check overall system health
-bitcoin-cli getblockchaininfo
-bitcoin-cli getmeasurementstatistics
-bitcoin-cli getstabilizationstatus
-bitcoin-cli getexchangeratestatistics
+bitcoin-cli -regtest getblockchaininfo
+bitcoin-cli -regtest getmeasurementstatistics
+bitcoin-cli -regtest getstabilizationstatus
+bitcoin-cli -regtest getexchangeratestatistics
 
 # Monitor measurement targets
-bitcoin-cli monitormeasurementtargets
-bitcoin-cli getmeasurementtargetstatistics
+bitcoin-cli -regtest monitormeasurementtargets
+bitcoin-cli -regtest getmeasurementtargetstatistics
 
 # Check readiness status
-bitcoin-cli getreadinessstatistics
+bitcoin-cli -regtest getreadinessstatistics
 ```
 
 ### **Measurement Management**
 ```bash
 # Submit measurements
-bitcoin-cli submitwaterpricewithvalidation "USD" 1.50 "user_online" "https://example.com"
-bitcoin-cli submitexchangeratewithvalidation "OUSD" "USD" 1.0 "user_offline" "" "New York, USA"
+bitcoin-cli -regtest submitwaterpricewithvalidation "USD" 1.50 "user_online" "https://example.com"
+bitcoin-cli -regtest submitexchangeratewithvalidation "OUSD" "USD" 1.0 "user_offline" "" "New York, USA"
 
 # Validate measurements
-bitcoin-cli validatemeasurement <measurement_id> true "Valid measurement"
+bitcoin-cli -regtest validatemeasurement <measurement_id> true "Valid measurement"
 
 # Check averages
-bitcoin-cli getaveragewaterpricewithconfidence "USD" 7
-bitcoin-cli getaverageexchangeratewithconfidence "OUSD" "USD" 7
+bitcoin-cli -regtest getaveragewaterpricewithconfidence "USD" 7
+bitcoin-cli -regtest getaverageexchangeratewithconfidence "OUSD" "USD" 7
 ```
 
 ### **Invitation Management**
 ```bash
 # Create invitations
-bitcoin-cli createinvites "USD" 10
+bitcoin-cli -regtest createinvites "USD" 10
 
 # Check automatic invitations
-bitcoin-cli checkandcreateinvitations
+bitcoin-cli -regtest checkandcreateinvitations
 
 # Get invitation statistics
-bitcoin-cli getinvitationstatistics
+bitcoin-cli -regtest getinvitationstatistics
 ```
 
 ### **Stabilization Monitoring**
 ```bash
 # Check stabilization status
-bitcoin-cli getstabilizationstatus
+bitcoin-cli -regtest getstabilizationstatus
 
 # Get stabilization history
-bitcoin-cli getstabilizationhistory 7
+bitcoin-cli -regtest getstabilizationhistory 7
 
 # Check integration status
-bitcoin-cli getstabilizationintegrationstatus
+bitcoin-cli -regtest getstabilizationintegrationstatus
+```
+
+---
+
+## 📊 **System Status Commands**
+
+### **Health Check Commands**
+```bash
+# Overall system health
+bitcoin-cli -regtest getblockchaininfo
+bitcoin-cli -regtest getnetworkinfo
+bitcoin-cli -regtest getwalletinfo
+
+# Measurement system health
+bitcoin-cli -regtest getmeasurementstatistics
+bitcoin-cli -regtest getmeasurementtargetstatistics
+bitcoin-cli -regtest getinvitationstatistics
+
+# Stabilization system health
+bitcoin-cli -regtest getstabilizationstatus
+bitcoin-cli -regtest getstabilizationintegrationstatus
+
+# Exchange rate system health
+bitcoin-cli -regtest getexchangeratestatistics
+bitcoin-cli -regtest getexchangerateconfig
+```
+
+### **Performance Monitoring**
+```bash
+# Mining performance
+bitcoin-cli -regtest getminingstats
+bitcoin-cli -regtest getbusinessminerstats
+
+# Network performance
+bitcoin-cli -regtest getpeerinfo
+bitcoin-cli -regtest getconnectioncount
+
+# Measurement performance
+bitcoin-cli -regtest getmeasurementrewardsstatistics
+bitcoin-cli -regtest getmeasurementvolatility "water" "USD" 7
+```
+
+---
+
+## 🔍 **Debugging Commands**
+
+### **Detailed Information**
+```bash
+# Get detailed measurement information
+bitcoin-cli -regtest getaveragewaterpricewithconfidence "USD" 30
+bitcoin-cli -regtest getdynamicmeasurementtarget "water" "USD"
+bitcoin-cli -regtest getgaussianrange "water" "USD"
+
+# Get detailed exchange rate information
+bitcoin-cli -regtest getexchangeratestatus "OUSD" "USD"
+bitcoin-cli -regtest getmeasurementtrend "OUSD" "USD"
+
+# Get detailed readiness information
+bitcoin-cli -regtest getdetailedreadinessstatus "USD" "water"
+bitcoin-cli -regtest getreadinessstatistics
+```
+
+### **Configuration Information**
+```bash
+# Get system configurations
+bitcoin-cli -regtest getbusinessminingconfig
+bitcoin-cli -regtest getstabilizationconfig
+bitcoin-cli -regtest getexchangerateconfig
+bitcoin-cli -regtest getreadinessconfig
+bitcoin-cli -regtest getmeasurementrewardsconfig
 ```
 
 ---
@@ -139,139 +417,426 @@ make -j$(nproc)
 #### **Node Connection Issues**
 ```bash
 # Check node status
-bitcoin-cli getpeerinfo
-bitcoin-cli getconnectioncount
+bitcoin-cli -regtest getpeerinfo
+bitcoin-cli -regtest getconnectioncount
 
-# Restart nodes
-cd simulation
-./stop_nodes.sh
-./start_nodes.sh
-./connect_nodes.sh
+# Restart node
+bitcoin-cli -regtest stop
+sleep 3
+./build/bin/bitcoind -regtest -daemon
 ```
 
 #### **Measurement Issues**
 ```bash
 # Check measurement statistics
-bitcoin-cli getmeasurementstatistics
+bitcoin-cli -regtest getmeasurementstatistics
 
 # Check readiness status
-bitcoin-cli getreadinessstatus "USD" "water"
+bitcoin-cli -regtest getreadinessstatus "USD" "water"
 
 # Check measurement gaps
-bitcoin-cli getmeasurementgap "water" "USD"
+bitcoin-cli -regtest getmeasurementgap "water" "USD"
 ```
 
 #### **Stabilization Issues**
 ```bash
 # Check stabilization status
-bitcoin-cli getstabilizationstatus
+bitcoin-cli -regtest getstabilizationstatus
 
 # Check exchange rate status
-bitcoin-cli getexchangeratestatus "OUSD" "USD"
+bitcoin-cli -regtest getexchangeratestatus "OUSD" "USD"
 
 # Check currency disappearance
-bitcoin-cli detectcurrencydisappearance "OUSD" "USD"
+bitcoin-cli -regtest detectcurrencydisappearance "OUSD" "USD"
+```
+
+#### **Problem: "Cannot obtain lock on directory"**
+```bash
+# Another instance is running
+./build/bin/bitcoin-cli -regtest stop
+# Or kill it
+pkill -f bitcoind
+```
+
+#### **Problem: "Connection refused"**
+```bash
+# Daemon not started or still starting
+./build/bin/bitcoind -regtest -daemon
+sleep 5  # Wait longer for startup
+```
+
+#### **Problem: "Method not found"**
+```bash
+# RPC command may not be registered or daemon needs restart
+./build/bin/bitcoin-cli -regtest stop
+./build/bin/bitcoind -regtest -daemon
+```
+
+#### **Problem: "Insufficient funds"**
+```bash
+# Need to mine blocks first
+ADDRESS=$(./build/bin/bitcoin-cli -regtest getnewaddress)
+./build/bin/bitcoin-cli -regtest generatetoaddress 101 $ADDRESS
+```
+
+#### **Problem: "No wallet is loaded"**
+```bash
+# Create and load a wallet
+./build/bin/bitcoin-cli -regtest createwallet "test"
+# Or load existing wallet
+./build/bin/bitcoin-cli -regtest loadwallet "test"
 ```
 
 ### **Log Files**
 ```bash
 # Check main log
-tail -f ~/.bitcoin/regtest/debug.log
+tail -f ~/Library/Application\ Support/Bitcoin/regtest/debug.log
 
-# Check simulation logs
-tail -f simulation/logs/node_1.log
-tail -f simulation/logs/node_2.log
+# Filter for O Blockchain specific logs
+tail -f ~/Library/Application\ Support/Bitcoin/regtest/debug.log | grep "O Measurement"
+tail -f ~/Library/Application\ Support/Bitcoin/regtest/debug.log | grep "O Stabilization"
+tail -f ~/Library/Application\ Support/Bitcoin/regtest/debug.log | grep "O Volume"
+```
+
+### **Debug Mode:**
+```bash
+# Start with debug logging enabled
+./build/bin/bitcoind -regtest -daemon -debug=all
+
+# Or specific debug categories
+./build/bin/bitcoind -regtest -daemon -debug=net -debug=mempool
 ```
 
 ---
 
-## 📊 **System Status Commands**
+## 📊 **Testing Scenarios**
 
-### **Health Check Commands**
+### **Scenario 1: Test Water Price Measurement Flow**
+
 ```bash
-# Overall system health
-bitcoin-cli getblockchaininfo
-bitcoin-cli getnetworkinfo
-bitcoin-cli getwalletinfo
+# Step 1: Create invitations
+./build/bin/bitcoin-cli -regtest createinvites 5 "water_price" "USD"
 
-# Measurement system health
-bitcoin-cli getmeasurementstatistics
-bitcoin-cli getmeasurementtargetstatistics
-bitcoin-cli getinvitationstatistics
+# Step 2: Submit measurements (using invite IDs from step 1)
+# Submit 5 different water price measurements with different volumes
+./build/bin/bitcoin-cli -regtest submitwaterprice '{...}'
 
-# Stabilization system health
-bitcoin-cli getstabilizationstatus
-bitcoin-cli getstabilizationintegrationstatus
+# Step 3: Validate measurements (simulate peer validation)
+./build/bin/bitcoin-cli -regtest validatemeasurement MEASUREMENT_ID
 
-# Exchange rate system health
-bitcoin-cli getexchangeratestatistics
-bitcoin-cli getexchangerateconfig
+# Step 4: Calculate daily average
+./build/bin/bitcoin-cli -regtest getaveragewaterprice "USD" 7
+
+# Step 5: Check if average is calculated correctly
+./build/bin/bitcoin-cli -regtest getdailyaveragewaterprice "USD"
 ```
 
-### **Performance Monitoring**
+### **Scenario 2: Test Stabilization Mining**
+
 ```bash
-# Mining performance
-bitcoin-cli getminingstats
-bitcoin-cli getbusinessminerstats
+# Step 1: Initialize exchange rates
+./build/bin/bitcoin-cli -regtest initializeexchangerate "OUSD" "USD"
 
-# Network performance
-bitcoin-cli getpeerinfo
-bitcoin-cli getconnectioncount
+# Step 2: Submit multiple exchange rate measurements
+# Simulate unstable rate (e.g., 1.5:1 instead of 1.2:1)
+for i in {1..10}; do
+  ./build/bin/bitcoin-cli -regtest submitexchangerate '{
+    "from_currency": "OUSD",
+    "to_currency": "USD", 
+    "exchange_rate": 1.5,
+    ...
+  }'
+done
 
-# Measurement performance
-bitcoin-cli getmeasurementrewardsstatistics
-bitcoin-cli getmeasurementvolatility "water" "USD" 7
-```
+# Step 3: Recalculate stability
+./build/bin/bitcoin-cli -regtest recalculatecurrencystability 1000
 
----
+# Step 4: Check if OUSD is marked unstable
+./build/bin/bitcoin-cli -regtest getstabilitystatus "OUSD"
+# Expected: status = "UNSTABLE"
 
-## 🔍 **Debugging Commands**
+# Step 5: Mine a block and check stabilization coins
+./build/bin/bitcoin-cli -regtest generatetoaddress 1 $ADDRESS
 
-### **Detailed Information**
-```bash
-# Get detailed measurement information
-bitcoin-cli getaveragewaterpricewithconfidence "USD" 30
-bitcoin-cli getdynamicmeasurementtarget "water" "USD"
-bitcoin-cli getgaussianrange "water" "USD"
+# Step 6: Check stabilization history
+./build/bin/bitcoin-cli -regtest getstabilizationhistory "OUSD" 0 1000
 
-# Get detailed exchange rate information
-bitcoin-cli getexchangeratestatus "OUSD" "USD"
-bitcoin-cli getmeasurementtrend "OUSD" "USD"
-
-# Get detailed readiness information
-bitcoin-cli getdetailedreadinessstatus "USD" "water"
-bitcoin-cli getreadinessstatistics
-```
-
-### **Configuration Information**
-```bash
-# Get system configurations
-bitcoin-cli getbusinessminingconfig
-bitcoin-cli getstabilizationconfig
-bitcoin-cli getexchangerateconfig
-bitcoin-cli getreadinessconfig
-bitcoin-cli getmeasurementrewardsconfig
+# Step 7: Verify coins were distributed
+./build/bin/bitcoin-cli -regtest getstabilizationstats
 ```
 
 ---
 
-## 📞 **Support Resources**
+## 🔍 **Useful Testing Commands**
 
-### **Documentation**
-- **Complete System Documentation**: [O_BLOCKCHAIN_COMPLETE_SYSTEM.md](O_BLOCKCHAIN_COMPLETE_SYSTEM.md)
-- **RPC Commands Reference**: [RPC_COMMANDS_REFERENCE.md](RPC_COMMANDS_REFERENCE.md)
-- **Simulation Guide**: [simulation/README.md](simulation/README.md)
+### **Blockchain Status:**
+```bash
+# Get blockchain info
+./build/bin/bitcoin-cli -regtest getblockchaininfo
 
-### **Testing & Validation**
-- **Build Results**: [simulation/BUILD_AND_TEST_RESULTS.md](simulation/BUILD_AND_TEST_RESULTS.md)
-- **Test Results**: [simulation/COMPREHENSIVE_TEST_RESULTS.md](simulation/COMPREHENSIVE_TEST_RESULTS.md)
+# Get network info
+./build/bin/bitcoin-cli -regtest getnetworkinfo
 
-### **Getting Help**
-1. **Check Documentation**: Start with the complete system documentation
-2. **Review RPC Commands**: Use the RPC commands reference
-3. **Run Health Checks**: Use the system status commands
-4. **Check Logs**: Review log files for error messages
-5. **Test with Simulation**: Use the multi-node simulation environment
+# Get peer info (for multi-node testing)
+./build/bin/bitcoin-cli -regtest getpeerinfo
+
+# Get block count
+./build/bin/bitcoin-cli -regtest getblockcount
+
+# Get block by height
+./build/bin/bitcoin-cli -regtest getblockhash 100
+./build/bin/bitcoin-cli -regtest getblock BLOCKHASH
+```
+
+### **Wallet Operations:**
+```bash
+# Create new address
+./build/bin/bitcoin-cli -regtest getnewaddress
+
+# Get balance
+./build/bin/bitcoin-cli -regtest getbalance
+
+# List transactions
+./build/bin/bitcoin-cli -regtest listtransactions
+
+# Send transaction
+./build/bin/bitcoin-cli -regtest sendtoaddress ADDRESS AMOUNT
+```
+
+### **O Blockchain Specific:**
+```bash
+# Measurement System
+./build/bin/bitcoin-cli -regtest getmeasurementstatistics
+./build/bin/bitcoin-cli -regtest getaveragewaterprice CURRENCY DAYS
+./build/bin/bitcoin-cli -regtest checkmeasurementreadiness TYPE CURRENCY
+
+# Stabilization System
+./build/bin/bitcoin-cli -regtest getstabilitystatus CURRENCY
+./build/bin/bitcoin-cli -regtest getunstablecurrencies
+./build/bin/bitcoin-cli -regtest getstablestcurrencies
+./build/bin/bitcoin-cli -regtest getstabilizationstats
+
+# User Verification
+./build/bin/bitcoin-cli -regtest getrecommendedverificationmethod COUNTRY
+./build/bin/bitcoin-cli -regtest doescountryrequirekyc COUNTRY
+
+# Exchange Rate Initialization
+./build/bin/bitcoin-cli -regtest initializeexchangerate OCURRENCY FIAT
+./build/bin/bitcoin-cli -regtest getexchangeratestatus OCURRENCY
+
+# Currency Operations
+./build/bin/bitcoin-cli -regtest listocurrencies
+./build/bin/bitcoin-cli -regtest getocurrencyinfo CURRENCY
+```
+
+---
+
+## 🧹 **Cleanup and Reset**
+
+### **Stop Daemon:**
+```bash
+./build/bin/bitcoin-cli -regtest stop
+```
+
+### **Reset Testnet Data (Fresh Start):**
+```bash
+# Stop daemon
+./build/bin/bitcoin-cli -regtest stop
+
+# Wait for shutdown
+sleep 3
+
+# Remove regtest data directory
+rm -rf ~/Library/Application\ Support/Bitcoin/regtest/
+
+# Start fresh
+./build/bin/bitcoind -regtest -daemon
+```
+
+### **Kill Stuck Processes:**
+```bash
+# Find bitcoind processes
+ps aux | grep bitcoind
+
+# Kill all bitcoind
+pkill -f bitcoind
+
+# Or kill specific PID
+kill -9 PID
+```
+
+### **Quick Reset Script:**
+```bash
+#!/bin/bash
+# save as reset-testnet.sh
+
+echo "Stopping O Blockchain..."
+./build/bin/bitcoin-cli -regtest stop
+sleep 3
+
+echo "Cleaning data..."
+rm -rf ~/Library/Application\ Support/Bitcoin/regtest/
+
+echo "Starting fresh..."
+./build/bin/bitcoind -regtest -daemon
+sleep 3
+
+echo "Creating wallet..."
+./build/bin/bitcoin-cli -regtest createwallet "test"
+
+echo "Generating initial blocks..."
+ADDRESS=$(./build/bin/bitcoin-cli -regtest getnewaddress)
+./build/bin/bitcoin-cli -regtest generatetoaddress 101 $ADDRESS
+
+echo "Ready for testing!"
+./build/bin/bitcoin-cli -regtest getblockchaininfo
+```
+
+---
+
+## 🔬 **Testing Configuration Options**
+
+### **Custom Configuration File:**
+
+Create `~/Library/Application Support/Bitcoin/bitcoin.conf`:
+
+```ini
+# O Blockchain Regtest Configuration
+
+[regtest]
+# Network
+port=18444
+rpcport=18443
+rpcuser=youruser
+rpcpassword=yourpassword
+
+# Logging
+debug=net
+debug=mempool
+debuglogfile=/tmp/o-blockchain-debug.log
+
+# Mining
+blockminsize=0
+blockmaxsize=750000
+
+# Performance
+maxconnections=125
+maxmempool=300
+
+# O Blockchain Specific
+# Add any custom O Blockchain settings here
+```
+
+### **Command Line Options:**
+```bash
+./build/bin/bitcoind -regtest -daemon \
+  -port=18444 \
+  -rpcport=18443 \
+  -rpcuser=test \
+  -rpcpassword=test \
+  -debug=all \
+  -printtoconsole
+```
+
+---
+
+## 📊 **Testing Checklist**
+
+### **Basic Functionality:**
+- [ ] Daemon starts successfully
+- [ ] Can create wallet
+- [ ] Can mine blocks
+- [ ] Can create addresses
+- [ ] Can send transactions
+- [ ] Blocks propagate between nodes
+
+### **O Blockchain Features:**
+
+**Measurement System:**
+- [ ] Can create water price measurement invites
+- [ ] Can submit water price measurements (online)
+- [ ] Can submit water price measurements (offline)
+- [ ] Volume validation works (0.9L-1.1L)
+- [ ] Volume validation works (30-37 fl oz)
+- [ ] Volume conversion to liters works correctly
+- [ ] Invalid volumes are rejected
+- [ ] Can validate measurements (peer validation)
+- [ ] Daily averages are calculated
+- [ ] Can create exchange rate measurement invites
+- [ ] Can submit exchange rate measurements
+- [ ] Exchange rate validation works
+
+**Stabilization Mining:**
+- [ ] Currency stability is detected correctly
+- [ ] Unstable currencies are identified
+- [ ] Stabilization coins are calculated correctly
+- [ ] Recipient selection works (stable-region users)
+- [ ] Stabilization coins are created in blocks
+- [ ] Stabilization coins are distributed correctly
+- [ ] Stabilization history is tracked
+
+**Security:**
+- [ ] Invite ID theft prevention works
+- [ ] Submitter must match invited user
+- [ ] Cannot use expired invites
+- [ ] Cannot use already-used invites
+- [ ] Volume range validation prevents manipulation
+
+**Geographic Access:**
+- [ ] KYC required for USA users
+- [ ] Privacy methods allowed for crypto-friendly countries
+- [ ] Blocked regions cannot receive local invites
+- [ ] External users can measure blocked regions
+
+---
+
+## 🎯 **Performance Testing**
+
+### **Stress Test: Rapid Block Generation**
+```bash
+# Generate 1000 blocks quickly
+for i in {1..10}; do
+  ./build/bin/bitcoin-cli -regtest generatetoaddress 100 $ADDRESS
+done
+
+# Check performance
+./build/bin/bitcoin-cli -regtest getblockchaininfo
+```
+
+### **Load Test: Multiple Measurements**
+```bash
+# Simulate high measurement volume
+# Create 100 invites
+./build/bin/bitcoin-cli -regtest createinvites 100 "water_price" "USD"
+
+# Submit multiple measurements (would need scripting)
+# Test system can handle high volume
+```
+
+---
+
+## 💡 **Pro Tips**
+
+### **Fast Testing:**
+```bash
+# Alias for convenience
+alias o-cli="./build/bin/bitcoin-cli -regtest"
+alias o-daemon="./build/bin/bitcoind -regtest -daemon"
+
+# Now you can use:
+o-cli getblockchaininfo
+o-cli generatetoaddress 10 $ADDRESS
+```
+
+### **Data Directory Management:**
+```bash
+# Use custom data directory for testing
+./build/bin/bitcoind -regtest -daemon -datadir=/tmp/o-test-1
+
+# Allows multiple independent test environments
+./build/bin/bitcoind -regtest -daemon -datadir=/tmp/o-test-2
+./build/bin/bitcoind -regtest -daemon -datadir=/tmp/o-test-3
+```
 
 ---
 
@@ -302,13 +867,13 @@ bitcoin-cli getmeasurementrewardsconfig
 ### **Custom Configurations**
 ```bash
 # Update business mining parameters
-bitcoin-cli updatebusinessminingparams 10000 100 3600
+bitcoin-cli -regtest updatebusinessminingparams 10000 100 3600
 
 # Update stabilization parameters
-bitcoin-cli updatestabilizationparams 0.05 1000 10000
+bitcoin-cli -regtest updatestabilizationparams 0.05 1000 10000
 
 # Update exchange rate parameters
-bitcoin-cli updateexchangerateparams 10 0.1 0.2
+bitcoin-cli -regtest updateexchangerateparams 10 0.1 0.2
 ```
 
 ### **Automated Operations**
@@ -321,4 +886,46 @@ bitcoin-cli updateexchangerateparams 10 0.1 0.2
 
 ---
 
+## 🎉 **Ready to Test!**
+
+The O Blockchain is now ready for comprehensive testing on regtest. You can:
+
+1. ✅ Test all measurement features
+2. ✅ Test volume validation and conversion
+3. ✅ Test stabilization mining
+4. ✅ Test currency stability detection
+5. ✅ Test multi-node consensus
+6. ✅ Test blocked region policies
+7. ✅ Test all 142 O currencies
+
+**Start testing with:**
+```bash
+cd /Users/o/bitcoin
+./build/bin/bitcoind -regtest -daemon
+sleep 3
+./build/bin/bitcoin-cli -regtest createwallet "test"
+ADDRESS=$(./build/bin/bitcoin-cli -regtest getnewaddress)
+./build/bin/bitcoin-cli -regtest generatetoaddress 101 $ADDRESS
+./build/bin/bitcoin-cli -regtest getblockchaininfo
+```
+
+Happy testing! 🚀
+
+---
+
+## 📞 **Support Resources**
+
+### **Getting Help**
+1. **Check Documentation**: Start with the [Architecture Overview](Architecture-Overview)
+2. **Review RPC Commands**: See [RPC Commands](RPC-Commands) reference
+3. **Run Health Checks**: Use the system status commands above
+4. **Check Logs**: Review log files for error messages
+5. **Ask Community**: Visit [FAQ](FAQ) or [Contact](Contact) us
+
+---
+
 **For more detailed information, see the complete system documentation and RPC commands reference.**
+
+**Status:** ✅ **READY FOR TESTING**
+
+*Test early, test often, and help make O Blockchain better!* 🧪💧
