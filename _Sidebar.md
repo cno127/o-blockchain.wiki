@@ -32,8 +32,7 @@
 ---
 
 **🌍 Currency Coverage**
-- [Country Mapping](Country-Mapping)
-- [Coverage Summary](Coverage-Summary)
+- [Currency Coverage](Currency-Coverage)
 
 ---
 
