@@ -27,7 +27,6 @@ O Blockchain is the world's first water price-based stablecoin system built on B
 - **France**: Could return to the "Franc" as a water-based coin
 - **Germany**: Could use "Deutsche Mark" again as a water-based version
 - **Europe**: Could call it "O-Euro" or just "Euro"
-- **PesoLand**: Could use "O-Peso" alongside regular Pesos, or if the Peso currency disappears, just reuse the name "Peso" for the reevaluated water-based coin
 - **Any country**: Free to choose names that resonate with their culture and history
 
 It's really up to people's preferences. The foundation provides the technology; communities choose the names.
