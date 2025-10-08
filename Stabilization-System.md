@@ -16,6 +16,8 @@ Why? Economic pressure:
   - Stable regions are rewarded for maintaining stability
   - Creates global incentive for price stability
   - Self-correcting economic system
+  - Encourages both governments AND users to keep the exchange rate
+    between O currencies and their fiat currencies stable
 ```
 
 ---
