@@ -265,7 +265,7 @@ Plus stabilization mining for maintaining currency stability.
 
 ### What are the mining rewards?
 
-- **Block Reward**: 50 O (constant, no halving)
+- **Block Reward**: 700 O (constant, no halving)
 - **Stabilization Rewards**: Dynamic based on volatility
 - **Total Supply**: Unlimited (stablecoin nature)
 

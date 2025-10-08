@@ -314,7 +314,7 @@ Problems:
 **How O Coin is Created:**
 ```
 1. Mining Rewards (Block rewards)
-   - Constant 50 O per block (no halving)
+   - Constant 700 O per block (no halving)
    - Distributed to miners (PoW/PoB)
    - Sustainable, ongoing creation
    
