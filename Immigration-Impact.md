@@ -1,19 +1,5 @@
 # How O Coin UBI Could Potentially Impact Mass Immigration
 
-## ⚠️ Important Disclaimer
-
-**This document is a theoretical analysis, not a concrete plan.**
-
-- **Theoretical exploration**: Analyzes potential immigration impacts IF UBI were implemented with O Coin
-- **Not a proposal**: UBI is not currently planned or designed
-- **Community decision**: Any UBI implementation would require community governance and consensus
-- **Prototype stage**: O Blockchain is in early development
-- **Research purpose**: Stimulates discussion about economic and social implications
-
-**This document explores how UBI with O Coin's unique properties could theoretically affect global migration patterns. It is NOT a commitment to implement UBI or a prediction of specific outcomes.**
-
----
-
 ## 🌍 **The Immigration Paradox: Addressing the Root Cause**
 
 Mass immigration is one of the most contentious issues of our time. But what if we're solving the wrong problem? Instead of managing migration flows, what if economic systems could address the desperation that drives them?

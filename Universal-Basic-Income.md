@@ -1,29 +1,5 @@
 # O Coin: Theoretical Analysis as a Universal Basic Income Currency
 
-## ⚠️ Important Disclaimer
-
-**This document explores ONE POSSIBLE theoretical implementation of UBI using O Coin.**
-
-- **Not a concrete proposal**: UBI implementation is NOT currently planned or designed
-- **Theoretical exploration**: This analyzes why O Coin's design could support UBI
-- **Community decision**: Any actual UBI would require extensive community governance, economic modeling, and global consensus
-- **Early stage**: O Blockchain is in prototype/development - UBI is a long-term vision only
-- **Open question**: Whether and how to implement UBI would be decided by the community, not developers
-
-**This document exists to:**
-- Explain O Coin's theoretical suitability for UBI
-- Explore one possible approach
-- Stimulate discussion and research
-- Demonstrate the economic properties that make it possible
-
-**It does NOT:**
-- Propose a specific UBI implementation
-- Commit to any UBI amounts or mechanisms
-- Represent a development roadmap
-- Make promises about future features
-
----
-
 ## 🌍 **Why O Coin's Design Could Support Global UBI**
 
 Universal Basic Income (UBI) has been proposed as a solution to poverty, inequality, and technological unemployment. However, every UBI proposal faces fundamental challenges: What currency to use? How to maintain stability? How to ensure fairness across borders? How to prevent inflation?
