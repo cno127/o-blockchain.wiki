@@ -12,7 +12,8 @@ Stabilization mining is the **revolutionary mechanism** that makes the O Blockch
 Unstable Currency → Creates Coins → Distributes to Stable Currency Users
 
 Why? Economic pressure:
-  - Unstable regions "pay" for their instability
+  - Unstable region's users can't receive stabilization rewards while their
+    instability creates coins for others, they are in fact diluting their own wealth
   - Stable regions are rewarded for maintaining stability
   - Creates global incentive for price stability
   - Self-correcting economic system
