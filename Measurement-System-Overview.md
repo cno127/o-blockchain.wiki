@@ -285,7 +285,7 @@ All coins created during block mining (no pre-existing funds)
 ├─────────────────────────────────────────────────────────────┤
 │ Block is mined → Coinbase transaction created:             │
 │                                                             │
-│ [Mining Reward: 50.00 O]                                   │
+│ [Mining Reward: 700.00 O]                                  │
 │ [Measurement Reward: 100.00 O → Submitter]                 │
 │ [Validation Reward 1: 80.00 O → Validator 1]               │
 │ [Validation Reward 2: 80.00 O → Validator 2]               │
@@ -532,11 +532,11 @@ Multiple sources → Higher reliability
 5. ✅ **Consensus** - Multiple validators must agree
 
 ### **Measurements are Invite-Only:**
-- **Blockchain selects users** - Users cannot submit measurements without invitation
-- **One invite per user** - Blockchain picks specific user for specific measurement
+- **Blockchain randomly selects users** - Users cannot submit measurements without invitation
+- **One invite per user** - Blockchain randomly picks specific user for specific measurement
 - **User chooses method** - Once invited, user decides online or offline submission
 - **Reward adjusts** - Based on method chosen (online: 10 O, offline: 100 O)
-- **No open submission** - Cannot measure water prices without being invited by the system
+- **No open submission** - Cannot measure water prices without being randomly invited by the system
 
 ### **Security is Robust:**
 - Cannot steal invites (cryptographic binding)

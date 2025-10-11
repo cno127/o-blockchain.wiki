@@ -71,7 +71,7 @@ O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that
 
 ### 1. Water Price-Based Stability
 - 1 O = 1 liter of bottled water price (universal basic need)
-- Water prices measured by actual users in each country
+- Water prices measured by randomly selected users and bots in each country
 - Exchange rates calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR)
 - Economic incentives (coin creation for stable holders, dilution of unstable holders) force actors to maintain theoretical exchange rates
 - Same relative value globally (1 O always equals 1 liter of water in each currency)
@@ -170,7 +170,7 @@ See [Contributing Guide](Contributing) for details.
 ## ❓ Quick FAQ
 
 **Q: How are exchange rates maintained?**  
-A: Users measure bottled water prices globally. Theoretical exchange rates are calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR). When market rates deviate from this, new coins are created and given to stable currency holders, diluting unstable holders. This creates economic pressure to maintain the theoretical water price-based rates.
+A: Randomly selected users and bots measure bottled water prices globally. Theoretical exchange rates are calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR). When market rates deviate from this, new coins are created and given to stable currency holders, diluting unstable holders. This creates economic pressure to maintain the theoretical water price-based rates.
 
 **Q: Why 142 currencies instead of one?**  
 A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.

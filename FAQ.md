@@ -43,7 +43,7 @@ It's really up to people's preferences. The foundation provides the technology; 
 
 ### How are exchange rates maintained between O currencies?
 
-Users around the world measure bottled water prices in their local currency. Exchange rates are calculated from water price ratios:
+Randomly selected users and bots around the world measure bottled water prices in their local currency. Exchange rates are calculated from water price ratios:
 
 **Exchange Rate Formula:**
 ```
@@ -90,7 +90,7 @@ The more unstable a currency becomes, the more coins are created for stable hold
 
 ### How does the measurement system work?
 
-1. Qualified users receive invitations to measure water prices
+1. Randomly selected qualified users receive invitations to measure water prices
 2. They submit measurements (online or offline) with proof
 3. Multiple validators confirm each measurement
 4. Statistical analysis ensures accuracy
