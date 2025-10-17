@@ -12,13 +12,21 @@ Stabilization mining is the **revolutionary mechanism** that makes the O Blockch
 Unstable Currency → Creates Coins → Distributes to Stable Currency Users
 
 Why? Economic pressure:
-  - Unstable region's users can't receive stabilization rewards while their
-    instability creates coins for others, they are in fact diluting their own wealth
+  - Unstable regions "pay" for their instability
   - Stable regions are rewarded for maintaining stability
   - Creates global incentive for price stability
   - Self-correcting economic system
-  - Encourages both governments AND users to keep the exchange rate
-    between O currencies and their fiat currencies stable
+```
+
+### **Real-World Analogy:**
+```
+Traditional Economy:
+  Bad fiscal policy → Inflation → Citizens suffer
+
+O Blockchain:
+  Bad fiscal policy → Triggers stabilization → 
+  Citizens in stable countries rewarded →
+  Incentive for global price stability
 ```
 
 ---
@@ -548,57 +556,6 @@ Eligibility:
 Why? Rewards are tied to the economic stability of
 your place of origin, not current residence.
 ```
-
-**🌍 Immigration Impact:**
-
-This birth currency rule is the **main reason why O Coin can reverse mass immigration**:
-
-```
-Traditional System:
-  Economic instability → People migrate → Brain drain → Origin country suffers more
-
-O Blockchain System:
-  Economic instability → Stabilization rewards tied to birth country →
-  Incentive to stay and stabilize home economy →
-  UBI paid in birth currency → No economic advantage to migrate
-
-Key Principle:
-  By tying rewards (and future UBI) to country of birth rather than residence,
-  O Blockchain removes the primary economic incentive for mass migration.
-  
-Result:
-  ✅ People stay in their home countries
-  ✅ Local economies strengthen
-  ✅ Brain drain reversed
-  ✅ Cultural preservation
-  ✅ Reduced immigration pressure globally
-```
-
-**Example:**
-```
-Syrian citizen migrates to Germany due to economic collapse:
-
-Traditional outcome:
-  - Syria loses educated citizen
-  - Germany gains worker (but faces integration challenges)
-  - Syrian family left behind suffers
-  
-With O Blockchain:
-  - Syrian receives UBI in O_SYP (Syrian Pound O currency)
-  - Stabilization rewards tied to Syria's economic stability
-  - Economic incentive to stay and help stabilize Syria
-  - If Syria stabilizes → Syrian citizens rewarded
-  - Migration becomes economically unnecessary
-```
-
-**Why This Works:**
-- **Economic Stability Rewards**: Citizens benefit when their birth country is stable
-- **UBI in Birth Currency**: Universal Basic Income tied to country of origin
-- **No Migration Advantage**: Moving to another country doesn't increase your O coin rewards
-- **Local Economic Reinforcement**: Incentive to improve home country's economy
-- **Global Fairness**: Same purchasing power everywhere (water price peg)
-
-See [Immigration Impact](Immigration-Impact) for full analysis.
 
 ---
 
