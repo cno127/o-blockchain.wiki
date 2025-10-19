@@ -197,69 +197,85 @@ Reality in USA:
 
 **With O Coin UBI:**
 ```
-Worker in Mexico: Receives 420 OMXN/month
-  → Hears USA pays 420 OUSD/month
-  → SAME UBI in both countries
-  → But different purchasing power
+Mexican worker: Receives 420 OMXN/month (birth currency)
+  → Hears Americans receive 420 OUSD/month
+  → Thinks about migrating to USA
   
-In Mexico (420 OMXN):
-  - Rent: 50 OMXN
-  - Food: 100 OMXN
-  - Transport: 20 OMXN
-  - Remaining: 250 OMXN (surplus for savings/business)
+KEY POINT: UBI is tied to BIRTH CURRENCY
+  → Mexican worker receives 420 OMXN whether in Mexico OR USA
+  → Cannot switch to OUSD by migrating
+  → Birth country determines O currency forever
   
-In USA (420 OUSD):
-  - Rent: 300 OUSD
-  - Food: 100 OUSD
-  - Transport: 50 OUSD
-  - Remaining: -30 OUSD (deficit, need job)
+If stays in Mexico (420 OMXN):
+  - 420 O = 420 liters of water = 60 meals (7× rule)
+  - Covers basic survival needs
+  - Family nearby, cultural comfort
+  - Can work or start business for additional income
+  - No migration costs or risks
   
-Comparison:
-  Mexico: UBI covers basics + surplus
-  USA: UBI doesn't cover basics, must work
+If migrates to USA (still 420 OMXN, not OUSD!):
+  - Still receives 420 OMXN (same as staying)
+  - BUT: OMXN has LESS purchasing power in USA!
+  - Example: If 1 OUSD = 10 OMXN (water price ratio)
+    → 420 OMXN = only ~42 OUSD equivalent in USA
+    → Only 6 meals in USA vs 60 meals in Mexico!
+  - Family separation
+  - Cultural challenges, language barrier
+  - Migration costs (travel, legal fees)
+  - Potential discrimination
+  - Must exchange OMXN to buy things in USA
   
-Result: Better to stay in Mexico!
+Migration incentive: REVERSED!
+  → Same UBI (420 OMXN) whether in Mexico or USA
+  → But 10× LESS purchasing power in USA!
+  → Strong economic reason to STAY in Mexico
+  → Plus family, culture, language advantages
+  
+Result: Strong incentive to stay home - better purchasing power + family!
 ```
 
 **The Water Calibration Magic:**
 ```
-With O currency, we have SAME purchasing power in all countries:
+Each O currency has FULL purchasing power in its HOME country:
 
-Water price calibration ensures equal real value:
-  - 420 O = 420 liters of water purchasing power
-  - In Mexico: 420 O = 60 meals (7× water ratio)
-  - In USA: 420 O = 60 meals (7× water ratio)
-  - In India: 420 O = 60 meals (7× water ratio)
+Water price calibration ensures stability:
+  - In Mexico: 420 OMXN = 420 liters water = 60 meals (FULL power)
+  - In USA: 420 OUSD = 420 liters water = 60 meals (FULL power)
+  - In India: 420 OINR = 420 liters water = 60 meals (FULL power)
   
-This works because O is measured in WATER, not fiat:
-  - Mexico: Water costs less in pesos, meals cost less in pesos
-  - USA: Water costs more in dollars, meals cost more in dollars
-  - But 420 O buys THE SAME amount everywhere
+But exchange rates reflect water price differences:
+  - If water costs $1.50/L in USA and 15 pesos/L in Mexico
+  - Then 1 OUSD ≈ 10 OMXN (exchange rate)
   
-UBI value:
-  420 O = Same number of liters everywhere
-       = Same REAL value globally
-       = Same purchasing power worldwide (equal)
+KEY INSIGHT - Birth currency system:
+  - Mexican receives 420 OMXN (birth currency)
+  - In Mexico: 420 OMXN = 60 meals (FULL purchasing power)
+  - In USA: 420 OMXN = ~42 OUSD = 6 meals (REDUCED purchasing power)
+  
+Migration becomes ECONOMICALLY STUPID:
+  - You get same UBI (420 OMXN) whether you stay or go
+  - But it buys 10× MORE at home!
+  - Why migrate to have LESS purchasing power?
 ```
 
-**Migration Incentive Eliminated:**
+**Migration Incentive Reversed:**
 ```
 Before O Coin:
   "If I move to USA, I earn 10× more"
   → Strong migration incentive
   
 After O Coin:
-  "If I move to USA, my UBI buys LESS, not more"
-  → Migration incentive REVERSED
+  "If I move to USA, my 420 OMXN buys 10× LESS!"
+  → Migration incentive STRONGLY REVERSED
   
-Why move to expensive country when:
-  - Same UBI value everywhere
-  - Lower costs at home
-  - Family nearby
+Why it makes NO SENSE to migrate:
+  - Same UBI (420 OMXN) whether you stay or go
+  - But 10× LESS purchasing power abroad
+  - Family nearby at home
   - Familiar culture
   - No language barrier
   - No discrimination
-  - Better quality of life with same money
+  - Economic advantage to STAY HOME!
 ```
 
 ### **3. Local Economic Reinforcement**
@@ -470,42 +486,50 @@ Status: Trapped, homesick, family suffering
 José, 35 years old
 New situation:
   - Family receives 420 OMXN/month each (wife + 2 children) = 1,260 OMXN
-  - José receives 420 OUSD/month (even in USA)
-  - OMXN is now stable (same as OUSD in real value)
+  - José receives 420 OMXN/month (birth currency - same in USA or Mexico)
 
 Calculation:
   Family in Mexico now has:
-    - 1,260 OMXN UBI
-    - Lower cost of living
-    - Basic needs covered
+    - 1,260 OMXN UBI (covers basic needs - 180 meals/month)
     - No longer desperate for remittances
   
-  José can:
-    Option 1: Stay in USA
-      - Keep sending money (but less needed)
-      - Continue separation
+  José's situation:
+    If stays in USA:
+      - Receives 420 OMXN/month
+      - But 420 OMXN = only ~42 OUSD in USA (reduced purchasing power)
+      - Must work construction to afford living costs
+      - Family separation continues
       
-    Option 2: Return to Mexico
+    If returns to Mexico:
+      - Receives 420 OMXN/month  
+      - 420 OMXN = FULL purchasing power in Mexico (60 meals)
       - Family together (priceless)
-      - José's UBI: 420 OMXN
-      - Start construction business with skills
-      - Hire local workers
-      - Lower costs (rent, food)
-      - Better quality of life
+      - Can start construction business with UBI safety net
+      - Skills from USA valuable in Mexico
       
 Decision: José returns home
-  - Uses $10,000 savings to buy equipment
-  - Starts "José Construction Services"
-  - Hires 5 local workers
-  - Builds homes for growing local economy
-  - Earns 2,000 OMXN/month (profit)
-  - Total income: 420 UBI + 2,000 business = 2,420 OMXN
-  - Family reunited, community thrives
+  Economic reasons:
+    - 420 OMXN worth 10× MORE in Mexico than USA
+    - UBI safety net enables entrepreneurship
+    - Growing local economy (everyone has UBI)
+    
+  Personal reasons:
+    - Family reunited
+    - Cultural comfort
+    - No discrimination
+    
+  Business plan:
+    - Uses $10,000 savings to buy equipment
+    - Starts "José Construction Services"
+    - Hires 5 local workers (who also have UBI)
+    - Builds homes for growing local economy
+    - Earns 2,000 OMXN/month profit
+    - Total income: 420 UBI + 2,000 business = 2,420 OMXN
   
 Impact:
   - José's family: Reunited and happy
   - Oaxaca economy: 5 new jobs, economic activity
-  - USA: Lost worker, but José was sending money home anyway
+  - USA: Lost worker (but labor shortage drives wages up)
   - Mexico: Gained skilled worker and entrepreneur
   
 Result: WIN-WIN-WIN
@@ -625,29 +649,35 @@ Cycle: Cannot return, family needs money
 
 **After O Coin:**
 ```
-Philippines: All citizens receive UBI
+Philippines: All citizens receive UBI in birth currency (OPHP)
 
 Typical family:
-  - Mother (420 OPHP/month UBI)
+  - Mother (420 OPHP/month UBI - even while in Dubai)
   - Father (420 OPHP/month UBI)
   - 2 Children (420 OPHP/month each)
   - Total: 1,680 OPHP/month
   
-  Basic needs covered: ✅
+  Basic needs covered in Philippines: ✅
   
-Mother's choice:
-  Option 1: Stay in Dubai
-    - 420 OPHP UBI + Dubai salary
-    - Continue separation
+Mother's situation:
+  In Dubai:
+    - Receives 420 OPHP/month (birth currency)
+    - But OPHP has LESS purchasing power in Dubai
+    - Must convert OPHP to Dirhams for living expenses
+    - Still needs Dubai salary to survive there
+    - Family separation continues
     
-  Option 2: Return to Manila
-    - 420 OPHP UBI
-    - Use nursing skills locally
+  If returns to Manila:
+    - Receives 420 OPHP/month
+    - FULL purchasing power in Philippines (60 meals)
+    - Family together (priceless)
+    - Can use nursing skills locally
     - Start community health clinic
-    - Family reunited
-    - Children have mother
+    - Children have mother back
     
-Decision: Return home (family > money)
+Decision: Return home
+  Economic: 420 OPHP worth MORE in Philippines than Dubai
+  Personal: Family reunited > higher foreign salary
 
 Father's situation:
   - 420 OPHP UBI (security)
@@ -659,11 +689,11 @@ Father's situation:
 Impact:
   - Family reunited: Priceless
   - Children's mental health: Improved
-  - Local economy: 2 new businesses
-  - Philippines: Gains skilled nurse
-  - Dubai: Loses worker (but plenty available)
+  - Local economy: 2 new businesses (nurse clinic + store)
+  - Philippines: Gains skilled nurse + entrepreneur
+  - Dubai: Loses worker (but labor shortage drives wages up)
   
-Result: Family and economy win
+Result: Family wins, Philippines economy grows
 ```
 
 ---
