@@ -541,7 +541,7 @@ Result: Oceans die while we watch
 ```
 No profit needed:
   - Create 15 billion O/year
-  - Pay workers for cleanup
+  - Pay workers  and end corporation for cleanup
   - Track progress via blockchain
   - 20 years → Clean oceans
   
@@ -896,39 +896,50 @@ Calculation:
     Decision: Produce locally (better for workers AND competitive)
 ```
 
-**The Purchasing Power Magic:**
+**The Birth Currency UBI Effect:**
 ```
-As discussed in UBI document:
-  - 420 O in USA buys less (high costs)
-  - 420 O in Mexico buys more (low costs)
+As discussed in Immigration Impact document:
+  - Each O currency has FULL purchasing power in HOME country
+  - Mexican receives 420 OMXN (birth currency, always)
+  - 420 OMXN in Mexico = 60 meals (FULL power)
+  - 420 OMXN in USA = ~6 meals (REDUCED power, 10× less)
   
-Applied to labor:
+Applied to labor - Why workers return home:
   Mexican worker with UBI:
-    - 420 OMXN/month UBI (basics covered)
-    - $5/hour manufacturing job
-    - Total income: 420 + 800 = 1,220 OMXN/month
-    - Purchasing power: High (local costs low)
+    - Receives 420 OMXN/month UBI (whether in Mexico or USA)
+    - In Mexico: 420 OMXN = FULL purchasing power + $5/hour job
+    - In USA: 420 OMXN = REDUCED purchasing power, needs higher wage
+    - Decision: Return to Mexico (UBI goes further at home)
+    
+  Result for nearshoring:
+    - Mexican workers return home (better purchasing power)
+    - Available for local manufacturing jobs
+    - Accept $5/hour (UBI covers basics)
+    - Total income: 420 OMXN UBI + wages = Good life in Mexico
     
   USA company calculation:
-    - Mexican labor: $5/hour
+    - Mexican labor: $5/hour (competitive with UBI safety net)
     - Shipping from Mexico: $2/hour equivalent
     - Total: $7/hour
     
   vs. China:
     - Chinese labor: $2/hour
-    - Shipping from China: $5/hour equivalent
+    - Shipping from China: $5/hour equivalent  
     - Total: $7/hour
     
-  Same cost, but Mexico is:
-    ✅ Closer (faster delivery)
-    ✅ Same time zone
-    ✅ NAFTA (no tariffs)
-    ✅ Cultural similarity
+  Same cost, but Mexico offers:
+    ✅ Closer (faster delivery, 2,000 km vs 12,000 km)
+    ✅ Same time zone (better coordination)
+    ✅ Cultural similarity (easier management)
     ✅ Better IP protection
+    ✅ Workers with UBI (stable, less desperate)
     
   Decision: Produce in Mexico (nearshoring)
   Transportation: 2,000 km vs 12,000 km
   Emissions: -83% reduction
+  
+Key insight: UBI tied to birth currency creates incentive to work locally,
+making regional manufacturing competitive with distant cheap labor.
 ```
 
 ### **The Numbers: Transportation Emission Reduction**
@@ -1139,10 +1150,10 @@ Result: Private sector CANNOT solve this
 Don't rely on profit motive:
 
 Create money directly for restoration:
-  → Pay workers to clean oceans
-  → Pay workers to plant trees
-  → Pay workers to decontaminate soil
-  → Pay workers to install solar panels
+  → Pay workers and end corporation to clean oceans
+  → Pay workers and end corporation to plant trees
+  → Pay workers and end corporation to decontaminate soil
+  → Pay workers and end corporation to install solar panels
   
 No need for ROI:
   - Return is: Livable planet
