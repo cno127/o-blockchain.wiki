@@ -10,6 +10,7 @@
 
 **🏗️ Architecture**
 - [Overview](Architecture-Overview)
+- [Database Architecture](Database-Architecture) ✅ **NEW**
 - [Alternatives](Architecture-Alternatives)
 - [Blockchain](Blockchain-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
