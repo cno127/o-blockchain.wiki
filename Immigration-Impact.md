@@ -151,14 +151,14 @@ All O currencies equally stable:
   - ONGN (Nigeria)
   - OINR (India)
   
-All calibrated to: 1 O = 1 liter of water
+All calibrated to: 1 O = 1 liter of water in home country
 
 Venezuelan example:
-  1 OVES = 1 liter water (stable)
-  1 OUSD = 1 liter water (stable)
-  1 OEUR = 1 liter water (stable)
+  1 OVES = 1 liter water (stable) in home country
+  1 OUSD = 1 liter water (stable) in home country
+  1 OEUR = 1 liter water (stable) in home country
   
-Value: IDENTICAL across all countries
+Value: IDENTICAL across all countries adapted to the value in each country
 ```
 
 **Trust Impact:**
@@ -329,7 +329,7 @@ Result: Self-sustaining local growth
 **Before O Coin:**
 ```
 Skill: Software developer
-Income: ₦200,000/month ($400 USD at black market rate)
+Income: ₦200,000/month ($400 USD at market rate)
 Options:
   1. Stay in Nigeria
      - Unstable currency (Naira devalues yearly)
@@ -363,7 +363,7 @@ Options:
      
   2. Emigrate to USA
      - Still earn well, but costs higher
-     - UBI same value (420 OUSD)
+     - UBI same purchasing power in the USA (420 OUSD)
      - Higher expenses (rent, food)
      - Cultural challenges
      - Family separation
@@ -422,7 +422,7 @@ Migrants calculate:
     = Net: $920/month + emotional pain
     
   Returning home:
-    + UBI (420 O in birth currency/month)
+    + UBI (420 in O birth currency/month)
     + Business opportunity (startup potential)
     + Lower costs ($500/month expenses)
     + Family nearby
@@ -654,7 +654,7 @@ Philippines: All citizens receive UBI in birth currency (OPHP)
 Typical family:
   - Mother (420 OPHP/month UBI - even while in Dubai)
   - Father (420 OPHP/month UBI)
-  - 2 Children (420 OPHP/month each)
+  - 2 Children (420 OPHP/month each, depending on age)
   - Total: 1,680 OPHP/month
   
   Basic needs covered in Philippines: ✅
@@ -691,7 +691,7 @@ Impact:
   - Children's mental health: Improved
   - Local economy: 2 new businesses (nurse clinic + store)
   - Philippines: Gains skilled nurse + entrepreneur
-  - Dubai: Loses worker (but labor shortage drives wages up)
+  - Dubai: Loses worker (but labor shortage drives wages up, re-enforcing Dubai)
   
 Result: Family wins, Philippines economy grows
 ```
@@ -864,7 +864,6 @@ Mass immigration creates:
   
 Examples:
   - Brexit (UK)
-  - Trump election (USA)
   - Rise of far-right (Europe)
   - Anti-immigrant parties everywhere
 ```
@@ -1318,26 +1317,36 @@ Pull factors NEUTRALIZED:
 Result: No push, no pull → No migration
 ```
 
-### **The Purchasing Power Parity Principle**
+### **The Birth Currency Purchasing Power Principle**
 
-**Why Same UBI = Different Outcomes:**
+**Why Birth Currency System Prevents Migration:**
 ```
-Economic principle: Real value ≠ Nominal value
+Core principle: O currencies have FULL purchasing power in HOME country
 
-Nominal value:
-  420 OUSD = 420 OMXN = 420 OINR (same number)
+Each currency calibrated to local water price:
+  - 420 OUSD in USA = 60 meals (FULL power in USA)
+  - 420 OMXN in Mexico = 60 meals (FULL power in Mexico)
+  - 420 OINR in India = 60 meals (FULL power in India)
   
-Real value (purchasing power):
-  USA: 420 OUSD buys less (high costs)
-  Mexico: 420 OMXN buys more (low costs)
-  India: 420 OINR buys most (lowest costs)
+Exchange rates reflect water price differences:
+  - If water costs $1.50/L in USA, 15 pesos/L in Mexico, 75 rupees/L in India
+  - Then 1 OUSD ≈ 10 OMXN ≈ 50 OINR
   
-This is CORRECT because:
-  - Reflects true cost of living
-  - Water calibration captures this
-  - Makes staying home attractive
+Birth currency effect on migration:
+  Mexican worker (receives 420 OMXN always):
+    - In Mexico: 420 OMXN = 60 meals (FULL power)
+    - In USA: 420 OMXN = ~42 OUSD = 6 meals (REDUCED power)
+    → 10× LESS purchasing power in USA!
   
-Result: Automatic correction for migration incentives
+  Indian worker (receives 420 OINR always):
+    - In India: 420 OINR = 60 meals (FULL power)
+    - In USA: 420 OINR = ~8.4 OUSD = 1.2 meals (REDUCED power)
+    → 50× LESS purchasing power in USA!
+  
+Result: Birth currency creates STRONG incentive to stay home
+  - Your UBI has maximum purchasing power in birth country
+  - Migrating reduces your purchasing power dramatically
+  - Economic migration becomes irrational
 ```
 
 ### **The Network Effects Theory**
