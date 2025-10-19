@@ -146,7 +146,7 @@ Result: Corporation chooses profit over planet
 **The Election Cycle Problem:**
 ```
 Political decision-making:
-  - Politicians elected every 2-4 years
+  - Politicians elected every 2-5 years
   - Voters care about jobs, taxes NOW
   - Climate benefits: Decades away
   
@@ -208,6 +208,7 @@ Traditional money:
   - Limited by debt capacity
   - Constrained by "affordability"
   - Competes with other priorities
+  - Backed up by limited assets
   
 O Coin:
   - Unlimited supply (can create as needed)
@@ -216,7 +217,7 @@ O Coin:
   
 Climate restoration budget:
   Traditional: "We can't afford $10 trillion"
-  O Coin: "Create 10 trillion O for restoration"
+  O Coin: "Create 10 trillion O for restoration, time is for action!"
   
 Difference: Infinite vs. constrained
 ```
@@ -232,6 +233,7 @@ O Coin climate spending:
   - Creates jobs (employment)
   - Produces clean environment (value)
   - Calibrated to water price (stable)
+  - Stability independant of human trust (universal)
   - Restoration work = productive activity
   
 Result: No inflation, just restoration
@@ -252,7 +254,7 @@ Global cleanup needs: $50 trillion (estimated)
   - Wildlife habitat restoration: $200 billion
   
 Traditional financing: IMPOSSIBLE (too much debt)
-O Coin financing: Create 50 trillion O
+O Coin financing: Create 50 trillion O based on goals and performance (smart contract)
 
 With unlimited supply:
   ✅ Can fund all restoration simultaneously
@@ -306,7 +308,7 @@ Current system asks:
   → No action
   
 O Coin system asks:
-  "Should we create debt-free money to give our children a livable planet?"
+  "Should we create debt-free stable money to give our children a livable planet?"
   → Obvious yes
   → Immediate action
   
@@ -332,6 +334,7 @@ O Blockchain climate protocol:
   - Programmed into blockchain
   - Automatic allocation (e.g., 1 trillion O/year for 50 years)
   - Cannot be canceled by politicians
+  - Based on performance and delivery (smart contract)
   - Guaranteed until completion
   
 Example:
@@ -340,6 +343,7 @@ Example:
     → Encoded in blockchain
     → Automatic distribution to reforestation workers
     → Politicians can't defund
+    → Satelitte monitoring
     → Project completion guaranteed
 ```
 
@@ -352,7 +356,7 @@ Current problem: Political will fluctuates
   
 O Coin solution: Mathematical certainty
   - Programmed restoration
-  - Automatic funding
+  - Automatic funding based on performance and accomplishments 
   - Completion guaranteed
   - No politics involved
   
@@ -381,8 +385,8 @@ Government allocates $1 billion for reforestation:
 Create 1 billion O for reforestation:
   
   Flow:
-  1 billion O → Direct to workers via blockchain
-  → $1 billion to workers and materials
+  1 billion O → Direct to workers and corporations via blockchain
+  → $1 billion to workers corporation and materials
   
   Waste: 0% (blockchain = near-zero fees)
   Actual restoration: ~100% ($1B)
