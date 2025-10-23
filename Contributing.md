@@ -19,7 +19,7 @@ Thank you for your interest in contributing to the O Blockchain project!
 
 ## Getting Help
 
-- Check the [O_BLOCKCHAIN_DOCUMENTATION.md](O_BLOCKCHAIN_DOCUMENTATION.md) for technical details
+- Check the [Architecture Overview](Architecture-Overview) for technical details
 - Use the simulation framework in the `simulation/` directory for testing
 - Open an issue for questions or bug reports
 

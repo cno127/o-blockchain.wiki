@@ -446,4 +446,4 @@ bitcoin-cli getexchangeratestatistics
 
 ---
 
-**For more detailed information about each system, see [O_BLOCKCHAIN_COMPLETE_SYSTEM.md](O_BLOCKCHAIN_COMPLETE_SYSTEM.md)**
+**For more detailed information about each system, see [Architecture Overview](Architecture-Overview)**
