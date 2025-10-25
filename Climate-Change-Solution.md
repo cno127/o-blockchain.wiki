@@ -1194,7 +1194,7 @@ Examples of non-inflationary money creation:
     → Some inflation, but not hyperinflation
     
 O Coin difference:
-  - Goes to productive work (not banks)
+  - Goes to productive work 
   - Creates real value (clean planet)
   - Employment + production = No inflation
   
@@ -1520,7 +1520,7 @@ Which would you choose?
    - Reduces transportation emissions
 
 5. **🤝 Direct Distribution**
-   - Pays workers directly (blockchain)
+   - Pays workers and end corporation directly (blockchain)
    - Minimal waste (no middlemen)
    - Maximum efficiency
 

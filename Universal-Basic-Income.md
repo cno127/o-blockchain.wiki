@@ -1757,6 +1757,7 @@ These are **solvable problems**, not deal-breakers.
 
 ---
 
+**The question is not "Can we afford Universal Basic Income?"**
 **The question is "Can we afford NOT to implement it when we have the technology?"**
 
 **O Coin makes UBI possible. The choice is ours.** 🌍
