@@ -10,7 +10,8 @@
 
 **🏗️ Architecture**
 - [Overview](Architecture-Overview)
-- [Database Architecture](Database-Architecture) ✅ **NEW**
+- [Transaction Types](Transaction-Types)
+- [Database Architecture](Database-Architecture)
 - [Alternatives](Architecture-Alternatives)
 - [Blockchain](Blockchain-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
@@ -19,7 +20,9 @@
 ---
 
 **📏 Measurement**
-- [Measurement System](Measurement-System-Overview)
+- [Measurement System](Measurement-System)
+- [Invitation System](Invitation-System)
+- [December 2025 Update](December-2025-Update) ✅ **NEW**
 - [Volume Validation](Volume-Validation-System)
 
 ---

@@ -2,19 +2,19 @@
 
 ## 📋 **Overview**
 
-The O Blockchain is a revolutionary stablecoin system based on water prices, built on Bitcoin Core with advanced measurement systems, readiness validation, and comprehensive exchange rate management. This document provides a complete overview of all system components and their integration.
+The O Blockchain is a revolutionary stablecoin system based on water prices, built on Bitcoin Core with **blockchain-based synchronization** for all O-specific data. All critical data (user verifications, measurements, validations, invitations) is stored directly in the blockchain via OP_RETURN transactions, ensuring perfect consensus across all nodes.
 
 ## 🏗️ **System Architecture**
 
 ### **Core Components**
-1. **Persistent Database Layer** - LevelDB-based storage for billions of users (✅ Production Ready)
-2. **Exchange Rate System** - Enhanced with scenario distinction and currency disappearance detection
-3. **Measurement Readiness System** - Validates infrastructure before sending invitations
-4. **Measurement Rewards System** - Integrated rewards for measurement contributors
-5. **Invitation System** - Enhanced with readiness validation
-6. **Stabilization Mining** - Currency stability management
-7. **Multi-Currency Support** - O-prefixed currencies (OUSD, OEUR, etc.)
-8. **Dynamic Block Time** - 1-10 minutes based on business participation (✅ Implemented)
+1. **Blockchain Transaction Layer** - 6 custom transaction types stored in OP_RETURN (✅ Implemented)
+2. **Persistent Database Layer** - LevelDB-based storage extracted from blockchain (✅ Production Ready)
+3. **Block Validation Layer** - Extracts and validates O transactions during block processing (✅ Implemented)
+4. **Measurement System** - Water prices and exchange rates (blockchain-based)
+5. **Stabilization System** - Currency stability management
+6. **Multi-Currency Support** - 142 O-prefixed currencies (OUSD, OEUR, etc.)
+7. **Hybrid PoW/PoB Consensus** - Business miners + dynamic block time (✅ Implemented)
+8. **Birth Currency System** - Immutable UBI currency assignment (✅ Implemented)
 
 ---
 
@@ -67,6 +67,57 @@ Block time adjusts from 1-10 minutes based on business miner participation:
 - 100% business → 1 min (10x faster) 🚀
 
 See [Database Architecture](Database-Architecture) for complete technical documentation.
+
+---
+
+## 🔗 **Blockchain Synchronization** ✅
+
+### **How O Data Syncs Across Nodes**
+
+All O-specific data is stored in the **blockchain** via OP_RETURN transactions, ensuring perfect consensus across all nodes.
+
+### **Data Flow:**
+```
+User submits transaction
+  ↓
+Transaction mined into block
+  ↓
+Block broadcasted to all nodes (Bitcoin P2P)
+  ↓
+All nodes validate block
+  ↓
+All nodes extract O data from OP_RETURN
+  ↓
+All nodes store in databases
+  ↓
+Perfect synchronization! ✅
+```
+
+### **6 Transaction Types:**
+1. **USER_VERIFY** (0x01) - User verification with birth_currency
+2. **WATER_PRICE** (0x02) - Water price measurements
+3. **EXCHANGE_RATE** (0x03) - Exchange rate measurements
+4. **BUSINESS_REGISTER** (0x04) - Business miner registration (future)
+5. **MEASUREMENT_VALIDATION** (0x05) - Human validations
+6. **MEASUREMENT_INVITE** (0x06) - Measurement invitations
+
+See [[Transaction-Types]] for complete transaction documentation.
+
+### **Key Benefits:**
+- ✅ **Perfect Consensus:** All nodes have identical data
+- ✅ **Immutable Audit Trail:** Can prove when/who did what
+- ✅ **Anti-Spam:** All actions require blockchain consensus
+- ✅ **Cross-Node Sync:** New nodes replay blockchain to rebuild state
+- ✅ **No Consensus Failures:** Leverages Bitcoin's proven sync mechanism
+
+### **Birth Currency (Critical for UBI):**
+```cpp
+USER_VERIFY transaction includes:
+  birth_currency: "OMXN"  // ← Determines UBI payments forever!
+```
+- **Immutable:** Cannot be changed after verification
+- **Consensus:** All nodes agree on each user's birth currency
+- **Economic Incentive:** Drives users to stay in birth country
 
 ---
 

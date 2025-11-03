@@ -4,15 +4,214 @@ This document provides a comprehensive reference for all RPC commands available 
 
 ## 📋 **Command Categories**
 
-1. [PoW/PoB System](#powpob-system)
-2. [Measurement System](#measurement-system)
-3. [Stabilization System](#stabilization-system)
-4. [Currency Exchange](#currency-exchange)
-5. [Exchange Rate Management](#exchange-rate-management)
-6. [Measurement Readiness](#measurement-readiness)
-7. [Measurement Rewards](#measurement-rewards)
-8. [User Management](#user-management)
-9. [Standard Bitcoin Commands](#standard-bitcoin-commands)
+1. [Blockchain Transactions](#blockchain-transactions) ⭐ **NEW**
+2. [PoW/PoB System](#powpob-system)
+3. [Measurement System](#measurement-system)
+4. [Stabilization System](#stabilization-system)
+5. [Currency Exchange](#currency-exchange)
+6. [Exchange Rate Management](#exchange-rate-management)
+7. [Measurement Readiness](#measurement-readiness)
+8. [Measurement Rewards](#measurement-rewards)
+9. [User Management](#user-management)
+10. [Standard Bitcoin Commands](#standard-bitcoin-commands)
+
+---
+
+## 🔷 **Blockchain Transactions**
+
+### **Overview**
+
+These commands create **blockchain transactions** containing O-specific data. All nodes automatically validate and extract this data, ensuring perfect synchronization.
+
+**Status:** ✅ **Implemented** - All commands operational
+
+---
+
+### **User Verification**
+
+```bash
+# Submit user identity verification to blockchain
+bitcoin-cli submituserverificationtx \
+  "user_id" \
+  "identity_provider" \
+  "country_code" \
+  "birth_currency" \
+  "verification_data" \
+  "provider_signature" \
+  [expiration] \
+  [o_pubkey]
+
+# Example: Verify Maria from Mexico via BrightID
+bitcoin-cli submituserverificationtx \
+  "0x1a2b3c..." \
+  "brightid" \
+  "MEX" \
+  "OMXN" \
+  '{"score":95,"connections":50}' \
+  "0xabcd..."
+
+# Returns:
+{
+  "txid": "transaction_hash",
+  "tx_hex": "raw_transaction_hex",
+  "type": "USER_VERIFY",
+  "user_key": "brightid:0x1a2b3c...",
+  "birth_currency": "OMXN",
+  "country": "MEX"
+}
+```
+
+**Critical:** `birth_currency` determines UBI payments forever and cannot be changed!
+
+---
+
+### **Water Price Measurement**
+
+```bash
+# Submit water price measurement to blockchain
+bitcoin-cli submitwaterpricetx \
+  "currency_code" \
+  price \
+  "invite_id" \
+  "proof_type" \
+  "proof_data"
+
+# Example: Measure USD water price at $1.50/L
+bitcoin-cli submitwaterpricetx \
+  "USD" \
+  1500000 \
+  "abc123..." \
+  "url" \
+  "https://walmart.com/water/1L-bottle"
+
+# Returns:
+{
+  "txid": "transaction_hash",
+  "tx_hex": "raw_transaction_hex",
+  "type": "WATER_PRICE",
+  "currency": "USD",
+  "price": 1.50,
+  "proof_type": "url"
+}
+```
+
+**Note:** Price is `price * 1,000,000` (6 decimal places)
+
+---
+
+### **Exchange Rate Measurement**
+
+```bash
+# Submit exchange rate measurement to blockchain
+bitcoin-cli submitexchangeratetx \
+  "from_currency" \
+  "to_currency" \
+  exchange_rate \
+  "invite_id" \
+  "proof_data"
+
+# Example: Report OUSD trading at $1.50 on exchange
+bitcoin-cli submitexchangeratetx \
+  "OUSD" \
+  "USD" \
+  1500000 \
+  "def456..." \
+  "https://exchange.com/OUSD-USD"
+
+# Returns:
+{
+  "txid": "transaction_hash",
+  "tx_hex": "raw_transaction_hex",
+  "type": "EXCHANGE_RATE",
+  "from_currency": "OUSD",
+  "to_currency": "USD",
+  "rate": 1.50
+}
+```
+
+---
+
+### **Measurement Validation**
+
+```bash
+# Submit measurement validation to blockchain
+bitcoin-cli submitvalidationtx \
+  "measurement_id" \
+  "measurement_type" \
+  [validation_result] \
+  [validation_notes]
+
+# Example: Validate a water price measurement
+bitcoin-cli submitvalidationtx \
+  "abc123..." \
+  "water_price" \
+  true \
+  "Verified URL accessible and price correct"
+
+# Returns:
+{
+  "txid": "transaction_hash",
+  "tx_hex": "raw_transaction_hex",
+  "type": "MEASUREMENT_VALIDATION",
+  "measurement_id": "abc123...",
+  "result": true,
+  "measurement_type": "water_price"
+}
+```
+
+**Note:** When ≥3 validators approve, measurement is marked validated
+
+---
+
+### **Measurement Invitation**
+
+```bash
+# Submit measurement invitation to blockchain (usually called by system)
+bitcoin-cli submitinvitetx \
+  "invite_id" \
+  "invited_user_pubkey" \
+  "measurement_type" \
+  [currency_code] \
+  expires_at
+
+# Example: Invite user to measure USD water price
+bitcoin-cli submitinvitetx \
+  "abc123..." \
+  "02def456..." \
+  "water_price" \
+  "USD" \
+  1730604800
+
+# Returns:
+{
+  "txid": "transaction_hash",
+  "tx_hex": "raw_transaction_hex",
+  "type": "MEASUREMENT_INVITE",
+  "invite_id": "abc123...",
+  "invited_user": "02def456...",
+  "measurement_type": "water_price",
+  "currency": "USD"
+}
+```
+
+---
+
+### **Deprecated Commands** ⚠️
+
+The following commands are deprecated and will return errors:
+
+```bash
+# DEPRECATED: Use submitwaterpricetx instead
+submitwaterprice
+
+# DEPRECATED: Use submitexchangeratetx instead
+submitexchangerate
+
+# DEPRECATED: Use submitvalidationtx instead
+validatemeasurement
+```
+
+These old commands wrote to RAM only (data lost on restart). New commands write to blockchain (permanent, synced).
 
 ---
 
