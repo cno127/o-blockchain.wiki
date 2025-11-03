@@ -22,7 +22,7 @@
 **📏 Measurement**
 - [Measurement System](Measurement-System)
 - [Invitation System](Invitation-System)
-- [December 2025 Update](December-2025-Update) ✅ **NEW**
+- [November 2025 Update](November-2025-Measurement-System) ✅ **NEW**
 - [Volume Validation](Volume-Validation-System)
 
 ---

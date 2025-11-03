@@ -427,6 +427,6 @@ bitcoin-cli getstabilizationstatus "OUSD"
 
 ---
 
-**Last Updated:** December 2025  
+**Last Updated:** November 2025  
 **Status:** Fully Operational - All data from blockchain
 
