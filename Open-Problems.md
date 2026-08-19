@@ -28,9 +28,9 @@ chain cannot converge with more than one miner.
 
 *Direction:* seed the draw from consensus data only, e.g.
 `SHA256(prev_block_hash ‖ currency_code ‖ height)`, and canonically sort the
-candidate set before sampling. The same pattern is needed in
-`src/consensus/user_consensus.cpp` (~line 442) wherever a selection must be
-network-agreed.
+candidate set before sampling. The same pattern is now also applied to
+endorser selection in `src/consensus/user_consensus.cpp` (decided
+consensus-critical — see issue #13, fixed in `04792b4d1e`).
 
 *Great first proof:* write a 2-node regtest that mines through a stabilization
 event and asserts both nodes stay in sync. Today that test should FAIL — that
@@ -179,6 +179,8 @@ records ([#5](https://github.com/cno127/o-blockchain/issues/5)), conservation
 tests ([#10](https://github.com/cno127/o-blockchain/issues/10)), monetary
 simulation ([#12](https://github.com/cno127/o-blockchain/issues/12) — no C++
 needed), and the endorser-selection determinism question
-([#13](https://github.com/cno127/o-blockchain/issues/13)). Design discussion
+([#13](https://github.com/cno127/o-blockchain/issues/13) — **decided Case A /
+consensus-critical and fixed in `04792b4d1e`**; wire-up of the seed at the
+future call site remains). Design discussion
 happens in the issue; PRs welcome at any stage — failing tests and written
 analyses are contributions too. See [Contributing](Contributing).
