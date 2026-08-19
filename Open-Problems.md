@@ -2,9 +2,12 @@
 
 This page is the project's honest to-do list. If you want to contribute where
 it matters most, pick something here. Each item has code pointers so you can go
-straight to the source. Questions → open a
-[GitHub issue](https://github.com/cno127/o-blockchain/issues) and tag it
-`open-problem`.
+straight to the source.
+
+**Every problem below has a tracking issue** — browse them all with the
+[`open-problem` label](https://github.com/cno127/o-blockchain/issues?q=is%3Aissue+is%3Aopen+label%3Aopen-problem).
+Easy entry points (including a no-C++ one) are tagged
+[`good first issue`](https://github.com/cno127/o-blockchain/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 The list follows the order published in
 [Why Proof of Work Was Built for Security, Not Speed](https://hackernoon.com/why-proof-of-work-was-built-for-security-not-speed-and-how-we-scale-o-coin-to-the-whole-planet):
@@ -15,6 +18,8 @@ The list follows the order published in
 ## P0 — Consensus correctness (blocks everything else)
 
 ### 1. Deterministic stabilization recipient selection ⚠️ consensus-breaking
+*Tracking issue: [#3](https://github.com/cno127/o-blockchain/issues/3)*
+
 `src/consensus/stabilization_helpers.cpp` (`RandomSample`, ~line 433) uses an
 **unseeded** `FastRandomContext` to pick which users receive minted stabilization
 coins. Consensus requires every node to regenerate byte-identical stabilization
@@ -32,6 +37,8 @@ event and asserts both nodes stay in sync. Today that test should FAIL — that
 failing test is a valuable contribution by itself.
 
 ### 2. Real stabilization validation ⚠️ consensus-breaking
+*Tracking issue: [#4](https://github.com/cno127/o-blockchain/issues/4)*
+
 `ValidateStabilizationTransactions` (`stabilization_helpers.cpp`, ~line 465)
 currently returns `expected >= 0` — always true. Nodes never check that a
 block's stabilization outputs match what the rules say they should be.
@@ -40,6 +47,8 @@ byte-for-byte against the block. Depends on #1 (otherwise "expected" differs
 per node).
 
 ### 3. Durable monetary state ⚠️ consensus-breaking
+*Tracking issue: [#5](https://github.com/cno127/o-blockchain/issues/5)*
+
 `src/consensus/stabilization_mining.h` (~lines 201–202): currency stability
 status and stabilization history are plain in-memory `std::map`s. They vanish on
 restart and are never rolled back on reorg, so nodes can disagree about which
@@ -50,6 +59,8 @@ state hash into the block (coinbase or defined OP_RETURN) so divergence is
 detectable.
 
 ### 4. Fixed-point consensus math
+*Tracking issue: [#6](https://github.com/cno127/o-blockchain/issues/6)*
+
 Deviation, stability ratio and the mint amount are computed in `double`
 (`stabilization_helpers.cpp` ~lines 117–128, 210–230). Floating point is not
 bit-reproducible across platforms/compilers, which is unacceptable in a
@@ -68,6 +79,8 @@ when a block is disconnected. Tied to #3.
 ## P1 — Definitions the architecture depends on
 
 ### 6. What is "transaction volume"?
+*Tracking issue: [#7](https://github.com/cno127/o-blockchain/issues/7)*
+
 Mint sizing is `volume × deviation × factor`, but
 `GetTransactionVolumeInCurrency` (`stabilization_helpers.cpp` ~line 194) is a
 placeholder returning 10% of a block's total value. Once retail payments move
@@ -76,6 +89,8 @@ L1-only, L2-reported (how is that made trustworthy?), or decoupled from mint
 sizing entirely? This must be settled **before** the L2 executor is specified.
 
 ### 7. Multi-currency outputs in the live path
+*Tracking issue: [#8](https://github.com/cno127/o-blockchain/issues/8)*
+
 `CMultiCurrencyTxOut` exists (`src/primitives/multicurrency_txout.cpp`) but
 stabilization rewards still pay out via legacy single-currency `CTxOut`
 (acknowledged in a comment at `stabilization_helpers.cpp` ~line 263). Until the
@@ -93,15 +108,21 @@ Gaussian-weighted aggregation with confidence tiers
 What the design calls for that is not built yet:
 
 ### 8. Stratified, objective-driven invitation sampling
+*Tracking issue: [#9](https://github.com/cno127/o-blockchain/issues/9)*
+
 "Who is asked is part of the security model": strata by geography/jurisdiction,
 shortfall-driven invitation probability, adaptive volume when conversion drops.
 Current selection is closer to a uniform draw from the eligible pool.
 
 ### 9. FX-triangle consistency ("impossible worlds" detection)
+*Tracking issue: [#10](https://github.com/cno127/o-blockchain/issues/10)*
+
 Cross-rate closure checks within tolerance, coordination flags for correlated
 submissions from tight clusters. Not implemented.
 
 ### 10. Indirect integrity for unmeasurable regions
+*Tracking issue: [#11](https://github.com/cno127/o-blockchain/issues/11)*
+
 When a currency lane can't be measured directly (crisis, censorship, too few
 reporters), derive an implied value from measured foreign legs, publish it with
 an honest uncertainty band ("imputed / low-sample / disputed"), and let later
@@ -150,7 +171,12 @@ adversarial multi-node tests.**
 
 ## How to claim a problem
 
-Open an issue titled `Open Problem #N: <short name>`, describe your approach in
-a few sentences, and start. Design discussion happens in the issue; PRs welcome
-at any stage — failing tests and written analyses are contributions too. See
-[Contributing](Contributing).
+Comment on the problem's tracking issue with your approach in a few sentences,
+and start. Also tracked but not sectioned above: reorg-safety of stabilization
+records ([#5](https://github.com/cno127/o-blockchain/issues/5)), conservation
+tests ([#10](https://github.com/cno127/o-blockchain/issues/10)), monetary
+simulation ([#12](https://github.com/cno127/o-blockchain/issues/12) — no C++
+needed), and the endorser-selection determinism question
+([#13](https://github.com/cno127/o-blockchain/issues/13)). Design discussion
+happens in the issue; PRs welcome at any stage — failing tests and written
+analyses are contributions too. See [Contributing](Contributing).
