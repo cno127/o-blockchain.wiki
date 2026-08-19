@@ -197,23 +197,20 @@ Traditional economies can't do this because they require ROI and create debt. Se
 
 ### Can O scale to 8 billion users?
 
-Yes, but it requires:
-- Moving user registry to LevelDB (from in-memory)
-- Layer 1 optimizations (10x block size, 1min blocks)
-- Layer 2 solutions (Lightning Network)
-- Target: 100K+ TPS
+Not yet — and we won't claim otherwise. The published architecture keeps
+Layer 1 conservative (10-minute blocks; no block-time/block-size tricks) and
+moves retail payments to **one shared multi-currency Layer 2 executor** with
+deterministic replay and atomic FX, settling batched commitments to L1.
+That L2 is a design, not code, and consensus-correctness work comes first.
 
-See [Scalability Overview](Scalability-Overview) for technical details.
+See [Scalability Overview](Scalability-Overview) and
+[Open Problems](Open-Problems).
 
 ### What is the current TPS?
 
-Currently: ~7 TPS (Bitcoin Core baseline)
-
-Planned:
-- Layer 1: 700 TPS (10x improvement)
-- Layer 2: 100K+ TPS (Lightning)
-
-See [High TPS Strategy](High-TPS-Strategy) for roadmap.
+~7 TPS (Bitcoin Core baseline). Hundreds of thousands of TPS is an
+**engineering headroom target** for the future Layer 2, not a measured result
+or a promise. Any future benchmark will be published with its full conditions.
 
 ### How long until mainnet launch?
 
@@ -475,7 +472,11 @@ Mobile applications (iOS and Android) are being considered for future developmen
 
 ### Will there be a Lightning Network?
 
-Lightning Network integration is being explored for Layer 2 scaling. See [Lightning Layer 2 Feasibility](Lightning-Layer2-Feasibility) for technical analysis.
+Lightning-style payment channels may sit **on top** of O's payment layer later
+for specialized bilateral flows, but they are not the foundation: channel
+liquidity management and 142-currency atomic FX make them a poor universal
+backbone. The chosen Layer 2 is a shared account-based executor — see
+[Scalability Overview](Scalability-Overview).
 
 ### How can I stay updated?
 

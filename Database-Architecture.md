@@ -1,6 +1,6 @@
 # Database Architecture
 
-> **Status**: ✅ **PRODUCTION READY** - All databases implemented, tested, and building successfully
+> **Status**: Implemented and building — a working prototype foundation. Not yet validated under production load or adversarial conditions.
 
 ## 🎯 Overview
 
@@ -451,7 +451,7 @@ bitcoind
 
 **Testing**: ⚠️ Requires genesis block fix for live testing
 
-**Production Ready**: ✅ **YES** - Architecture is sound and scalable
+**Maturity**: prototype — the architecture is designed to scale, but that claim still needs real-world validation
 
 ---
 
@@ -473,7 +473,7 @@ bitcoind
 ✅ **Reliability**: Thread-safe, atomic operations  
 ✅ **Efficiency**: Batch operations, automatic compaction  
 ✅ **Dynamic Scaling**: Block time adapts to network (1-10 minutes)  
-✅ **Production Ready**: Clean code, comprehensive error handling  
+✅ **Solid foundation**: clean code, error handling in place — production validation still to do  
 
 ---
 

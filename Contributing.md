@@ -1,28 +1,64 @@
 # Contributing to O Blockchain
 
-Thank you for your interest in contributing to the O Blockchain project!
+Thanks for being here. O is an early-stage prototype run by a nonprofit — there
+is no company, no token sale, and no paid team waiting to fix things. The
+project advances exactly as fast as people like you push it.
 
-## How to Contribute
+**You don't need to be a Bitcoin Core veteran.** Useful contributions include
+failing tests, written design critiques, simulations, and documentation fixes —
+not just C++.
 
-1. **Fork the repository** on GitHub
-2. **Create a feature branch** for your changes
-3. **Make your changes** following our coding standards
-4. **Test your changes** using the simulation framework
-5. **Submit a pull request** with a clear description
+## Where to start
 
-## Development Guidelines
+1. Read [Open Problems](Open-Problems) — the honest list of what's broken or
+   missing, with file/line pointers.
+2. Pick something that matches your skills:
+   - **C++ / consensus** → P0 items (deterministic sampling, durable state,
+     fixed-point math)
+   - **Distributed systems / L2** → the shared payment-executor design (P3)
+   - **Testing** → multi-node regtest harness, conservation tests (P4)
+   - **Data science / economics** → monetary simulation of the stabilization
+     incentive (P4.19 — no C++ required)
+   - **Writing** → this wiki; anything unclear or overstated is a bug
+3. Open an issue describing what you intend to do (a few sentences is enough),
+   so nobody duplicates work.
 
-- Follow Bitcoin Core coding standards
-- Add tests for new features
-- Update documentation as needed
-- Ensure all tests pass before submitting
+## Ground rules
 
-## Getting Help
+- **Honesty over polish.** Never claim a property the code doesn't have. A PR
+  that *removes* an overstated claim is a good PR.
+- **Correctness before throughput.** No performance work on the L2 until the
+  L1 consensus items pass adversarial multi-node tests
+  (see [Open Problems](Open-Problems)).
+- **Failing tests are contributions.** A regtest that demonstrates a consensus
+  divergence is worth as much as the fix.
+- **Economic design changes need discussion first.** Some questions (e.g.
+  whether the peg ever corrects downward via a burn path, how "transaction
+  volume" is defined) are economic-policy decisions, not just code. Raise them
+  in an issue before implementing.
 
-- Check the [Architecture Overview](Architecture-Overview) for technical details
-- Use the simulation framework in the `simulation/` directory for testing
-- Open an issue for questions or bug reports
+## Mechanics
+
+1. Fork [cno127/o-blockchain](https://github.com/cno127/o-blockchain)
+2. Create a feature branch
+3. Follow Bitcoin Core coding standards (`doc/developer-notes.md` in the repo)
+4. Add or update tests (`src/test/`, `test/functional/`)
+5. Build: see [Installation](Installation); test on regtest:
+   see [Testing Guide](Testing-Guide)
+6. Open a pull request — explain *why*, link the Open Problem or issue
+
+Small, reviewable PRs merge faster than heroic ones.
+
+## Getting help
+
+- [Architecture Overview](Architecture-Overview) for the system map
+- [Open Problems](Open-Problems) for context on any known gap
+- Open a GitHub issue for questions — there are no stupid ones; if the wiki
+  didn't answer it, the wiki has a bug
+- Email: support@o.international
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+By contributing you agree your contributions are licensed under the MIT
+License. O International is a French nonprofit (association loi 1901); nothing
+in this project is for sale.

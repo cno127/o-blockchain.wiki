@@ -407,5 +407,5 @@ bitcoin-cli getmeasurementgap "USD"
 ---
 
 **Last Updated:** November 2025  
-**Status:** Fully Operational - Automatic invitations every 10 blocks for all 142 currencies
+**Status:** Working on single-node regtest — automatic invitations every 10 blocks for all 142 currencies. Stratified/objective-driven sampling from the design is not yet implemented (see [Open Problems](Open-Problems)).
 

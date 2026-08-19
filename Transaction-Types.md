@@ -485,5 +485,5 @@ Value: {
 ---
 
 **Last Updated:** November 2, 2025  
-**Status:** ✅ Fully Implemented & Tested
+**Status:** Implemented; exercised on single-node regtest (multi-node/adversarial testing still open)
 

@@ -234,7 +234,7 @@ Home (Updated)
 - ✅ Migration path for deprecated commands
 - ✅ All wiki pages consistent and up-to-date
 
-**The wiki now accurately reflects the production-ready, blockchain-based O Blockchain implementation!** 🚀
+**Historical note (Nov 2025):** this update described the blockchain-based sync work of that period. The project remains an early-stage prototype — see [Open Problems](Open-Problems) for current status.
 
 ---
 

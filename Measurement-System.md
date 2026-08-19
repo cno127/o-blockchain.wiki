@@ -428,5 +428,5 @@ bitcoin-cli getstabilizationstatus "OUSD"
 ---
 
 **Last Updated:** November 2025  
-**Status:** Fully Operational - All data from blockchain
+**Status:** Working on single-node regtest — all data flows from the blockchain. See [Open Problems](Open-Problems) for what the full design still requires.
 

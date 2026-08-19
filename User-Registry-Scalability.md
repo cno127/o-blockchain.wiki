@@ -248,7 +248,7 @@ private:
   - Minimal RAM usage (~200 MB)
   - Fast lookups (with cache)
   - Distributed storage possible
-  - Production-ready
+  - Prototype-ready (production validation pending)
 
 ❌ Cons:
   - More complex implementation
@@ -348,7 +348,7 @@ private:
 
 ### **Estimated Implementation:**
 - **Basic Database Backend:** 2-3 weeks
-- **Production-Ready:** 1-2 months
+- **Production-hardening:** future work (needs load + adversarial testing)
 - **Billion-Scale Optimizations:** 3-4 months
 
 ### **Good News:**

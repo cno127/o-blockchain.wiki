@@ -1,257 +1,134 @@
-# Welcome to O Blockchain Wiki
+# Welcome to the O Blockchain Wiki
 
-> The world's first water price-based stablecoin - **Early Development / Prototype**
+> An open-source experiment: can a currency stay stable by measuring the price of water?
+> **Status: early-stage prototype. We are looking for contributors, not customers.**
 
-## ⚠️ Development Status
+## What this project is
 
-**This is a prototype for discussion and feedback, not production-ready software.**
+O is a research prototype of a **water-price-calibrated stablecoin**, built as a
+Bitcoin Core fork by [O International](https://o.international), a French
+nonprofit (association loi 1901). Nothing is for sale. There is no token sale,
+no presale, no investment product — just code, an economic idea, and a list of
+genuinely hard problems.
 
-The O Blockchain is in early development:
-- 🔬 Architectural exploration and concept demonstration
-- 🎯 Built to gather community input and feedback
-- ⚙️ Code focused on prototyping, not production optimization
-- 🧪 Requires extensive testing and development before production use
-- 📝 All suggestions and contributions welcome!
+The idea in three sentences:
 
-## 🌍 What is O Blockchain?
+1. **1 O = the local price of one liter of potable water**, per currency zone
+   (142 O-currencies: O_USD, O_EUR, O_JPY, …).
+2. Randomly invited, verified humans **measure** water prices and observed
+   exchange rates; the protocol publishes reference rates from those measurements.
+3. Nobody is forced to follow the reference rate — but when actors drift from it,
+   the protocol **mints coins for participants who stay aligned**, diluting those
+   who don't. *The offender's sanction is the reward of the offended.*
+   An incentive, not an order.
 
-O Blockchain is a revolutionary cryptocurrency system built on Bitcoin Core that provides:
+The full economic reasoning lives in the
+[article series](https://o.international) — start with
+[Why Proof of Work Was Built for Security, Not Speed](https://hackernoon.com/why-proof-of-work-was-built-for-security-not-speed-and-how-we-scale-o-coin-to-the-whole-planet)
+(the scalability architecture) and
+[How to Secure Accurate Measurements Without Oracles](https://hackernoon.com/how-to-secure-accurate-measurements-in-a-decentralized-system-without-oracles)
+(the measurement design).
 
-- **💧 Stable Value**: 1 O = 1 liter of water (universal basic need)
-- **🌍 Universal Coverage**: 142 currencies across 195 countries  
-- **⚖️ Economic Equality**: Same UBI for all humans on Earth
-- **🌱 Climate Restoration**: Unlimited, debt-free environmental funding
-- **🏠 Immigration Reversal**: Local economic stability ends mass migration
-- **🔓 Decentralized**: No central authority, community consensus
+## Where the code actually stands (honest version)
 
-## 🎉 Recent Major Updates
+The codebase (~1,400 C++ files on top of Bitcoin Core 27.0) **expresses the
+intended flow**: measurement submission, Gaussian aggregation, reference-rate
+publication, stabilization minting, invitation scheduling. It runs on a
+single-node regtest.
 
-### November 2025: Measurement System Fully Operational ✅
+It is **not** ready for a real network. In particular:
 
-Critical fixes completed - users can now fully participate in the measurement system:
+- Stabilization recipient selection is not yet deterministic across nodes
+  (unseeded RNG) — the #1 open consensus bug.
+- Monetary state (which currencies are unstable, what was minted) lives in RAM
+  and does not survive a restart or a reorg.
+- Consensus-critical math still uses floating point.
+- Stabilization validation does not yet recompute-and-compare blocks.
+- The multi-currency output type exists but is not wired into the live
+  payment path.
+- The Layer-2 payment executor described in the articles is a design, not code.
 
-- ✅ **User Submissions Working**: Fixed wallet signing for `submitwaterpricetx`, `submitexchangeratetx`, `submitvalidationtx`
-- ✅ **Average Calculations Fixed**: Water prices and exchange rates calculated from blockchain database
-- ✅ **Stability Detection Working**: Currency stability determined from blockchain measurements  
-- ✅ **Automatic Invitations**: Miners create invitations every 10 blocks for all 142 currencies
-- ✅ **Complete Data Flow**: User submission → Blockchain → Validation → Database → Averages → Stability → New invitations
-- ✅ **Stabilization Mining**: Detects unstable currencies and triggers reward/dilution mechanisms
-- ✅ **Full Currency Coverage**: All 142 currencies monitored (not just 11)
+Every one of these is written up with file/line pointers in
+**[Open Problems](Open-Problems)** — which is exactly where to look if you want
+to contribute something that matters.
 
-**See [[Measurement-System]] and [[Invitation-System]] for complete documentation.**
+## Why contribute?
 
-### November 2025 (Earlier): Blockchain Synchronization - COMPLETE!
+Because the unsolved problems are real distributed-systems problems, not
+plumbing:
 
-O Blockchain now has **complete blockchain-based synchronization** for all critical data:
+- **Deterministic randomness** — network-agreed sampling of reward recipients
+  from consensus data only.
+- **Durable consensus state** — committing monetary state to the chain so
+  restarts and reorgs are safe.
+- **Measurement security** — stratified sampling across jurisdictions,
+  FX-triangle consistency checks, honest uncertainty when a region can't be
+  measured.
+- **A shared multi-currency Layer 2** — account-based deterministic executor
+  with atomic FX across 142 currencies, settling commitments to L1.
+- **Data availability at scale** — if payments batch off-chain, who stores the
+  bytes and how are exits enforced?
+- **Monetary simulation** — does incentive-based stabilization actually hold
+  the peg under adversarial market behavior? Break it in a model before
+  reality does.
 
-- ✅ **6 Transaction Types**: User verification, measurements, validations, invitations
-- ✅ **Birth Currency**: Immutable UBI currency stored in blockchain (critical for economics!)
-- ✅ **Perfect Consensus**: All nodes have identical data via blockchain
-- ✅ **Measurement Invitations**: Consensus on who measures what (prevents spam)
-- ✅ **Human Validations**: Distributed trust via blockchain consensus
-- ✅ **Persistent Databases**: 3 LevelDB databases scale to 8+ billion users
-- ✅ **RPC Interface**: 5 blockchain transaction commands + deprecation of RAM-based commands
-- ✅ **Clean Codebase**: Removed duplicate RAM-based implementation
-- ✅ **0 Errors, 0 Warnings**: Production-ready compilation
+If you work on consensus, payment systems, DA, zero-knowledge proofs, FX,
+distributed systems or monetary simulation: **challenge the design.** Clone the
+repo. Break the assumptions. Write a failing test. Propose a better rule.
 
-**See [[Transaction-Types]] and [[Architecture-Overview]] for complete technical details.**
+→ **[Contributing](Contributing)** · **[Open Problems](Open-Problems)** ·
+[Issues](https://github.com/cno127/o-blockchain/issues)
 
----
+## Quick navigation
 
-## 🚀 Quick Navigation
+### Start here
+- [Open Problems](Open-Problems) — the honest to-do list, with code pointers
+- [Contributing](Contributing) — how to get a change merged
+- [Installation](Installation) · [Testing Guide](Testing-Guide) — build & run regtest
 
-### New to O Blockchain?
-- [Installation](Installation) - Build and install O Blockchain
-- [Testing Guide](Testing-Guide) - Test on regtest/testnet
+### How it's designed
+- [Architecture Overview](Architecture-Overview) — system map
+- [Stabilization System](Stabilization-System) — the incentive mechanism
+- [Measurement System](Measurement-System-Overview) — water-price calibration
+- [Invitation System](Invitation-System) — who gets asked, and why that's security
+- [Transaction Types](Transaction-Types) — O-specific transactions
+- [Currency Coverage](Currency-Coverage) — the 142 O-currencies
 
-### Understanding the System
-- [Architecture Overview](Architecture-Overview) - How O Blockchain works
-- [**Transaction Types**](Transaction-Types) ✅ **NEW** - Blockchain transaction types
-- [**Database Architecture**](Database-Architecture) - Persistent storage for billions
-- [Currency Coverage](Currency-Coverage) - 142 global currencies
-- [Measurement System](Measurement-System-Overview) - Water price calibration
-- [Stabilization System](Stabilization-System) - Maintaining currency stability
+### Scaling (design, not benchmarks)
+- [Scalability Overview](Scalability-Overview) — L1/L2 split, why we don't just
+  shrink block time
+- [Transaction Volume Analysis](Transaction-Volume-Analysis) — how big global
+  payments actually are
 
-### Economic & Social Impact
-- [Universal Basic Income](Universal-Basic-Income) - Why O Coin is perfect for UBI
-- [Immigration Impact](Immigration-Impact) - How UBI stops mass migration
-- [Climate Change Solution](Climate-Change-Solution) - Debt-free planetary restoration
+### The social ideas (long-term vision, not implemented)
+- [Universal Basic Income](Universal-Basic-Income)
+- [Climate Change Solution](Climate-Change-Solution)
+- [Immigration Impact](Immigration-Impact)
 
-### Technical Details
-- [Currency Coverage](Currency-Registry) - All 142 currencies mapped
-- [Scalability](Scalability-Overview) - Scaling to 8 billion users
-- [High TPS Strategy](High-TPS-Strategy) - Transaction throughput plans
-- [Currency Exchange](Currency-Exchange) - How O currencies trade
+## Key parameters (current prototype)
 
-### Developers
-- [RPC Commands](RPC-Commands) - API reference
-- [Developer Promotion](Developer-Strategy) - Growing the community
-- [Project Status](Implementation-Status) - Current progress
+| Parameter | Value | Notes |
+|---|---|---|
+| Base | Bitcoin Core 27.0 fork | C++, MIT license |
+| Block time | 10 minutes | conservative on purpose — see [article 19](https://hackernoon.com/why-proof-of-work-was-built-for-security-not-speed-and-how-we-scale-o-coin-to-the-whole-planet) |
+| Consensus | PoW (hybrid PoW/PoB explored) | |
+| O-currencies | 142 | one per national currency + O_ONLY |
+| Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation |
+| Retail throughput | **not an L1 goal** | planned: shared multi-currency L2 executor |
 
-### Research
-- [Adoption Simulation](Blockchain-Simulation) - Mathematical modeling
-- [Transaction Analysis](Transaction-Volume-Analysis) - Global TPS requirements
+No marketing TPS. No claim that a prototype already carries the world.
+Throughput numbers will be published **with their conditions** when there is
+something real to measure.
 
-## 📊 Key Statistics
+## Community
 
-- **Currencies**: 142 O currencies (one per national currency)
-- **Countries**: 195+ countries and territories covered
-- **Target Users**: 8 billion people (all of humanity)
-- **UBI Proposal**: To be determined by community governance (basic needs coverage)
-- **Consensus**: Hybrid PoW (33%) / PoB (67%)
-- **Block Time**: 10 minutes (Bitcoin Core)
-- **Inflation**: Dynamic based on currency stability needs
-
-## 🎯 Core Features
-
-### 1. Water Price-Based Stability
-- 1 O = 1 liter of bottled water price (universal basic need)
-- Water prices measured by randomly selected users and bots in each country
-- Exchange rates calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR)
-- Economic incentives (coin creation for stable holders, dilution of unstable holders) force actors to maintain theoretical exchange rates
-- Same relative value globally (1 O always equals 1 liter of water in each currency)
-
-### 2. Multi-Currency System
-- 142 separate O currencies (O_USD, O_EUR, O_JPY, etc.)
-- Matches every major national currency
-- Exchange between O currencies on-chain
-- Stabilization mining maintains parity
-
-### 3. Proof of Personhood
-- BrightID integration prevents Sybil attacks
-- One person = one identity
-- Privacy-preserving verification
-- Decentralized trust network
-
-### 4. Universal Basic Income (Long-term Vision)
-- Designed to enable UBI in the future
-- Proposal: Same purchasing power for everyone
-- Would be paid in birth country's O currency
-- No inflation (based on stable water price)
-- Note: UBI implementation requires significant development and governance
-
-### 5. Climate Restoration
-- Generate unlimited O for environmental projects
-- No creditors, no interest, no debt
-- Fund massive reforestation, ocean cleanup, renewables
-- Local production reduces transportation emissions
-
-## 🗺️ Documentation Map
-
-| Section | Description | Start Here |
-|---------|-------------|------------|
-| **Getting Started** | Installation, setup, testing | [Quick Start](Quick-Start-Guide) |
-| **Architecture** | System design and components | [Overview](Architecture-Overview) |
-| **Measurement** | Water price calibration system | [Policy](Global-Measurement-Policy) |
-| **Economic** | UBI, immigration, climate | [UBI](Universal-Basic-Income) |
-| **Currencies** | 142 currencies, country mapping | [Registry](Currency-Registry) |
-| **Scalability** | 8B users, high TPS | [Analysis](Scalability-Overview) |
-| **Technical** | APIs, RPC, exchange | [Exchange](Currency-Exchange) |
-| **Status** | Current implementation state | [Status](Implementation-Status) |
-| **Research** | Simulations, strategies | [Simulation](Blockchain-Simulation) |
-
-## 🔗 External Resources
-
-### Code & Development
-- **Main Repository**: [github.com/cno127/o-blockchain](https://github.com/cno127/o-blockchain)
-- **Issue Tracker**: [Issues](https://github.com/cno127/o-blockchain/issues)
-- **Pull Requests**: [PRs](https://github.com/cno127/o-blockchain/pulls)
-- **Releases**: [Releases](https://github.com/cno127/o-blockchain/releases)
-
-### Community
 - **Website**: [o.international](https://o.international)
 - **Email**: support@o.international
-
-### Documentation
-- **Bitcoin Core Docs**: [doc/](https://github.com/cno127/o-blockchain/tree/main/doc)
-- **Developer Notes**: [developer-notes.md](https://github.com/cno127/o-blockchain/blob/main/doc/developer-notes.md)
-
-## 💡 Key Innovations
-
-### 1. First Water Price-Based Stablecoin
-Traditional stablecoins peg to USD (unstable, centralized). O pegs to water price (universal basic need). Exchange rates between O currencies are calculated from water price ratios: if water costs $1.50 in USA and €1.20 in Europe, then 1 O_USD should exchange for 1.25 O_EUR (1.50/1.20). Economic incentives (not automatic correction) force market actors to maintain these theoretical rates.
-
-### 2. Multi-Currency Native Design
-Unlike other cryptos with one token, O has 142 currencies to match real-world economic diversity. Each O currency maintains its local water price peg (1 O = 1L water), with exchange rates calculated from water price ratios between countries.
-
-**Important**: O currencies only exchange 1:1 when not attached to specific fiat currencies. This is O_ONLY - a universal O currency used when a national fiat currency disappears. O_ONLY still maintains the water price peg (1 O_ONLY = 1L water through measurement and stabilization) but exchanges 1:1 with all O currencies because it's detached from any specific fiat system. This allows inflation correction through water price monitoring regardless of fiat currency status.
-
-### 3. Decentralized Measurement System
-Users measure water prices globally, with cryptographic proofs and multiple validators. No central price oracle needed.
-
-### 4. Incentive-Based Stabilization Mining
-**Core Principle**: Offender fines reward the offended - bad actors enrich good actors.
-
-The system creates economic incentives to enforce the theoretical exchange rate based on user water price measurements. When actors deviate from the measured water price ratio:
-- **New coins are created** and distributed to holders of stable currencies (good actors)
-- This **dilutes** the value held by unstable currency holders (bad actors)
-- Bad actors lose purchasing power through dilution, good actors gain through coin rewards
-- The system doesn't auto-correct; it incentivizes all actors to respect the measured rate through economic consequences
-
-### 5. Unlimited Supply Without Inflation
-Can generate infinite O because value is tied to water price (constant), not scarcity. Perfect for UBI and climate funding.
-
-## 🤝 Contributing
-
-We welcome contributions!
-
-- **Code**: Submit pull requests to main repo
-- **Documentation**: Edit wiki pages directly
-- **Issues**: Report bugs or suggest features
-- **Community**: Help others on Discord/Telegram
-
-See [Contributing Guide](Contributing) for details.
-
-## ❓ Quick FAQ
-
-**Q: How are exchange rates maintained?**  
-A: Randomly selected users and bots measure bottled water prices globally. Theoretical exchange rates are calculated from water price ratios (e.g., if O_USD water = $1.50 and O_EUR water = €1.20, then 1 O_USD = 1.25 O_EUR). When market rates deviate from this, new coins are created and given to stable currency holders, diluting unstable holders. This creates economic pressure to maintain the theoretical water price-based rates.
-
-**Q: Why 142 currencies instead of one?**  
-A: Matches real-world economics. Different countries have different price levels. Each O currency reflects its national economy.
-
-**Q: What about Universal Basic Income?**  
-A: UBI is a long-term vision. If implemented, everyone would receive a monthly amount in their birth currency, providing equal purchasing power globally. The specific amount would be determined by community governance based on economic analysis. UBI implementation requires significant development, testing, and governance mechanisms that are not yet in place.
-
-**Q: Is this inflationary?**  
-A: No. Value is tied to water price (constant basic need), not scarcity. Can generate unlimited supply without devaluation.
-
-**Q: How do you prevent Sybil attacks?**  
-A: BrightID proof-of-personhood ensures one person = one identity. Decentralized social graph verification.
-
-**Q: What about scalability?**  
-A: Layer 1 optimizations (10x block size, 1min blocks) + Layer 2 (Lightning Network) targets 100K+ TPS.
-
-See full [FAQ](FAQ) for more questions.
-
-## 📖 Featured Articles
-
-### Must-Read Documents
-
-1. **[Why O Coin is Perfect for UBI](Universal-Basic-Income)**  
-   Comprehensive analysis of O's unique suitability for universal basic income
-
-2. **[How UBI Reverses Immigration](Immigration-Impact)**  
-   Economic analysis of how global UBI stops and reverses mass migration
-
-3. **[Fighting Climate Change with Unlimited Funding](Climate-Change-Solution)**  
-   How debt-free money creation enables planetary restoration
-
-4. **[Blockchain Adoption Simulation](Blockchain-Simulation)**  
-   Mathematical modeling of O's growth from 0 to 5 billion users
-
-5. **[User Registry Scalability](User-Registry-Scalability)**  
-   Technical analysis of scaling to 8 billion user records
-
-## 🌟 Vision
-
-> *"Money should serve humanity, not enslave it. O Blockchain creates a financial system based on basic human needs, providing stability, equality, and hope for all 8 billion people on Earth."*
+- **Repo**: [github.com/cno127/o-blockchain](https://github.com/cno127/o-blockchain)
 
 ---
 
-**Last Updated**: 2025-01-06  
-**Wiki Version**: 1.0  
-**O Blockchain Version**: 27.0.0 (based on Bitcoin Core 27.0)
+*O International is a nonprofit (association loi 1901). Code is MIT-licensed.
+Nothing here is for sale.*
 
-*For the latest code and releases, visit the [main repository](https://github.com/cno127/o-blockchain)*
-
+**Last updated:** 2026-08

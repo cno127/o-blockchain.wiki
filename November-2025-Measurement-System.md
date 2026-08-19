@@ -1,8 +1,8 @@
-# November 2025 Update: Measurement System Fully Operational
+# November 2025 Update: Measurement System Working End-to-End (regtest)
 
 ## Overview
 
-Major fixes completed in November 2025 making the O Blockchain measurement system fully operational for user participation. Users can now submit measurements, receive invitations, and contribute to the global water price calibration system.
+Major fixes completed in November 2025 made the measurement flow work end-to-end on regtest: users can submit measurements, receive invitations, and contribute to water-price calibration. This is prototype status — multi-node and adversarial behavior remain untested.
 
 ---
 
@@ -364,7 +364,7 @@ bitcoin-cli getaveragewaterpricewithconfidence "USD" 7
 
 ---
 
-**Status:** ✅ **FULLY OPERATIONAL**  
+**Status:** working end-to-end on single-node regtest (prototype)  
 **Build Status:** ✅ **Compiles Successfully**  
 **Test Status:** ✅ **Ready for Testing**  
 **Date:** November 2025

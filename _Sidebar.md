@@ -1,55 +1,48 @@
 # O Blockchain Wiki Navigation
 
-## 🏠 Getting Started
+## 🚀 Start Here
 - [Home](Home)
-- [Quick Start Guide](Quick-Start-Guide)
+- [Open Problems](Open-Problems) ← want to help?
+- [Contributing](Contributing)
 - [Installation](Installation)
 - [Testing Guide](Testing-Guide)
-- [User Creation Guide](User-Creation-Guide)
 
 ## 🏗️ Architecture
 - [Architecture Overview](Architecture-Overview)
 - [Blockchain Architecture](Blockchain-Architecture)
-- [Identity Validation Review](Identity-Validation-Review)
-- [Reward Currency Design](Reward-Currency-Design)
+- [Stabilization System](Stabilization-System)
+- [Transaction Types](Transaction-Types)
+- [Database Architecture](Database-Architecture)
 - [Currency Storage](Currency-Storage-In-Ledger)
-- [Stabilization Mining](Stabilization-Mining)
 
 ## 📏 Measurement System
 - [Measurement System Overview](Measurement-System-Overview)
-- [Global Measurement Policy](Global-Measurement-Policy)
+- [Invitation System](Invitation-System)
 - [Volume Validation System](Volume-Validation-System)
 - [Measurement Testing](Measurement-Testing)
 
-## 💰 Economic Model
-- [Universal Basic Income](Universal-Basic-Income)
-- [Immigration Impact](Immigration-Impact)
-- [Climate Change Solution](Climate-Change-Solution)
-- [Reward Analysis](Reward-Analysis)
-
-## 🌍 Currency Coverage
-- [Currency Registry](Currency-Registry)
-- [Country Mapping](Country-Mapping)
-- [Coverage Summary](Coverage-Summary)
-
-## ⚡ Scalability & Performance
+## ⚡ Scalability
 - [Scalability Overview](Scalability-Overview)
-- [TPS Analysis](TPS-Analysis)
+- [Transaction Volume Analysis](Transaction-Volume-Analysis)
 - [User Registry Scalability](User-Registry-Scalability)
 - [Quantum Resistance Analysis](Quantum-Resistance-Analysis)
 
-## 🔧 Technical Guides
+## 🌍 Currencies
+- [Currency Coverage](Currency-Coverage)
 - [Currency Exchange](Currency-Exchange)
+
+## 💡 Vision (long-term, not implemented)
+- [Universal Basic Income](Universal-Basic-Income)
+- [Immigration Impact](Immigration-Impact)
+- [Climate Change Solution](Climate-Change-Solution)
+
+## 🔧 Developer Guides
 - [RPC Commands](RPC-Commands)
 - [Testing Environment Setup](Testing-Environment-Setup)
 - [Multi-Node Testing](Multi-Node-Testing)
-- [Code Cleanup Analysis](Code-Cleanup-Analysis)
-
-## 🧪 Development
-- [Contributing](Contributing)
-- [Security Policy](Security)
+- [User Creation Guide](User-Creation-Guide)
 
 ## 🤝 Community
 - [FAQ](FAQ)
 - [Contact](Contact)
-
+- [Security Policy](Security)

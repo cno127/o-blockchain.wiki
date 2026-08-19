@@ -2,13 +2,13 @@
 
 ## 📋 **Overview**
 
-The O Blockchain is a revolutionary stablecoin system based on water prices, built on Bitcoin Core with **blockchain-based synchronization** for all O-specific data. All critical data (user verifications, measurements, validations, invitations) is stored directly in the blockchain via OP_RETURN transactions, ensuring perfect consensus across all nodes.
+O is a prototype stablecoin system calibrated on water prices, built as a Bitcoin Core fork with **blockchain-based synchronization** for O-specific data. Critical data (user verifications, measurements, validations, invitations) is stored in the blockchain via OP_RETURN transactions so all nodes can replay the same records. Note: several consensus paths are still non-deterministic or unvalidated — see [Open Problems](Open-Problems) before relying on any consensus claim on this page.
 
 ## 🏗️ **System Architecture**
 
 ### **Core Components**
 1. **Blockchain Transaction Layer** - 6 custom transaction types stored in OP_RETURN (✅ Implemented)
-2. **Persistent Database Layer** - LevelDB-based storage extracted from blockchain (✅ Production Ready)
+2. **Persistent Database Layer** - LevelDB-based storage extracted from blockchain (implemented; prototype-tested)
 3. **Block Validation Layer** - Extracts and validates O transactions during block processing (✅ Implemented)
 4. **Measurement System** - Water prices and exchange rates (blockchain-based)
 5. **Stabilization System** - Currency stability management
@@ -20,7 +20,7 @@ The O Blockchain is a revolutionary stablecoin system based on water prices, bui
 
 ## 💾 **0. Persistent Database Architecture** ✅
 
-### **Status: Production Ready**
+### **Status: Implemented (prototype)**
 
 O Blockchain uses three specialized LevelDB databases to scale to billions of users globally.
 
@@ -74,7 +74,7 @@ See [Database Architecture](Database-Architecture) for complete technical docume
 
 ### **How O Data Syncs Across Nodes**
 
-All O-specific data is stored in the **blockchain** via OP_RETURN transactions, ensuring perfect consensus across all nodes.
+O-specific data is stored in the **blockchain** via OP_RETURN transactions so every node can replay the same records. (Replaying identical *inputs* is necessary but not sufficient for consensus — the stabilization decision path still has open determinism bugs; see [Open Problems](Open-Problems).)
 
 ### **Data Flow:**
 ```
@@ -104,7 +104,7 @@ Perfect synchronization! ✅
 See [[Transaction-Types]] for complete transaction documentation.
 
 ### **Key Benefits:**
-- ✅ **Perfect Consensus:** All nodes have identical data
+- **Shared data:** all nodes replay the same on-chain records (decision-path determinism still has open bugs — see [Open Problems](Open-Problems))
 - ✅ **Immutable Audit Trail:** Can prove when/who did what
 - ✅ **Anti-Spam:** All actions require blockchain consensus
 - ✅ **Cross-Node Sync:** New nodes replay blockchain to rebuild state
@@ -905,7 +905,7 @@ bitcoin-cli detectcurrencydisappearance OUSD USD
 ## 🎉 **14. System Status**
 
 ### **✅ Completed Features**
-- ✅ Persistent Database Layer (BrightID, Measurement, Business) - **Production Ready**
+- ✅ Persistent Database Layer (BrightID, Measurement, Business) - implemented (prototype)
 - ✅ Dynamic Block Time Scaling (1-10 minutes) - **Implemented**
 - ✅ Hybrid PoW/PoB Consensus - **Operational**
 - Enhanced Exchange Rate System with scenario distinction
