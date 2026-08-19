@@ -17,34 +17,44 @@ The list follows the order published in
 
 ## P0 — Consensus correctness (blocks everything else)
 
-### 1. Deterministic stabilization recipient selection ⚠️ consensus-breaking
+### 1. Deterministic stabilization recipient selection — ✅ fixed, needs verification
 *Tracking issue: [#3](https://github.com/cno127/o-blockchain/issues/3)*
 
-`src/consensus/stabilization_helpers.cpp` (`RandomSample`, ~line 433) uses an
-**unseeded** `FastRandomContext` to pick which users receive minted stabilization
-coins. Consensus requires every node to regenerate byte-identical stabilization
-transactions — with an unseeded RNG each node picks different recipients, so the
-chain cannot converge with more than one miner.
+**Status update (2026-08):** the unseeded draws are fixed. Stabilization
+recipient selection is now seeded from consensus data (commit `5e80d3005a`),
+and endorser selection followed the same pattern (commit `04792b4d1e`, ruled
+consensus-critical in issue #13): seed =
+`SHA256(prev_block_hash ‖ currency_code ‖ height)`, candidates canonically
+sorted before a seeded Fisher–Yates draw.
 
-*Direction:* seed the draw from consensus data only, e.g.
-`SHA256(prev_block_hash ‖ currency_code ‖ height)`, and canonically sort the
-candidate set before sampling. The same pattern is now also applied to
-endorser selection in `src/consensus/user_consensus.cpp` (decided
-consensus-critical — see issue #13, fixed in `04792b4d1e`).
+**What's still open:**
+- **Adversarial/verification tests.** Write a 2-node regtest that mines
+  through a stabilization event and asserts both nodes stay in sync. That
+  test is the acceptance proof for the fix — it doesn't exist yet.
+- **One selection path is still unseeded:** `src/consensus/user_consensus.cpp`
+  (~line 442) still calls `std::shuffle(..., FastRandomContext())` for
+  validator/invite selection. It needs the same consensus-critical-or-not
+  ruling and, if critical, the same seeded pattern.
 
-*Great first proof:* write a 2-node regtest that mines through a stabilization
-event and asserts both nodes stay in sync. Today that test should FAIL — that
-failing test is a valuable contribution by itself.
-
-### 2. Real stabilization validation ⚠️ consensus-breaking
+### 2. Real stabilization validation — partially resolved, needs consolidation
 *Tracking issue: [#4](https://github.com/cno127/o-blockchain/issues/4)*
 
-`ValidateStabilizationTransactions` (`stabilization_helpers.cpp`, ~line 465)
-currently returns `expected >= 0` — always true. Nodes never check that a
-block's stabilization outputs match what the rules say they should be.
-*Direction:* recompute the expected stabilization transaction set and compare
-byte-for-byte against the block. Depends on #1 (otherwise "expected" differs
-per node).
+**Status update (2026-08):** two validators share one name, and the audit
+found the live one already does the right thing:
+
+- The **live path** is the class method
+  `OConsensus::StabilizationConsensusValidator::ValidateStabilizationTransactions`
+  (`src/consensus/stabilization_consensus.cpp`, called from `validation.cpp`).
+  It recomputes the expected stabilization transaction set and compares
+  byte-for-byte (hash + per-output value equality).
+- A **dead free function** with the same name in
+  `stabilization_helpers.cpp` (~line 465) returns `expected >= 0` — always
+  true — but appears to have no callers.
+
+**What's still open:** confirm the free function is truly dead, delete it (or
+wire callers to the class method), and add tests that reject a block whose
+stabilization outputs were tampered with. Depends on #1's determinism holding
+repo-wide.
 
 ### 3. Durable monetary state ⚠️ consensus-breaking
 *Tracking issue: [#5](https://github.com/cno127/o-blockchain/issues/5)*

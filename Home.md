@@ -38,12 +38,15 @@ single-node regtest.
 
 It is **not** ready for a real network. In particular:
 
-- Stabilization recipient selection is not yet deterministic across nodes
-  (unseeded RNG) — the #1 open consensus bug.
+- Stabilization recipient and endorser selection are now seeded from consensus
+  data (fixed 2026-08), but the fix still needs adversarial tests and a 2-node
+  regtest proof — and at least one selection path is still unseeded.
 - Monetary state (which currencies are unstable, what was minted) lives in RAM
   and does not survive a restart or a reorg.
 - Consensus-critical math still uses floating point.
-- Stabilization validation does not yet recompute-and-compare blocks.
+- Two validators share one name: the live stabilization validator does
+  recompute-and-compare blocks, but a dead always-true duplicate still lingers
+  in the code and needs consolidation.
 - The multi-currency output type exists but is not wired into the live
   payment path.
 - The Layer-2 payment executor described in the articles is a design, not code.
