@@ -81,12 +81,14 @@ when a block is disconnected. Tied to #3.
 ### 6. What is "transaction volume"?
 *Tracking issue: [#7](https://github.com/cno127/o-blockchain/issues/7)*
 
-Mint sizing is `volume × deviation × factor`, but
-`GetTransactionVolumeInCurrency` (`stabilization_helpers.cpp` ~line 194) is a
-placeholder returning 10% of a block's total value. Once retail payments move
-to Layer 2, L1 blocks won't carry the volume signal at all. Should volume be
-L1-only, L2-reported (how is that made trustworthy?), or decoupled from mint
-sizing entirely? This must be settled **before** the L2 executor is specified.
+**Decided (Aug 2026, see the tracking issue): Bitcoin-style — volume is what
+Layer 1 actually carries.** Mint sizing uses real on-chain L1 value per
+currency; no L2-reported volume enters the formula (closes the
+inflated-volume attack). What remains is implementation:
+`GetTransactionVolumeInCurrency` (`stabilization_helpers.cpp` ~line 194) is
+still a placeholder returning 10% of a block's total value — the real
+per-currency sum is blocked by #7 below (currency-tagged outputs), and the
+gross-vs-net-of-change definition must be documented as a consensus rule.
 
 ### 7. Multi-currency outputs in the live path
 *Tracking issue: [#8](https://github.com/cno127/o-blockchain/issues/8)*
