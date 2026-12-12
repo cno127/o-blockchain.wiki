@@ -7,7 +7,8 @@
 
 ## The honest starting point
 
-- O today is a Bitcoin Core fork: **~7 TPS on Layer 1, 10-minute blocks.**
+- O today is a Bitcoin Core fork with 10-minute blocks: Layer 1 carries a few
+  transactions per second, like Bitcoin. That figure is inherited, not measured here.
 - A global transactional currency plausibly needs **hundreds of thousands of
   TPS at peak** — treat that as an engineering headroom target, not a claim.
 - **We have not demonstrated that capacity.** No benchmark exists yet, and none
@@ -99,9 +100,13 @@ file-level status and how to help.
 - ✅ LevelDB-backed persistent storage for the user registry and measurement
   history (replacing earlier in-memory maps) — a prototype-scale foundation,
   not a proven 8-billion-user system
-- ✅ Design documents for the L2 executor
-  (`doc/o-global-payments-architecture-v1.md` in the repo)
-- ❌ No L2 code, no benchmarks, and P0 consensus items still open
+- ✅ A [Layer 2 prototype](Layer-2-Prototype) (December 2026): the shared
+  multi-currency payment state with signed operations, a payment with
+  conversion as one operation, one batch maker and followers that re-run its
+  batches. Test credits only: no link to Layer 1, no proof of its state, no
+  data-availability rule. It was built ahead of the P0 items as test equipment,
+  so that the design can be criticised on code.
+- ❌ No benchmarks, and several P0 consensus items still open
 
 ## The engineering path (in order)
 

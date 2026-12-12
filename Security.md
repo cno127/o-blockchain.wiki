@@ -22,11 +22,13 @@ If you discover a security vulnerability in the O Blockchain, please report it r
 
 ## Security Features
 
-The O Blockchain includes several security features:
+> This is a research prototype with known consensus-critical defects, listed on [Open Problems](Open-Problems). It protects nothing of value and must not be used to. The list below is the design's intent.
+
+The O Blockchain design includes several security features:
 
 - **Bitcoin Core Security**: Built on proven Bitcoin Core security model
 - **Proof of Personhood**: Prevents Sybil attacks
-- **BrightID Integration**: Privacy-preserving identity verification
+- **Several identity methods**: government ID, video call, document review, biometrics, third-party providers such as BrightID (no provider is chosen yet)
 - **Geographic Access Control**: Jurisdiction-based access management
 - **Stabilization Mining**: Economic attack prevention
 

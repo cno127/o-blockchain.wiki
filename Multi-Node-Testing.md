@@ -1,5 +1,10 @@
 # Multi-Node Deployment Testing Guide
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Superseded by the [Testing Guide](Testing-Guide)**: the flow tests start 2 to 4 nodes themselves. Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured.
+
 This guide explains how to test O Blockchain features across multiple nodes to verify network synchronization, transaction propagation, and distributed consensus.
 
 ## Overview

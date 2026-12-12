@@ -1,5 +1,8 @@
 # Reward Currency Design Analysis
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Problem Statement
 
 Different types of rewards should be paid in different currencies based on their purpose:

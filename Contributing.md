@@ -13,10 +13,12 @@ not just C++.
 1. Read [Open Problems](Open-Problems) — the honest list of what's broken or
    missing, with file/line pointers.
 2. Pick something that matches your skills:
-   - **C++ / consensus** → P0 items (deterministic sampling, durable state,
-     fixed-point math)
-   - **Distributed systems / L2** → the shared payment-executor design (P3)
-   - **Testing** → multi-node regtest harness, conservation tests (P4)
+   - **C++ / consensus** → P0 items (a test identity provider, carriage of the
+     protocol's own payments, measurement signatures, fixed-point math)
+   - **Distributed systems / L2** → the [Layer 2 prototype](Layer-2-Prototype)
+     and what it lacks (P3)
+   - **Testing** → shorten the list of known failing tests, conservation tests,
+     more flow steps (P4, see the [Testing Guide](Testing-Guide))
    - **Data science / economics** → monetary simulation of the stabilization
      incentive (P4.19 — no C++ required)
    - **Writing** → this wiki; anything unclear or overstated is a bug
@@ -29,7 +31,11 @@ not just C++.
   that *removes* an overstated claim is a good PR.
 - **Correctness before throughput.** No performance work on the L2 until the
   L1 consensus items pass adversarial multi-node tests
-  (see [Open Problems](Open-Problems)).
+  (see [Open Problems](Open-Problems)). The Layer 2 prototype in the tree is
+  test equipment on test credits, not an exception to this rule.
+- **CI must stay green.** A pull request may not add a failing test outside the
+  tracked lists; if your change fixes a listed failure, remove it from the list
+  in the same change.
 - **Failing tests are contributions.** A regtest that demonstrates a consensus
   divergence is worth as much as the fix.
 - **Economic design changes need discussion first.** Some questions (e.g.

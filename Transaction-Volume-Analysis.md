@@ -1,5 +1,10 @@
 # Global Transaction Volume Analysis
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured.
+
 ## 🌍 **How Many Transactions Does the Planet Do?**
 
 Based on industry data and payment network statistics, here's a comprehensive analysis of global transaction volumes.

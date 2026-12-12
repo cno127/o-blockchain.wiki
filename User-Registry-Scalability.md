@@ -1,5 +1,10 @@
 # User Registry Scalability Analysis for 8 Billion Users
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured.
+
 ## 🚨 **Current Architecture Issues**
 
 ### **Problem: In-Memory Storage**

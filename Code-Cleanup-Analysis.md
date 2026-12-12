@@ -1,5 +1,8 @@
 # Code Cleanup Analysis
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 This document identifies redundant, deprecated, and unused code in the O Blockchain codebase.
 
 ## ✅ Removed Deprecated RPC Commands

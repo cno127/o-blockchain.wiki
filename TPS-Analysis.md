@@ -1,5 +1,10 @@
 # O Blockchain Transaction Throughput (TPS) Analysis
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+>
+> Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured. Shortening the block time or enlarging blocks is not the plan: see [Scalability Overview](Scalability-Overview).
+
 ## Current System Configuration
 
 ### Block Parameters

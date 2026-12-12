@@ -1,5 +1,12 @@
 # 🌊 O Blockchain - Complete System Documentation
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> Identity is not BrightID alone: the design accepts several verification methods (government ID, video call, document review, biometrics, third-party providers such as BrightID), and no provider is chosen yet.
+>
+> The status section at the end of this page was rewritten in December 2026.
+
 ## 📋 **Overview**
 
 O is a prototype stablecoin system calibrated on water prices, built as a Bitcoin Core fork with **blockchain-based synchronization** for O-specific data. Critical data (user verifications, measurements, validations, invitations) is stored in the blockchain via OP_RETURN transactions so all nodes can replay the same records. Note: several consensus paths are still non-deterministic or unvalidated — see [Open Problems](Open-Problems) before relying on any consensus claim on this page.
@@ -902,36 +909,15 @@ bitcoin-cli detectcurrencydisappearance OUSD USD
 
 ---
 
-## 🎉 **14. System Status**
+## 14. System Status
 
-### **✅ Completed Features**
-- ✅ Persistent Database Layer (BrightID, Measurement, Business) - implemented (prototype)
-- ✅ Dynamic Block Time Scaling (1-10 minutes) - **Implemented**
-- ✅ Hybrid PoW/PoB Consensus - **Operational**
-- Enhanced Exchange Rate System with scenario distinction
-- Measurement Readiness System with start conditions
-- Statistical Significance System with confidence levels
-- Dynamic Measurement Target System with volatility-based adjustment
-- Automated Validation System with Gaussian range filtering
-- Automatic Invitation Triggers with scheduled monitoring
-- Real-Time Currency Stability Monitoring with automatic recalculation
-- Measurement Rewards System with integrated rewards
-- Enhanced Invitation System with readiness validation
-- Comprehensive RPC interface with 40+ commands
-- Complete integration between all systems
-- Comprehensive documentation and testing
+This page describes the intended design. It is **not** a statement that the
+system is complete: it is a research prototype, nothing on this page was
+measured, and several parts described above do not work end to end.
 
-### **🚀 Ready for Production**
-- All systems are fully integrated and tested
-- Comprehensive error handling and validation
-- Real-time monitoring and status tracking
-- Progressive deployment capabilities
-- Backward compatibility maintained
+- What works and what does not, checked by tests: [Home](Home)
+- The list of what is broken or missing, with code pointers: [Open Problems](Open-Problems)
+- The commands the node really offers: [RPC Commands](RPC-Commands)
 
----
-
-**Status**: ✅ **COMPLETE SYSTEM READY** - All components integrated and ready for production deployment! 🌊💰
-
----
-
-*This document represents the complete O Blockchain system as of the latest integration. All components work together seamlessly to provide a robust, scalable, and user-friendly stablecoin system based on water prices.*
+*Status section rewritten in December 2026. An earlier version of this page
+called the system complete and ready for production; that was wrong.*

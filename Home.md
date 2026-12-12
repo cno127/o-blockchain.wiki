@@ -31,27 +31,57 @@ The full economic reasoning lives in the
 
 ## Where the code actually stands (honest version)
 
-The codebase (~1,400 C++ files on top of Bitcoin Core 27.0) **expresses the
-intended flow**: measurement submission, Gaussian aggregation, reference-rate
-publication, stabilization minting, invitation scheduling. It runs on a
-single-node regtest.
+*Snapshot of December 2026, branch `main`. Every "works" below is checked by a
+test that runs in CI; every "does not" links to its issue.*
 
-It is **not** ready for a real network. In particular:
+The codebase is a fork of Bitcoin Core (the tree identifies itself as
+development version 29.99); the O-specific code is under `src/consensus/`,
+`src/measurement/`, `src/o_*/`, `src/primitives/o_*` and `src/rpc/o_*`. It builds on
+Linux and runs on a local test network (regtest) of several nodes. There is no
+public network, no coin, and the mainnet genesis block is not mined.
 
-- Stabilization recipient and endorser selection are now seeded from consensus
-  data (fixed 2026-08), but the fix still needs adversarial tests and a 2-node
-  regtest proof — and at least one selection path is still unseeded.
-- Monetary state (which currencies are unstable, what was minted) lives in RAM
-  and does not survive a restart or a reorg.
-- Consensus-critical math still uses floating point.
-- Two validators share one name: the live stabilization validator does
-  recompute-and-compare blocks, but a dead always-true duplicate still lingers
-  in the code and needs consolidation.
-- The multi-currency output type exists but is not wired into the live
-  payment path.
-- The Layer-2 payment executor described in the articles is a design, not code.
+**What works**
 
-Every one of these is written up with file/line pointers in
+- An O message (user verification, water price, exchange rate, validation,
+  invitation) is signed by the wallet, relayed, mined and read by the other
+  nodes.
+- The identity and measurement databases follow the chain: written when a
+  block joins it, undone when the block leaves, untouched by a refused block.
+- Network-agreed draws (stabilization recipients, endorsers) are seeded from
+  block data.
+- The stability status of each currency is stored and recomputed block by
+  block.
+- Every O public key carries an algorithm byte; an identity provider's approval
+  needs a secp256k1 and an ML-DSA-44 (post-quantum) signature.
+- A [Layer 2 prototype](Layer-2-Prototype): one shared multi-currency payment
+  state with signed operations, on test credits.
+- The rules of [basic income](Basic-Income-Implementation) and of
+  [planetary restoration](Planetary-Restoration-Implementation) as tested
+  arithmetic. No node code calls them; no coin is created.
+- CI is green on `main`, meaning: no test fails outside a tracked list of known
+  failures. See the [Testing Guide](Testing-Guide).
+
+**What does not work** (the first two stop the whole flow)
+
+- **No user can be verified.** A verification needs an identity provider's
+  signature and no provider exists on a test network
+  ([#55](https://github.com/cno127/o-blockchain/issues/55)); who the real
+  providers are is not decided. Invitations, measurements and validations are
+  refused after that point.
+- **No stabilization payment can be put in a block**
+  ([#16](https://github.com/cno127/o-blockchain/issues/16)). No mint has ever
+  happened in a test.
+- A measurement is stored without checking its signature
+  ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- The size of a mint is computed in floating point
+  ([#6](https://github.com/cno127/o-blockchain/issues/6)).
+- The multi-currency output type exists but every Layer 1 amount is still a
+  single-currency amount
+  ([#8](https://github.com/cno127/o-blockchain/issues/8)).
+- The Layer 2 prototype has no link to Layer 1, no proof of its state and no
+  data-availability rule.
+
+Every one of these is written up with code pointers in
 **[Open Problems](Open-Problems)** — which is exactly where to look if you want
 to contribute something that matters.
 
@@ -87,9 +117,18 @@ repo. Break the assumptions. Write a failing test. Propose a better rule.
 ### Start here
 - [Open Problems](Open-Problems) — the honest to-do list, with code pointers
 - [Contributing](Contributing) — how to get a change merged
-- [Installation](Installation) · [Testing Guide](Testing-Guide) — build & run regtest
+- [Installation](Installation) · [Testing Guide](Testing-Guide) — build, run a local network, read the test results
+- [RPC Commands](RPC-Commands) — generated from the node's own help
+
+### What the code holds today
+- [Layer 2 Prototype](Layer-2-Prototype)
+- [Basic Income: what is coded](Basic-Income-Implementation)
+- [Planetary Restoration: what is coded](Planetary-Restoration-Implementation)
 
 ### How it's designed
+*These pages were written in 2025 and describe the intended design. Each says
+at its top how it stands against the code.*
+
 - [Architecture Overview](Architecture-Overview) — system map
 - [Stabilization System](Stabilization-System) — the incentive mechanism
 - [Measurement System](Measurement-System-Overview) — water-price calibration
@@ -103,7 +142,7 @@ repo. Break the assumptions. Write a failing test. Propose a better rule.
 - [Transaction Volume Analysis](Transaction-Volume-Analysis) — how big global
   payments actually are
 
-### The social ideas (long-term vision, not implemented)
+### The goals (the reasoning; see "what is coded" above for the code)
 - [Universal Basic Income](Universal-Basic-Income)
 - [Climate Change Solution](Climate-Change-Solution)
 - [Immigration Impact](Immigration-Impact)
@@ -112,12 +151,13 @@ repo. Break the assumptions. Write a failing test. Propose a better rule.
 
 | Parameter | Value | Notes |
 |---|---|---|
-| Base | Bitcoin Core 27.0 fork | C++, MIT license |
+| Base | Bitcoin Core fork (development version 29.99) | C++, MIT license; binaries keep their upstream names |
 | Block time | 10 minutes | conservative on purpose — see [article 19](https://hackernoon.com/why-proof-of-work-was-built-for-security-not-speed-and-how-we-scale-o-coin-to-the-whole-planet) |
 | Consensus | PoW (hybrid PoW/PoB explored) | |
 | O-currencies | 142 | one per national currency + O_ONLY |
+| Money unit | 100 units per O | two decimal places, in every O currency (decided December 2026) |
 | Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation |
-| Retail throughput | **not an L1 goal** | planned: shared multi-currency L2 executor |
+| Retail throughput | **not an L1 goal** | a shared multi-currency Layer 2; a prototype exists, nothing is measured |
 
 No marketing TPS. No claim that a prototype already carries the world.
 Throughput numbers will be published **with their conditions** when there is
@@ -134,4 +174,4 @@ something real to measure.
 *O International is a nonprofit (association loi 1901). Code is MIT-licensed.
 Nothing here is for sale.*
 
-**Last updated:** 2026-08
+**Last updated:** 2026-12-12

@@ -1,5 +1,10 @@
 # Measurement System
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** an O message reaches the chain (signed by the wallet, relayed, mined, read by the other nodes), but the flow stops at its first step: no user can be verified on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)). A measurement is stored without a signature check and an invitation is never marked as used ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+
 The O Blockchain measurement system is a decentralized mechanism for collecting and validating water prices and exchange rates worldwide. This data is critical for maintaining the stability of O currencies and ensuring the 1:1 water peg.
 
 ---
@@ -421,7 +426,7 @@ bitcoin-cli getstabilizationstatus "OUSD"
 
 - [Architecture Overview](Architecture-Overview) - Full system design
 - [Transaction Types](Transaction-Types) - Detailed transaction format
-- [Stabilization Mining](Stabilization-Mining) - How stability is maintained
+- [Stabilization System](Stabilization-System) - How stability is meant to be maintained
 - [Currency Coverage](Currency-Coverage) - All 142 supported currencies
 - [RPC Commands](RPC-Commands) - Complete RPC reference
 

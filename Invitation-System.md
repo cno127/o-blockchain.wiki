@@ -1,5 +1,10 @@
 # Automatic Invitation System
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** an O message reaches the chain (signed by the wallet, relayed, mined, read by the other nodes), but the flow stops at its first step: no user can be verified on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)). A measurement is stored without a signature check and an invitation is never marked as used ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+
 The O Blockchain uses an automatic invitation system to ensure continuous measurement coverage across all 142 supported currencies. Miners automatically create and include invitation transactions in blocks, distributing measurement responsibilities to verified users.
 
 ---

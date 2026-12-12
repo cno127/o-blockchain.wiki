@@ -1,5 +1,8 @@
 # O Blockchain: Hard Fork or Separate Chain?
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Answer: **It's a Separate Blockchain (Altcoin), NOT a Hard Fork**
 
 ## Evidence from Codebase

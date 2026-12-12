@@ -1,5 +1,8 @@
 # Volume Validation and Unit Conversion System
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+
 ## 🎯 **Purpose: Standardize Water Prices to 1 Liter**
 
 The O Blockchain stablecoin is calibrated to water prices at **1 liter = 1 O coin**. However, water is sold in various container sizes and measurement systems worldwide. This system ensures all measurements are accurately converted to price per liter while accepting common container sizes.

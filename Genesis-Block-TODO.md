@@ -1,5 +1,10 @@
 # Genesis Seed Users - TODO
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Decided in December 2026:** the mainnet genesis block is not mined until the first users are fixed ([#27](https://github.com/cno127/o-blockchain/issues/27)). Commands named on this page may not exist.
+
 ## Status: ⏳ PARTIALLY IMPLEMENTED
 
 **Code written:** ✅ Yes  

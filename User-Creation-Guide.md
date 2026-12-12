@@ -1,5 +1,10 @@
 # How to Create a User in O Blockchain Database
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** the command `registeruser` used on this page is not registered in the node. A user is created by a verification message signed by an identity provider (`submituserverificationtx`), and no provider exists on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)): today no user can be created. Identity is not BrightID alone: the design accepts several verification methods (government ID, video call, document review, biometrics, third-party providers such as BrightID), and no provider is chosen yet.
+
 There are two ways to create a user in the O Blockchain system:
 
 1. **User Verification Transaction** (Recommended for production) - Creates a blockchain transaction

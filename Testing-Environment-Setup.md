@@ -1,5 +1,10 @@
 # O Blockchain Testing Environment Setup Guide
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Superseded by the [Testing Guide](Testing-Guide)** and by `contrib/o-testenv/README.md` in the repository.
+
 This guide helps you set up a comprehensive testing environment for O Blockchain features:
 - **Invites** - Measurement invitation system
 - **Measurements** - Water price and exchange rate submissions

@@ -1,5 +1,8 @@
 # 📝 Wiki Update - November 2, 2025
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## 🎯 Major Wiki Update
 
 **Updated wiki to reflect the complete blockchain synchronization implementation.**

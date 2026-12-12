@@ -1,5 +1,10 @@
 # 🔷 O Blockchain Transaction Types
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** an O message travels in a data output that starts with `OBLK`. Since December 2026 the bytes written are the bytes read, the default relay size is 700 bytes so O messages are relayed, every public key carries an algorithm byte, and signatures are in DER. The class this page calls `CBrightIDUserDB` is now `CIdentityUserDB`. The payments the protocol makes itself (stabilization, invitation, reward) cannot be put in a block ([#16](https://github.com/cno127/o-blockchain/issues/16)).
+
 ## 📋 Overview
 
 O Blockchain extends Bitcoin Core with **custom transaction types** stored in OP_RETURN outputs. This ensures **100% Bitcoin compatibility** while adding O-specific features like user verification, water price measurements, and exchange rate monitoring.

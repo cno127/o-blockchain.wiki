@@ -1,5 +1,12 @@
 # O Coin: Theoretical Analysis as a Universal Basic Income Currency
 
+<!-- status-2026-12 -->
+> **The reasoning, written in 2025.** Figures and timelines on this page are projections, not results. **No basic income is paid by the code.**
+>
+> What is decided and what is coded: **[Basic Income: what is coded](Basic-Income-Implementation)**. Where this page differs, that one is right: the amounts are 420 O a month under 18 and 700 O from 18, constants for now, paid in the birth currency.
+>
+> Identity is not BrightID alone: the design accepts several verification methods (government ID, video call, document review, biometrics, third-party providers such as BrightID), and no provider is chosen yet.
+
 ## 🌍 **Why O Coin's Design Could Support Global UBI**
 
 Universal Basic Income (UBI) has been proposed as a solution to poverty, inequality, and technological unemployment. However, every UBI proposal faces fundamental challenges: What currency to use? How to maintain stability? How to ensure fairness across borders? How to prevent inflation?

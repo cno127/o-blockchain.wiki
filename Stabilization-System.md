@@ -1,5 +1,10 @@
 # Stabilization System
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** no stabilization payment can be put in a block ([#16](https://github.com/cno127/o-blockchain/issues/16)), so no mint has ever happened in a test. The size of a mint is computed in floating point ([#6](https://github.com/cno127/o-blockchain/issues/6)). The recipients are drawn from a seed of block data, and the stability status of each currency is stored and recomputed block by block.
+
 ## 🎯 **Core Concept: Bad Actors Reward Good Actors**
 
 Stabilization mining is the **revolutionary mechanism** that makes the O Blockchain self-correcting. When a currency becomes unstable (deviates from water price peg), the system automatically creates and distributes O coins to users in stable currency regions. This creates a natural economic incentive for stability.

@@ -7,7 +7,13 @@
 - [Installation](Installation)
 - [Testing Guide](Testing-Guide)
 
-## 🏗️ Architecture
+## 🧩 In the code today
+- [Layer 2 Prototype](Layer-2-Prototype)
+- [Basic Income: what is coded](Basic-Income-Implementation)
+- [Planetary Restoration: what is coded](Planetary-Restoration-Implementation)
+- [RPC Commands](RPC-Commands)
+
+## 🏗️ Design (written 2025)
 - [Architecture Overview](Architecture-Overview)
 - [Blockchain Architecture](Blockchain-Architecture)
 - [Stabilization System](Stabilization-System)
@@ -31,13 +37,12 @@
 - [Currency Coverage](Currency-Coverage)
 - [Currency Exchange](Currency-Exchange)
 
-## 💡 Vision (long-term, not implemented)
+## 💡 Goals (the reasoning)
 - [Universal Basic Income](Universal-Basic-Income)
 - [Immigration Impact](Immigration-Impact)
 - [Climate Change Solution](Climate-Change-Solution)
 
 ## 🔧 Developer Guides
-- [RPC Commands](RPC-Commands)
 - [Testing Environment Setup](Testing-Environment-Setup)
 - [Multi-Node Testing](Multi-Node-Testing)
 - [User Creation Guide](User-Creation-Guide)

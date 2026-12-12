@@ -1,5 +1,8 @@
 # Reward Comparison: O Blockchain vs Bitcoin
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Executive Summary
 
 **Current O Blockchain Reward**: 500.00 OUSD per block ($750 at 1 OUSD = 1.5 USD)

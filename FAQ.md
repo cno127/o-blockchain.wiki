@@ -8,7 +8,7 @@
 
 ### What is O Blockchain?
 
-O Blockchain is the world's first water price-based stablecoin system built on Bitcoin Core. It's a prototype that demonstrates how to provide stable, universal currency for all 8 billion people on Earth through a unique water price calibration mechanism.
+O Blockchain is a research prototype of a water-price-based stablecoin system, built as a fork of Bitcoin Core. It explores whether a currency can stay stable by measuring the price of water. What works today and what does not is on [Home](Home) and [Open Problems](Open-Problems).
 
 **Current Status**: Early development - a base for discussion and community feedback, not ready for production deployment.
 
@@ -100,11 +100,11 @@ See [Measurement System Overview](Measurement-System-Overview) for details.
 
 ### What prevents Sybil attacks?
 
-We integrate with BrightID, a decentralized proof-of-personhood system that ensures one person = one identity without collecting personal data. BrightID uses social graph analysis to prevent fake accounts.
+The design is proof of personhood: one person, one identity. Several verification methods are accepted (government ID, video call, document review, biometrics, third-party providers such as BrightID), and an identity provider signs each verification. **No provider is chosen yet, and on a test network none exists** ([#55](https://github.com/cno127/o-blockchain/issues/55)): today no user can be verified.
 
 ### Is my privacy protected?
 
-Yes! BrightID verification doesn't require:
+That depends on the verification method, and the methods are not chosen. The design aims to publish as little as possible: for basic income, for example, the public record holds a month of birth and never the day. Social-graph methods such as BrightID do not require:
 - Government ID
 - Personal data collection
 - Centralized databases
@@ -231,7 +231,7 @@ or a promise. Any future benchmark will be published with its full conditions.
 - Africa (23 currencies)
 - Oceania (8 currencies)
 
-See [Currency Registry](Currency-Registry) for complete list.
+See [Currency Coverage](Currency-Coverage) for the list.
 
 ### How do I exchange O currencies?
 
@@ -284,18 +284,16 @@ See [Installation](Installation) to get started.
 
 ### How do I get started?
 
-1. [Install](Installation) O Blockchain
-2. Create a wallet
-3. Get verified with BrightID
-4. Start receiving UBI
-5. Participate in measurements
+There is no network to join and nothing to receive: this is a prototype for developers and researchers.
 
-See [Quick Start Guide](Quick-Start-Guide) for step-by-step instructions.
+1. [Build](Installation) the node
+2. Run a local test network and the tests: [Testing Guide](Testing-Guide)
+3. Pick something from [Open Problems](Open-Problems)
 
 ### How do I get invited to measure water prices?
 
 The system automatically sends invitations to qualified users based on:
-- BrightID verification
+- Being a verified user
 - Geographic distribution
 - Measurement gaps
 - Statistical needs
@@ -387,7 +385,7 @@ The key is that 1 O always equals 1 liter of water price, regardless of what tha
 They can try, but:
 - Fully decentralized (no servers to shut down)
 - Global network (impossible to stop everywhere)
-- BrightID works without government permission
+- Some verification methods work without government permission
 - Designed for censorship resistance
 
 However, we also have compliance features for jurisdictions that want to regulate rather than ban.
@@ -430,8 +428,7 @@ O is the only stablecoin:
 ### Where can I get help?
 
 - **Wiki**: [This wiki](Home)
-- **Discord**: discord.gg/oblockchain
-- **Telegram**: t.me/oblockchain
+- **Email**: support@o.international
 - **GitHub Issues**: [Report bugs](https://github.com/cno127/o-blockchain/issues)
 
 ### I found a bug, what do I do?

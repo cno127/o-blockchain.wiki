@@ -1,5 +1,10 @@
 # How O Coin's Unlimited Supply Could Help Fight Climate Change
 
+<!-- status-2026-12 -->
+> **The reasoning, written in 2025.** Figures on this page are projections, not results. **No restoration work is paid by the code.**
+>
+> What is decided and what is coded: **[Planetary Restoration: what is coded](Planetary-Restoration-Implementation)**. Decided since: coins are created on proof only, the price is the same for every country, and unit prices are not set.
+
 ## 🌍 **The Climate Funding Paradox: Why Traditional Economics Fails the Planet**
 
 Climate change is the defining crisis of our time. We know what needs to be done. We have the technology. **So why aren't we doing it?**

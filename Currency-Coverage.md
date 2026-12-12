@@ -1,5 +1,10 @@
 # O Blockchain Currency Coverage
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> The list of currencies the node knows: `bitcoin-cli listcurrencies`.
+
 ## 🌍 **Global Coverage Overview**
 
 ### **📊 Total Coverage Statistics:**

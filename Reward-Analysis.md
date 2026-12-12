@@ -1,5 +1,8 @@
 # O Blockchain Mining Reward Analysis
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Current Reward Configuration
 
 ### O Blockchain Rewards (UPDATED - Final)

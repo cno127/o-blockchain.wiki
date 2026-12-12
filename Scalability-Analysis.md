@@ -1,5 +1,10 @@
 # Can O Blockchain Handle All Humanity's Transactions?
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured. The plan itself is on [Scalability Overview](Scalability-Overview).
+
 ## Current Capacity Analysis
 
 ### O Blockchain Current Throughput

@@ -1,5 +1,10 @@
 # O Blockchain Quantum Computing Resistance Analysis
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **In the code since December 2026:** every O public key carries an algorithm byte, so another signature algorithm is a new value of that byte and not a new format. An identity provider's approval needs two signatures, secp256k1 and ML-DSA-44 (FIPS 204), and both must verify. The ML-DSA-44 code is the reference implementation copied into the tree; that choice of library has not been reviewed. User keys and transaction signatures are secp256k1 only.
+
 ## Current Cryptographic Stack
 
 ### Signature Algorithms

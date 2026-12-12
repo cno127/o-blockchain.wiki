@@ -1,5 +1,8 @@
 # November 2025 Update: Measurement System Working End-to-End (regtest)
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Overview
 
 Major fixes completed in November 2025 made the measurement flow work end-to-end on regtest: users can submit measurements, receive invitations, and contribute to water-price calibration. This is prototype status — multi-node and adversarial behavior remain untested.

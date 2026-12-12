@@ -1,5 +1,8 @@
 # Identity Validation System Review
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## Overview
 
 The O Blockchain implements a generic identity validation system that supports multiple Proof of Personhood (PoP) providers. This document reviews the current implementation, identifies issues, and proposes improvements.

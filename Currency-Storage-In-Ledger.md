@@ -1,5 +1,10 @@
 # Where Currency Code is Stored in General Ledger
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** every Layer 1 amount is still a single-currency amount; the multi-currency output type exists and is not used ([#8](https://github.com/cno127/o-blockchain/issues/8)). The money unit is 100 units per O.
+
 ## 🗄️ **Currency Storage in UTXO Database**
 
 The currency code is stored **directly in each transaction output (UTXO)** using a `MultiCurrencyAmount` structure.

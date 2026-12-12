@@ -1,5 +1,8 @@
 # Architecture Alternatives Under Consideration
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+
 ## 🏗️ Overview
 
 The current O Blockchain implementation uses a **multi-currency UTXO model** built on Bitcoin Core. However, this is one of several possible architectural approaches being considered for the project.

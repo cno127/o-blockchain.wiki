@@ -1,5 +1,10 @@
 # Database Architecture
 
+<!-- status-2026-12 -->
+> **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** the identity and measurement databases are written when a block joins the chain and undone when it leaves. The class this page calls `CBrightIDUserDB` is now `CIdentityUserDB` and serves every identity provider. Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured.
+
 > **Status**: Implemented and building — a working prototype foundation. Not yet validated under production load or adversarial conditions.
 
 ## 🎯 Overview
@@ -478,5 +483,5 @@ bitcoind
 ---
 
 *Database architecture implemented and tested: October 2025*
-*All databases compiling successfully and ready for production deployment*
+*Prototype. Nothing on this page was measured at scale.*
 

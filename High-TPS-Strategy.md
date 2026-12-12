@@ -1,5 +1,10 @@
 # High TPS Strategy (superseded)
 
+<!-- status-2026-12 -->
+> **Historical note, kept for the record.** It describes the project at an earlier date and is not maintained. For the current state see [Home](Home) and [Open Problems](Open-Problems).
+>
+> Every throughput, capacity and cost figure on this page is an estimate or a target. Nothing here was measured. Shortening the block time or enlarging blocks is not the plan: see [Scalability Overview](Scalability-Overview).
+
 > ⚠️ **This page is superseded.** Earlier drafts here explored shortening block
 > time (down to 1–2 seconds) and multiplying block size. After analysis, that
 > direction was **rejected**: it trades decentralization and reorg-safety for

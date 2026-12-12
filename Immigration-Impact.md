@@ -1,5 +1,10 @@
 # How O Coin UBI Could Potentially Impact Mass Immigration
 
+<!-- status-2026-12 -->
+> **The reasoning, written in 2025.** Figures and timelines on this page are projections, not results. **No basic income is paid by the code.**
+>
+> What is decided and what is coded: [Basic Income: what is coded](Basic-Income-Implementation). The birth currency principle of this page is decided: a person is paid in the currency of the place of birth, never converted.
+
 ## 🌍 **The Immigration Paradox: Addressing the Root Cause**
 
 Mass immigration is one of the most contentious issues of our time. But what if we're solving the wrong problem? Instead of managing migration flows, what if economic systems could address the desperation that drives them?

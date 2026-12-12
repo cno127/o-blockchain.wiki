@@ -1,648 +1,165 @@
-# 🌊 O Blockchain - Complete RPC Commands Reference
+# RPC Commands
 
-This document provides a comprehensive reference for all RPC commands available in the O Blockchain system.
+*Generated from the node's own help on `main` (December 2026): 79 O commands. The node is the reference:*
 
-## 📋 **Command Categories**
+```bash
+build/bin/bitcoin-cli -regtest help                 # every command
+build/bin/bitcoin-cli -regtest help <command>       # arguments, result, examples
+```
 
-1. [Blockchain Transactions](#blockchain-transactions) ⭐ **NEW**
-2. [PoW/PoB System](#powpob-system)
-3. [Measurement System](#measurement-system)
-4. [Stabilization System](#stabilization-system)
-5. [Currency Exchange](#currency-exchange)
-6. [Exchange Rate Management](#exchange-rate-management)
-7. [Measurement Readiness](#measurement-readiness)
-8. [Measurement Rewards](#measurement-rewards)
-9. [User Management](#user-management)
-10. [Standard Bitcoin Commands](#standard-bitcoin-commands)
+The node also offers the commands inherited from Bitcoin Core (wallet, blocks, network, raw transactions); they are not listed here.
+
+## Read this before trusting an answer
+
+A command being listed means it is registered, not that what it reports is real. Known cases:
+
+- **No user can be verified** on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)), so the commands that count users, invitations and measurements answer zero or refuse.
+- **`exchangecurrency` always fails**, and `getcrossocurrencyrate` computes from a table of fiat rates written in the source ([#21](https://github.com/cno127/o-blockchain/issues/21)).
+- **No stabilization payment has ever been created** ([#16](https://github.com/cno127/o-blockchain/issues/16)): the stabilization totals are zero.
+- **Amounts**: the unit is 100 per O, but several commands still read or show amounts on the scale inherited from Bitcoin ([#22](https://github.com/cno127/o-blockchain/issues/22)).
+- **A measurement submitted is stored without a signature check** ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- `recalculatecurrencystability` answers an error: the stability status is recomputed block by block.
+- Seven commands are written in the source and not registered, so the node does not know them: `registeruser`, `getuserstatus`, `listverifiedusers`, `getuserstats`, `submitendorsement`, `doescountryrequirekyc`, `getallowedverificationmethods`.
+- Three commands were removed in December 2026 because they changed monetary state on one node only: `initializeexchangerates`, `updatecoinsupply`, `updateusercount`.
+
+`listocurrencies` is an alias of `listcurrencies`.
+
+## Currencies
+
+| Command | What the node says it does |
+|---|---|
+| `getcurrency "symbol_or_id"` | Get detailed information about a specific currency. |
+| `listcurrencies ( "category" )` | List all registered currencies in the O blockchain system. |
+| `registercurrency id "symbol" "name" decimals is_fiat ( "issuer_address" )` | Register a new currency in the O blockchain system (requires special permissions). |
+
+## O messages and mining (listed by the node under Blockchain)
+
+| Command | What the node says it does |
+|---|---|
+| `getbusinessminerstats "pubkey_hash"` | Get statistics for a specific business miner. |
+| `getbusinessratio ( height )` | Get the current business miner participation ratio. |
+| `getpowpobstats` | Get overall PoW/PoB consensus statistics. |
+| `isbusinessminer "pubkey_hash" ( height )` | Check if a public key qualifies as a business miner. |
+| `listqualifiedbusinessminers ( height )` | List all qualified business miners. |
+| `submitexchangeratetx "from_currency" "to_currency" "exchange_rate" "invite_id" "proof_data"` | Create an EXCHANGE_RATE blockchain transaction. |
+| `submitinvitetx "invite_id" "invited_user_pubkey" "measurement_type" ( "currency_code" ) "expires_at"` | Create a MEASUREMENT_INVITE blockchain transaction. |
+| `submituserverificationtx "user_id" "identity_provider" "country_code" "birth_currency" "verification_data" "provider_signature" ( expiration "o_pubkey" )` | Create a USER_VERIFY blockchain transaction. |
+| `submitvalidationtx "measurement_id" "measurement_type" ( validation_result "validation_notes" )` | Create a MEASUREMENT_VALIDATION blockchain transaction. |
+| `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data"` | Create a WATER_PRICE blockchain transaction. |
+
+## User verification
+
+| Command | What the node says it does |
+|---|---|
+| `getrecommendedverificationmethod "country_code"` | Get the recommended verification method for a specific country. |
+
+## Measurements and invitations
+
+| Command | What the node says it does |
+|---|---|
+| `calculatedailyaverages ( height )` | Calculate and store daily averages for all currencies at current block height. |
+| `checkandcreateinvitations` | Check and create invitations automatically based on measurement targets. |
+| `checkmeasurementreadiness "type" ( "currency" )` | Check if measurement invitations can be created for a specific type and currency. |
+| `createinvites count "type" ( "currency" )` | Create measurement invitations for users. |
+| `getactiveinvites` | Get all active measurement invitations across all users. |
+| `getaverageexchangeratewithconfidence "from_currency" "to_currency" ( days )` | Get average exchange rate with confidence information. |
+| `getaveragewaterprice "currency" ( days )` | Get average water price for a currency over a time period. |
+| `getaveragewaterpricewithconfidence "currency" ( days )` | Get average water price with confidence information. |
+| `getdailyaverageexchangerate "o_currency" "date"` | Get daily average exchange rate for an O currency to its corresponding fiat currency. |
+| `getdailyaverages "currency" "start_date" "end_date"` | Get daily averages for a currency in a date range. |
+| `getdailyaveragewaterprice "currency" "date"` | Get daily average water price for a specific currency and date. |
+| `getdailyaveragewithconfidence "currency" ( "date" )` | Get daily average with confidence information. |
+| `getdynamicmeasurementtarget "type" "currency"` | Get dynamic measurement target for a specific type and currency. |
+| `getgaussianrange "type" "currency"` | Get Gaussian acceptance range for a currency. |
+| `getmeasurementgap "type" "currency"` | Get measurement gap for a specific currency and type. |
+| `getmeasurementstatistics` | Get overall measurement system statistics. |
+| `getmeasurementtargetstatistics` | Get measurement target statistics for all currencies. |
+| `getmeasurementvolatility "type" "currency" ( days )` | Get volatility information for measurements. |
+| `monitormeasurementtargets` | Monitor measurement targets for all currencies. |
+| `recalculatecurrencystability ( height )` | No longer available: the currency stability status is recomputed when a block joins the chain, from the measurements of the 7 days that end at the block's time. |
+| `submitexchangeratewithvalidation "from_currency" "to_currency" exchange_rate "source_type" ( "source_url" "location" "image_hash" timestamp )` | Submit exchange rate measurement with automated validation. |
+| `submiturl "url" "type" "currency"` | Submit a URL for automated bot data collection. |
+| `submitwaterpricewithvalidation "currency" price "source_type" ( "source_url" "location" "image_hash" timestamp )` | Submit water price measurement with automated validation. |
+
+## Measurement readiness
+
+| Command | What the node says it does |
+|---|---|
+| `getfullyreadycurrencies` | Get list of O currencies fully ready for all measurements. |
+| `getreadinessstatistics` | Get overall readiness statistics for all O currencies. |
+| `getreadinessstatus "o_currency"` | Get detailed readiness status for an O currency. |
+| `getreadyforexchangerate` | Get list of O currencies ready for exchange rate measurements. |
+| `getreadyforwaterprice` | Get list of O currencies ready for water price measurements. |
+
+## Measurement rewards
+
+| Command | What the node says it does |
+|---|---|
+| `calculatemeasurementrewards ( height )` | Calculate measurement rewards for current block. |
+| `getmeasurementrewardstats` | Get measurement reward statistics. |
+| `getpendingmeasurementrewards` | Get pending measurement rewards. |
+
+## Exchange rates: status
+
+| Command | What the node says it does |
+|---|---|
+| `detectcurrencydisappearance "o_currency" "fiat_currency"` | Detect if a currency is disappearing based on progressive decrease in measurements. |
+| `getexchangeratestatistics` | Get exchange rate initialization statistics. |
+| `getexchangeratestatus "o_currency" "fiat_currency"` | Get exchange rate status for a specific O currency and fiat currency pair. |
+| `getmeasurementtrend "o_currency" "fiat_currency"` | Get measurement trend for a currency pair. |
+| `getminimummeasurementsthreshold` | Get the minimum number of measurements required before switching from theoretical to measured exchange rates. |
+
+## Currency exchange
+
+| Command | What the node says it does |
+|---|---|
+| `estimateexchange "from_currency" "to_currency" amount` | Estimate the result of a currency exchange without executing it. |
+| `exchangecurrency "from_currency" "to_currency" amount "to_address" ( "memo" )` | Exchange one O fiat currency for another using blockchain-defined rates. |
+| `getcrossocurrencyrate "from_o_currency" "to_o_currency"` | Calculate exchange rate between two O currencies via fiat currency bridge. |
+| `getexchangehistory ( "user_address" days )` | Get exchange history for a user or time range. |
+| `getexchangerate "from_currency" "to_currency"` | Get current exchange rate between two O fiat currencies. |
+| `getexchangestatistics` | Get currency exchange statistics. |
+| `getsupportedpairs` | Get list of supported currency exchange pairs. |
+| `validateexchangerate "from_currency" "to_currency" proposed_rate` | Validate if a proposed exchange rate is within acceptable deviation limits. |
+
+## Stabilization: status
+
+| Command | What the node says it does |
+|---|---|
+| `getstabilitystatus "currency"` | Get stability status for a currency. |
+| `getstabilizationhistory "currency" ( start_height end_height )` | Get stabilization transaction history for a currency. |
+| `getstabilizationstats` | Get overall stabilization mining statistics. |
+| `gettotalcoinscreated "currency"` | Get total stabilization coins created for a currency. |
+| `getunstablecurrencies` | Get list of all unstable currencies. |
+
+## Stabilization: consensus
+
+| Command | What the node says it does |
+|---|---|
+| `getstabilizationcoinstats` | Get stabilization coin database statistics. |
+| `getstabilizationconsensushash "block_hash"` | Get the stabilization consensus hash for a block. |
+| `getstabilizationconsensusstats` | Get stabilization consensus validation statistics. |
+| `getstabilizationintegrationstatus` | Get the current status of stabilization integration. |
+| `validatestabilizationblock "block_hash"` | Validate stabilization transactions in a block. |
+
+## Layer 2 prototype
+
+Only on a node started with `-olayer2prototype=1` (test networks; refused on mainnet). Test credits, no link to Layer 1. See [Layer 2 Prototype](Layer-2-Prototype).
+
+| Command | What the node says it does |
+|---|---|
+| `l2createpaymentrequest "payee" currency amount ( "reference" )` | For a merchant: note that `payee` expects `amount` of `currency`. |
+| `l2getaccount "account"` | State of one Layer 2 account: its nonce (the number its next operation must carry) and what it holds. |
+| `l2getbatch number` | The announcement of a batch this node holds (the maker made it, or a follower re-ran and applied it): the batch bytes with its number, the hash of the batch before it, the root before and the root after. |
+| `l2getoperation "operation_id"` | What became of a submitted operation. |
+| `l2getpaymentrequest "request_id"` | For a merchant: whether a payment request was paid, by which payment, in which batch. |
+| `l2getpending` | The signed operations waiting on this node, in arrival order, as they were submitted. |
+| `l2getstate` | The Layer 2 prototype instance of this node: its id, the number of batches applied and the root of its state. |
+| `l2makebatch` | TEST COMMAND. The node's single batch maker turns the queue, in arrival order, into the next batch and applies it. |
+| `l2receivebatch "announcement"` | On a follower: take the announcement of the next batch (l2getbatch of the batch maker, or of a follower that holds it). |
+| `l2setrates [{"currency":n,"num":n,"den":n},...]` | TEST COMMAND. Give the rate table the following batches carry: for each currency, the value of one smallest unit in a common reference, as num / den. |
+| `l2submit "operation"` | Hand a SIGNED operation to the node, for its next batch. |
 
 ---
 
-## 🔷 **Blockchain Transactions**
-
-### **Overview**
-
-These commands create **blockchain transactions** containing O-specific data. All nodes automatically validate and extract this data, ensuring perfect synchronization.
-
-**Status:** ✅ **Implemented** - All commands operational
-
----
-
-### **User Verification**
-
-```bash
-# Submit user identity verification to blockchain
-bitcoin-cli submituserverificationtx \
-  "user_id" \
-  "identity_provider" \
-  "country_code" \
-  "birth_currency" \
-  "verification_data" \
-  "provider_signature" \
-  [expiration] \
-  [o_pubkey]
-
-# Example: Verify Maria from Mexico via BrightID
-bitcoin-cli submituserverificationtx \
-  "0x1a2b3c..." \
-  "brightid" \
-  "MEX" \
-  "OMXN" \
-  '{"score":95,"connections":50}' \
-  "0xabcd..."
-
-# Returns:
-{
-  "txid": "transaction_hash",
-  "tx_hex": "raw_transaction_hex",
-  "type": "USER_VERIFY",
-  "user_key": "brightid:0x1a2b3c...",
-  "birth_currency": "OMXN",
-  "country": "MEX"
-}
-```
-
-**Critical:** `birth_currency` determines UBI payments forever and cannot be changed!
-
----
-
-### **Water Price Measurement**
-
-```bash
-# Submit water price measurement to blockchain
-bitcoin-cli submitwaterpricetx \
-  "currency_code" \
-  price \
-  "invite_id" \
-  "proof_type" \
-  "proof_data"
-
-# Example: Measure USD water price at $1.50/L
-bitcoin-cli submitwaterpricetx \
-  "USD" \
-  1500000 \
-  "abc123..." \
-  "url" \
-  "https://walmart.com/water/1L-bottle"
-
-# Returns:
-{
-  "txid": "transaction_hash",
-  "tx_hex": "raw_transaction_hex",
-  "type": "WATER_PRICE",
-  "currency": "USD",
-  "price": 1.50,
-  "proof_type": "url"
-}
-```
-
-**Note:** Price is `price * 1,000,000` (6 decimal places)
-
----
-
-### **Exchange Rate Measurement**
-
-```bash
-# Submit exchange rate measurement to blockchain
-bitcoin-cli submitexchangeratetx \
-  "from_currency" \
-  "to_currency" \
-  exchange_rate \
-  "invite_id" \
-  "proof_data"
-
-# Example: Report OUSD trading at $1.50 on exchange
-bitcoin-cli submitexchangeratetx \
-  "OUSD" \
-  "USD" \
-  1500000 \
-  "def456..." \
-  "https://exchange.com/OUSD-USD"
-
-# Returns:
-{
-  "txid": "transaction_hash",
-  "tx_hex": "raw_transaction_hex",
-  "type": "EXCHANGE_RATE",
-  "from_currency": "OUSD",
-  "to_currency": "USD",
-  "rate": 1.50
-}
-```
-
----
-
-### **Measurement Validation**
-
-```bash
-# Submit measurement validation to blockchain
-bitcoin-cli submitvalidationtx \
-  "measurement_id" \
-  "measurement_type" \
-  [validation_result] \
-  [validation_notes]
-
-# Example: Validate a water price measurement
-bitcoin-cli submitvalidationtx \
-  "abc123..." \
-  "water_price" \
-  true \
-  "Verified URL accessible and price correct"
-
-# Returns:
-{
-  "txid": "transaction_hash",
-  "tx_hex": "raw_transaction_hex",
-  "type": "MEASUREMENT_VALIDATION",
-  "measurement_id": "abc123...",
-  "result": true,
-  "measurement_type": "water_price"
-}
-```
-
-**Note:** When ≥3 validators approve, measurement is marked validated
-
----
-
-### **Measurement Invitation**
-
-```bash
-# Submit measurement invitation to blockchain (usually called by system)
-bitcoin-cli submitinvitetx \
-  "invite_id" \
-  "invited_user_pubkey" \
-  "measurement_type" \
-  [currency_code] \
-  expires_at
-
-# Example: Invite user to measure USD water price
-bitcoin-cli submitinvitetx \
-  "abc123..." \
-  "02def456..." \
-  "water_price" \
-  "USD" \
-  1730604800
-
-# Returns:
-{
-  "txid": "transaction_hash",
-  "tx_hex": "raw_transaction_hex",
-  "type": "MEASUREMENT_INVITE",
-  "invite_id": "abc123...",
-  "invited_user": "02def456...",
-  "measurement_type": "water_price",
-  "currency": "USD"
-}
-```
-
----
-
-### **Deprecated Commands** ⚠️
-
-The following commands are deprecated and will return errors:
-
-```bash
-# DEPRECATED: Use submitwaterpricetx instead
-submitwaterprice
-
-# DEPRECATED: Use submitexchangeratetx instead
-submitexchangerate
-
-# DEPRECATED: Use submitvalidationtx instead
-validatemeasurement
-```
-
-These old commands wrote to RAM only (data lost on restart). New commands write to blockchain (permanent, synced).
-
----
-
-## ⚡ **PoW/PoB System**
-
-### **Business Mining Commands**
-```bash
-# Get current business ratio
-bitcoin-cli getbusinessratio
-
-# Get business miner statistics
-bitcoin-cli getbusinessminerstats
-
-# List qualified business miners
-bitcoin-cli listqualifiedbusinessminers
-
-# Get business mining configuration
-bitcoin-cli getbusinessminingconfig
-
-# Update business mining parameters
-bitcoin-cli updatebusinessminingparams <min_volume> <min_transactions> <min_uptime>
-```
-
-### **Mining Statistics**
-```bash
-# Get mining statistics
-bitcoin-cli getminingstats
-
-# Get block statistics
-bitcoin-cli getblockstats
-
-# Get network statistics
-bitcoin-cli getnetworkstats
-```
-
----
-
-## 📊 **Measurement System**
-
-### **Basic Measurement Commands**
-```bash
-# Submit water price measurement
-bitcoin-cli submitwaterprice <currency> <price> <location> <source_url>
-
-# Submit exchange rate measurement
-bitcoin-cli submitexchangerate <o_currency> <fiat_currency> <rate> <location> <source_url>
-
-# Validate measurement
-bitcoin-cli validatemeasurement <measurement_id> <is_valid> <validator_notes>
-
-# Get average water price
-bitcoin-cli getaveragewaterprice <currency> <days>
-
-# Get average exchange rate
-bitcoin-cli getaverageexchangerate <o_currency> <fiat_currency> <days>
-
-# Get measurement statistics
-bitcoin-cli getmeasurementstatistics
-```
-
-### **Advanced Measurement Commands**
-```bash
-# Get average water price with confidence
-bitcoin-cli getaveragewaterpricewithconfidence <currency> <days>
-
-# Get average exchange rate with confidence
-bitcoin-cli getaverageexchangeratewithconfidence <o_currency> <fiat_currency> <days>
-
-# Get daily average with confidence
-bitcoin-cli getdailyaveragewithconfidence <currency> <date>
-
-# Get dynamic measurement target
-bitcoin-cli getdynamicmeasurementtarget <type> <currency>
-
-# Get measurement volatility
-bitcoin-cli getmeasurementvolatility <type> <currency> <days>
-
-# Get measurement target statistics
-bitcoin-cli getmeasurementtargetstatistics
-```
-
-### **Automated Validation Commands**
-```bash
-# Submit water price with validation
-bitcoin-cli submitwaterpricewithvalidation <currency> <price> <source_type> [source_url] [location] [image_hash] [timestamp]
-
-# Submit exchange rate with validation
-bitcoin-cli submitexchangeratewithvalidation <o_currency> <fiat_currency> <rate> <source_type> [source_url] [location] [image_hash] [timestamp]
-
-# Get Gaussian range
-bitcoin-cli getgaussianrange <type> <currency>
-```
-
-### **Automatic Invitation Triggers**
-```bash
-# Check and create invitations automatically
-bitcoin-cli checkandcreateinvitations
-
-# Monitor measurement targets
-bitcoin-cli monitormeasurementtargets
-
-# Get measurement gap
-bitcoin-cli getmeasurementgap <type> <currency>
-```
-
-### **Invitation Management**
-```bash
-# Create measurement invitations
-bitcoin-cli createinvites <currency> <count> [type] [target_measurements]
-
-# Get invitation statistics
-bitcoin-cli getinvitationstatistics
-
-# Get pending invitations
-bitcoin-cli getpendinginvitations
-
-# Get invitation history
-bitcoin-cli getinvitationhistory <currency> <days>
-```
-
----
-
-## 🎯 **Stabilization System**
-
-### **Stabilization Status**
-```bash
-# Get stabilization status
-bitcoin-cli getstabilizationstatus
-
-# Get stabilization history
-bitcoin-cli getstabilizationhistory <days>
-
-# Get stabilization integration status
-bitcoin-cli getstabilizationintegrationstatus
-
-# Get stabilization statistics
-bitcoin-cli getstabilizationstatistics
-```
-
-### **Stabilization Management**
-```bash
-# Trigger stabilization manually
-bitcoin-cli triggerstabilization <currency>
-
-# Get stabilization configuration
-bitcoin-cli getstabilizationconfig
-
-# Update stabilization parameters
-bitcoin-cli updatestabilizationparams <deviation_threshold> <max_recipients> <max_reward>
-```
-
----
-
-## 💱 **Currency Exchange**
-
-### **Exchange Operations**
-```bash
-# Exchange between O currencies
-bitcoin-cli exchangecurrency <from_currency> <to_currency> <amount>
-
-# Get exchange rate
-bitcoin-cli getexchangerate <from_currency> <to_currency>
-
-# Get supported currency pairs
-bitcoin-cli getsupportedpairs
-
-# Get exchange rate history
-bitcoin-cli getexchangeratehistory <from_currency> <to_currency> <days>
-```
-
-### **Exchange Management**
-```bash
-# Get exchange statistics
-bitcoin-cli getexchangestatistics
-
-# Get exchange configuration
-bitcoin-cli getexchangeconfig
-
-# Update exchange parameters
-bitcoin-cli updateexchangeparams <max_deviation> <min_volume> <fee_rate>
-```
-
----
-
-## 📈 **Exchange Rate Management**
-
-### **Exchange Rate Operations**
-```bash
-# Initialize exchange rates
-bitcoin-cli initializeexchangerates
-
-# Get exchange rate status
-bitcoin-cli getexchangeratestatus <o_currency> <fiat_currency>
-
-# Detect currency disappearance
-bitcoin-cli detectcurrencydisappearance <o_currency> <fiat_currency>
-
-# Get measurement trend
-bitcoin-cli getmeasurementtrend <o_currency> <fiat_currency>
-
-# Get exchange rate statistics
-bitcoin-cli getexchangeratestatistics
-```
-
-### **Exchange Rate Configuration**
-```bash
-# Get exchange rate configuration
-bitcoin-cli getexchangerateconfig
-
-# Update exchange rate parameters
-bitcoin-cli updateexchangerateparams <min_measurements> <trend_threshold> <disappearance_threshold>
-```
-
----
-
-## 🚀 **Measurement Readiness**
-
-### **Readiness Status**
-```bash
-# Get readiness status
-bitcoin-cli getreadinessstatus <currency> <type>
-
-# Get readiness statistics
-bitcoin-cli getreadinessstatistics
-
-# Get detailed readiness status
-bitcoin-cli getdetailedreadinessstatus <currency> <type>
-```
-
-### **Readiness Management**
-```bash
-# Update user count
-bitcoin-cli updateusercount <currency> <count>
-
-# Update coin supply
-bitcoin-cli updatecoinsupply <currency> <supply>
-
-# Get readiness configuration
-bitcoin-cli getreadinessconfig
-```
-
----
-
-## 🎁 **Measurement Rewards**
-
-### **Reward Management**
-```bash
-# Get measurement rewards status
-bitcoin-cli getmeasurementrewardsstatus
-
-# Get measurement rewards history
-bitcoin-cli getmeasurementrewardshistory <days>
-
-# Get measurement rewards statistics
-bitcoin-cli getmeasurementrewardsstatistics
-
-# Get pending measurement rewards
-bitcoin-cli getpendingmeasurementrewards
-```
-
-### **Reward Configuration**
-```bash
-# Get measurement rewards configuration
-bitcoin-cli getmeasurementrewardsconfig
-
-# Update measurement rewards parameters
-bitcoin-cli updatemeasurementrewardsparams <initial_reward> <validation_reward> <offline_bonus>
-```
-
----
-
-## 👥 **User Management**
-
-### **User Operations**
-```bash
-# Register user
-bitcoin-cli registeruser <public_key> <country> <currency>
-
-# Get user information
-bitcoin-cli getuserinfo <user_id>
-
-# Update user information
-bitcoin-cli updateuserinfo <user_id> <field> <value>
-
-# Get user statistics
-bitcoin-cli getuserstatistics
-```
-
-### **User Validation**
-```bash
-# Validate user
-bitcoin-cli validateuser <user_id> <is_valid> <validator_notes>
-
-# Get user validation history
-bitcoin-cli getuservalidationhistory <user_id>
-
-# Get pending user validations
-bitcoin-cli getpendinguservalidations
-```
-
----
-
-## 🔧 **Standard Bitcoin Commands**
-
-### **Blockchain Information**
-```bash
-# Get blockchain info
-bitcoin-cli getblockchaininfo
-
-# Get block count
-bitcoin-cli getblockcount
-
-# Get block hash
-bitcoin-cli getblockhash <height>
-
-# Get block
-bitcoin-cli getblock <blockhash>
-```
-
-### **Network Information**
-```bash
-# Get network info
-bitcoin-cli getnetworkinfo
-
-# Get peer info
-bitcoin-cli getpeerinfo
-
-# Get connection count
-bitcoin-cli getconnectioncount
-```
-
-### **Wallet Operations**
-```bash
-# Get wallet info
-bitcoin-cli getwalletinfo
-
-# Get balance
-bitcoin-cli getbalance
-
-# Send transaction
-bitcoin-cli sendtoaddress <address> <amount>
-
-# Get transaction
-bitcoin-cli gettransaction <txid>
-```
-
----
-
-## 📊 **Command Usage Examples**
-
-### **Complete Workflow Example**
-```bash
-# 1. Initialize exchange rates
-bitcoin-cli initializeexchangerates
-
-# 2. Check readiness status
-bitcoin-cli getreadinessstatus "USD" "water"
-
-# 3. Create invitations if ready
-bitcoin-cli createinvites "USD" 10
-
-# 4. Submit measurements
-bitcoin-cli submitwaterpricewithvalidation "USD" 1.50 "user_online" "https://example.com"
-
-# 5. Validate measurements
-bitcoin-cli validatemeasurement <measurement_id> true "Valid measurement"
-
-# 6. Check averages
-bitcoin-cli getaveragewaterpricewithconfidence "USD" 7
-
-# 7. Monitor targets
-bitcoin-cli monitormeasurementtargets
-
-# 8. Check stabilization status
-bitcoin-cli getstabilizationstatus
-```
-
-### **Monitoring and Maintenance**
-```bash
-# Daily monitoring
-bitcoin-cli getmeasurementstatistics
-bitcoin-cli getstabilizationstatus
-bitcoin-cli getexchangeratestatistics
-
-# Weekly analysis
-bitcoin-cli getmeasurementrewardsstatistics
-bitcoin-cli getreadinessstatistics
-bitcoin-cli getexchangeratehistory "OUSD" "USD" 7
-
-# Monthly review
-bitcoin-cli getstabilizationhistory 30
-bitcoin-cli getmeasurementrewardshistory 30
-bitcoin-cli getexchangeratestatistics
-```
-
----
-
-## 🔍 **Command Parameters**
-
-### **Common Parameters**
-- **`<currency>`** - Currency code (e.g., "USD", "EUR", "OUSD", "OEUR")
-- **`<type>`** - Measurement type ("water" or "exchange")
-- **`<days>`** - Number of days to look back (integer)
-- **`<amount>`** - Amount in O coins (decimal, e.g., 100.00)
-- **`<count>`** - Number of items (integer)
-- **`<height>`** - Block height (integer)
-- **`<txid>`** - Transaction ID (hex string)
-
-### **Measurement Types**
-- **`water`** - Water price measurements
-- **`exchange`** - Exchange rate measurements
-
-### **Source Types**
-- **`user_online`** - User provides online data with URL
-- **`user_offline`** - User provides offline data with image and location
-- **`bot_online`** - Bot scrapes online data
-- **`bot_offline`** - Bot processes offline data
-
----
-
-## 📝 **Notes**
-
-- All commands return JSON responses
-- Use `bitcoin-cli help <command>` for detailed help on specific commands
-- Commands are case-sensitive
-- Parameters in `[]` are optional
-- Parameters in `<>` are required
-- All amounts are in O coins with 2 decimal places
-- All timestamps are Unix timestamps
-- All currency codes are uppercase (e.g., "USD", "OUSD")
-
----
-
-**For more detailed information about each system, see [Architecture Overview](Architecture-Overview)**
+*To regenerate this page: start a node, read `help`, then `help <command>` for each O command.*
