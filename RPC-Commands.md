@@ -45,7 +45,7 @@ A command being listed means it is registered, not that what it reports is real.
 | `isbusinessminer "pubkey_hash" ( height )` | Check if a public key qualifies as a business miner. |
 | `listqualifiedbusinessminers ( height )` | List all qualified business miners. |
 | `submitexchangeratetx "from_currency" "to_currency" "exchange_rate" "invite_id" "proof_data" ( "measurer_pubkey" )` | Create an EXCHANGE_RATE blockchain transaction. |
-| `submitinvitetx "invite_id" "invited_user_pubkey" "measurement_type" ( "currency_code" ) "expires_at"` | Create a MEASUREMENT_INVITE blockchain transaction. |
+| `submitinvitetx "invite_id" "invited_user_pubkey" "measurement_type" ( "currency_code" ) "expires_at"` | Create a MEASUREMENT_INVITE blockchain transaction. Since December 2026 every block carries the invitations it draws, in its reward transaction (read them with `getblock <hash> 2`); an invitation sent with this command is still accepted and is to be refused. |
 | `submituserverificationtx "user_id" "identity_provider" "country_code" "birth_currency" "verification_data" "provider_signature" ( expiration "o_pubkey" "timestamp" )` | Create a USER_VERIFY blockchain transaction. |
 | `submitvalidationtx "measurement_id" "measurement_type" ( validation_result "validation_notes" "validator_pubkey" )` | Create a MEASUREMENT_VALIDATION blockchain transaction. |
 | `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data" ( "measurer_pubkey" "container_quantity" "container_unit" )` | Create a WATER_PRICE blockchain transaction. |

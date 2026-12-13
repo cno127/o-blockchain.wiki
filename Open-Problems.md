@@ -58,20 +58,31 @@ Coded since December 2026:
 
 - The pool of eligible users (verified, verification still running at the time
   of the block, active, born in the currency) and a draw seeded from block
-  data, the same on every node (`src/measurement/o_invitation_draw.h`). Nothing
-  in the node calls them yet.
+  data, the same on every node (`src/measurement/o_invitation_draw.h`).
+- Every block carries its invitations as outputs of the miner's reward
+  transaction, drawn from that pool. Every node computes them from the state
+  the block before left and refuses a block that carries others
+  (`src/measurement/o_block_invitations.h`). Invitations go out at every block
+  until the day's number of measurements is reached. The numbers are settings,
+  generous for a test network, not decided amounts: 200 measurements wanted per
+  currency, per kind, per day; one answer expected for two invitations; at most
+  50 invitations per draw and 1,000 per block. Someone who holds an unanswered
+  invitation stays in the draw, with no limit per person.
 - An invitation serves once, and the answer has 24 hours (a link as proof) or
   72 hours (a picture and a place), counted from the block that carried the
   invitation. An invitation is dated by its block, not by what its sender wrote.
 
 Not coded:
 
-- The node never creates an invitation. The older code that would
-  (`src/measurement/measurement_helpers.cpp`, `SelectUsersForCurrency`,
-  `SelectWeightedRandom`) has an empty list of users and a draw that is not
-  seeded; it is to be replaced by the pool and the draw above.
-- Any transaction from anybody that carries an invitation is accepted
-  (`ProcessMeasurementInvite`, `src/consensus/o_tx_validation.cpp`).
+- An invitation carried by an ordinary transaction, from anybody, is still
+  accepted next to the ones the block draws (`ProcessMeasurementInvite`,
+  `src/consensus/o_tx_validation.cpp`). It is to be refused.
+- The share of invitations answered is a fixed setting. The rule decided is
+  that the share measured per currency sizes the sends; that needs an index of
+  the invitations by date.
+- The older invitation code (`src/measurement/measurement_helpers.cpp`,
+  `SelectUsersForCurrency`, `SelectWeightedRandom`) is still there behind hand
+  commands; nothing it makes reaches the chain.
 - The list of measurements to pay is a placeholder that is always empty
   (`GetUnrewardedMeasurements`, `src/consensus/measurement_rewards.cpp`).
 - The counts the rules need (invitations sent, measurements received) are kept

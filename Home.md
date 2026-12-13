@@ -61,8 +61,13 @@ public network, no coin, and the mainnet genesis block is not mined.
   the container, metric or not, and the averages read the price of one liter.
   The record keeps the container in liters too.
 - An invitation to measure serves once and must be answered within 24 hours
-  online or 72 hours offline, counted from the block that carried it. (The
-  node does not create invitations yet: see [Open Problems](Open-Problems).)
+  online or 72 hours offline, counted from the block that carried it.
+- Every block carries the invitations to measure, as outputs of the miner's
+  reward transaction: the people are drawn from the verified users born in
+  each currency, the same on every node, and a block that carries other
+  invitations is refused. (An invitation sent by an ordinary transaction is
+  still accepted too, and nobody is paid for measuring: see
+  [Open Problems](Open-Problems).)
 - The rate between two O currencies is the ratio of their water prices.
 - The identity and measurement databases follow the chain: written when a
   block joins it, undone when the block leaves, untouched by a refused block.

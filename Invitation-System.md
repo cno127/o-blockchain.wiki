@@ -151,7 +151,7 @@ bitcoin-cli getactiveinvites
 - **Early stage:** Higher numbers when building initial dataset
 
 ### Expiration
-> **In the code since December 2026:** an answer has 24 hours (online) or 72 hours (offline) from the block that carried the invitation, and an invitation serves once. The lines below are the 2025 design.
+> **In the code since December 2026:** every block carries the invitations it draws from the eligible users, as outputs of the miner's reward transaction (not as separate transactions); an answer has 24 hours (online) or 72 hours (offline) from the block that carried the invitation, and an invitation serves once. See [Open Problems](Open-Problems), item A. The lines below are the 2025 design.
 
 - **Default:** 7 days from creation
 - **Configurable:** Can be adjusted based on network conditions
