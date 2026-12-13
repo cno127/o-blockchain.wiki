@@ -68,15 +68,15 @@ Coded since December 2026:
   currency, per kind, per day; one answer expected for two invitations; at most
   50 invitations per draw and 1,000 per block. Someone who holds an unanswered
   invitation stays in the draw, with no limit per person.
+- Nobody invites: an invitation carried by an ordinary transaction is not
+  stored and no measurement can use it. The command that built such a
+  transaction (`submitinvitetx`) is removed.
 - An invitation serves once, and the answer has 24 hours (a link as proof) or
   72 hours (a picture and a place), counted from the block that carried the
   invitation. An invitation is dated by its block, not by what its sender wrote.
 
 Not coded:
 
-- An invitation carried by an ordinary transaction, from anybody, is still
-  accepted next to the ones the block draws (`ProcessMeasurementInvite`,
-  `src/consensus/o_tx_validation.cpp`). It is to be refused.
 - The share of invitations answered is a fixed setting. The rule decided is
   that the share measured per currency sizes the sends; that needs an index of
   the invitations by date.

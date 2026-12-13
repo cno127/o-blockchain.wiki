@@ -235,8 +235,7 @@ bitcoin-cli submitexchangeratetx from_currency to_currency rate proof_url invite
 # Submit human validation
 bitcoin-cli submitvalidationtx measurement_id is_valid proof
 
-# Submit measurement invitation (admin/miner)
-bitcoin-cli submitinvitetx invite_id user_pubkey measurement_type currency expiration
+# (2025 design) the command submitinvitetx was removed in December 2026: nobody invites, every block draws its invitations
 ```
 
 ### Query Measurements

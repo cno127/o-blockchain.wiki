@@ -21,7 +21,7 @@ remove it from the list in the same change.
 | Flow tests | `contrib/o-testenv/run_flow_tests.py --build build` | `test/functional/o_flow_known_issues.json` (2 steps) |
 
 CI (`.github/workflows/ci.yml`) runs the build, the unit tests with their gate
-and five O functional tests on every pull request. It does not run the flow
+and six O functional tests on every pull request. It does not run the flow
 tests: they are run by hand before a change to the O flows is merged.
 
 ## Unit tests
@@ -87,6 +87,7 @@ build/test/functional/feature_o_layer2_api.py        # one test, with its log
 | `feature_o_test_identity_provider.py` | 1 | a test network accepts a provider key given at start-up; the main network refuses it | yes |
 | `feature_o_peer_invitations.py` | 1 | an invitation sent by a peer outside a block is ignored | yes |
 | `feature_o_no_status_claim.py` | 1 | the command that answered "fully integrated" whatever the state is gone | yes |
+| `feature_o_nobody_invites.py` | 1 | an invitation carried by an ordinary transaction is mined and not stored; no command builds one | yes |
 | `feature_o_signing_commands.py` | 1 | the four O signing commands sign with the wallet's key | no |
 | `rpc_o_state_commands_removed.py` | 1 | the three commands that wrote monetary state by hand are gone | no |
 | `feature_o_layer2_api.py` | 2 | a wallet pays a merchant on Layer 2, with and without conversion; forged and replayed operations are refused | no |
@@ -105,13 +106,13 @@ contrib/o-testenv/run_flow_tests.py --build build
 ```
 
 It writes `REPORT.md` under `build/o_flow_reports/<time>/`. State on `main`
-(72 steps pass, 2 fail for a listed cause, none is blocked):
+(70 steps pass, 2 fail for a listed cause, none is blocked):
 
 | Test | Nodes | Passes | Fails (listed) | Blocked |
 |---|---:|---:|---:|---:|
 | `feature_o_flow_network` (blocks, restart, split, reorganisation) | 4 | 11 | 0 | 0 |
 | `feature_o_flow_rpc_surface` (which commands exist, their help, their documented result) | 2 | 7 | 1 | 0 |
-| `feature_o_flow_measurement` (verification, invitation, water price, a bottle that is not a liter, an invitation used twice, an invitation drawn by a block, exchange rate, validation) | 2 | 35 | 1 | 0 |
+| `feature_o_flow_measurement` (verification, invitations drawn by the blocks, an invitation sent by a transaction and left aside, water price, a bottle that is not a liter, an invitation used twice, exchange rate, validation) | 2 | 33 | 1 | 0 |
 | `feature_o_flow_stabilization` (rates, stability status, agreement between nodes) | 3 | 11 | 0 | 0 |
 | `feature_o_flow_volume` (600 payments and 60 O transactions) | 3 | 8 | 0 | 0 |
 

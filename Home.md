@@ -65,8 +65,8 @@ public network, no coin, and the mainnet genesis block is not mined.
 - Every block carries the invitations to measure, as outputs of the miner's
   reward transaction: the people are drawn from the verified users born in
   each currency, the same on every node, and a block that carries other
-  invitations is refused. (An invitation sent by an ordinary transaction is
-  still accepted too, and nobody is paid for measuring: see
+  invitations is refused. Nobody else invites: an invitation sent by an
+  ordinary transaction is not accepted. (Nobody is paid for measuring yet: see
   [Open Problems](Open-Problems).)
 - The rate between two O currencies is the ratio of their water prices.
 - The identity and measurement databases follow the chain: written when a

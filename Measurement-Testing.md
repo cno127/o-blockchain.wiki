@@ -77,7 +77,8 @@ EXPIRES_AT=$(($(date +%s) + 86400))
 ADDRESS=$(bitcoin-cli -regtest -rpcwallet=test_wallet getnewaddress)
 PUBKEY=$(bitcoin-cli -regtest -rpcwallet=test_wallet getaddressinfo "$ADDRESS" | grep -o '"pubkey": "[^"]*' | cut -d'"' -f4)
 
-bitcoin-cli -regtest -rpcwallet=test_wallet submitinvitetx "$INVITE_ID" "$PUBKEY" "water_price" "USD" "$EXPIRES_AT"
+# the command submitinvitetx was removed in December 2026: nobody invites, every block draws its invitations.
+# Read the invitation a block drew for the verified user from its reward transaction (getblock <hash> 2).
 
 # Submit multiple measurements with different prices
 bitcoin-cli -regtest -rpcwallet=test_wallet submitwaterpricetx "USD" "1500000" "$INVITE_ID" "url" "https://store1.com/water"

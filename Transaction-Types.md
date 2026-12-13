@@ -231,8 +231,8 @@ bitcoin-cli submitvalidationtx \
 
 **RPC Command:**
 ```bash
-bitcoin-cli submitinvitetx \
-  "invite_id" "user_pubkey" "water_price" "USD" 1730604800
+# the command submitinvitetx was removed in December 2026: nobody invites, every block draws its invitations.
+# The message is carried by the outputs of a block's reward transaction: bitcoin-cli getblock <hash> 2
 ```
 
 ---

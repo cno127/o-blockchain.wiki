@@ -193,7 +193,7 @@ Create a user verification on one node and verify it's queryable on others:
 # Create invite on Node 1
 ./build/bin/bitcoin-cli -regtest -conf=/tmp/o_test/node1/bitcoin.conf \
   -rpcuser=node1 -rpcpassword=node1pass -rpcwallet=wallet1 \
-  submitinvitetx "invite_id" "<pubkey>" "water_price" "USD" 1734900000
+  help   # the command submitinvitetx was removed in December 2026: nobody invites, every block draws its invitations
 
 # Generate block
 ./build/bin/bitcoin-cli -regtest -conf=/tmp/o_test/node1/bitcoin.conf \
