@@ -8,6 +8,7 @@
 - [Testing Guide](Testing-Guide)
 
 ## 🧩 In the code today
+- [Stabilization: what is coded](Stabilization-Implementation)
 - [Layer 2 Prototype](Layer-2-Prototype)
 - [Basic Income: what is coded](Basic-Income-Implementation)
 - [Planetary Restoration: what is coded](Planetary-Restoration-Implementation)

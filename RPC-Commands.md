@@ -1,6 +1,6 @@
 # RPC Commands
 
-*Generated from the node's own help on `main` (December 2026): 79 O commands. The node is the reference:*
+*Generated from the node's own help on `main` (13 December 2026): 78 O commands. The node is the reference:*
 
 ```bash
 build/bin/bitcoin-cli -regtest help                 # every command
@@ -13,14 +13,16 @@ The node also offers the commands inherited from Bitcoin Core (wallet, blocks, n
 
 A command being listed means it is registered, not that what it reports is real. Known cases:
 
-- **No user can be verified** on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)), so the commands that count users, invitations and measurements answer zero or refuse.
-- **`exchangecurrency` always fails**, and `getcrossocurrencyrate` computes from a table of fiat rates written in the source ([#21](https://github.com/cno127/o-blockchain/issues/21)).
-- **No stabilization payment has ever been created** ([#16](https://github.com/cno127/o-blockchain/issues/16)): the stabilization totals are zero.
+- **Users exist only on a test network** started with an identity provider key (`-otestidentityprovider`, see [Installation](Installation)). Without one, the commands that count users, invitations and measurements answer zero or refuse.
+- **`createinvites` and `checkandcreateinvitations` create nothing that reaches the chain**, and the reward commands answer empty lists: the protocol invites nobody and pays no measurement yet ([#16](https://github.com/cno127/o-blockchain/issues/16)).
+- **A measurement submitted is stored without a signature check**, as validated ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- **`exchangecurrency` always fails** ([#21](https://github.com/cno127/o-blockchain/issues/21)). `getcrossocurrencyrate` gives the ratio of two measured water prices; it needs both to be measured.
+- **Stabilization totals are zero** on a node where no currency was unstable for 144 blocks. A mint has been produced in unit tests only.
 - **Amounts**: the unit is 100 per O, but several commands still read or show amounts on the scale inherited from Bitcoin ([#22](https://github.com/cno127/o-blockchain/issues/22)).
-- **A measurement submitted is stored without a signature check** ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- The three measurement commands (`submitwaterpricetx`, `submitexchangeratetx`, `submitvalidationtx`) take the public key to sign with as their last argument. Without it they sign with a new key and the measurement is refused.
 - `recalculatecurrencystability` answers an error: the stability status is recomputed block by block.
-- Seven commands are written in the source and not registered, so the node does not know them: `registeruser`, `getuserstatus`, `listverifiedusers`, `getuserstats`, `submitendorsement`, `doescountryrequirekyc`, `getallowedverificationmethods`.
-- Three commands were removed in December 2026 because they changed monetary state on one node only: `initializeexchangerates`, `updatecoinsupply`, `updateusercount`.
+- Two commands are written in the source and not registered, so the node does not know them: `doescountryrequirekyc`, `getallowedverificationmethods`.
+- Removed in December 2026: `initializeexchangerates`, `updatecoinsupply`, `updateusercount` (they changed monetary state on one node only) and `getstabilizationintegrationstatus` (it answered "fully integrated" whatever the state).
 
 `listocurrencies` is an alias of `listcurrencies`.
 
@@ -41,11 +43,11 @@ A command being listed means it is registered, not that what it reports is real.
 | `getpowpobstats` | Get overall PoW/PoB consensus statistics. |
 | `isbusinessminer "pubkey_hash" ( height )` | Check if a public key qualifies as a business miner. |
 | `listqualifiedbusinessminers ( height )` | List all qualified business miners. |
-| `submitexchangeratetx "from_currency" "to_currency" "exchange_rate" "invite_id" "proof_data"` | Create an EXCHANGE_RATE blockchain transaction. |
+| `submitexchangeratetx "from_currency" "to_currency" "exchange_rate" "invite_id" "proof_data" ( "measurer_pubkey" )` | Create an EXCHANGE_RATE blockchain transaction. |
 | `submitinvitetx "invite_id" "invited_user_pubkey" "measurement_type" ( "currency_code" ) "expires_at"` | Create a MEASUREMENT_INVITE blockchain transaction. |
-| `submituserverificationtx "user_id" "identity_provider" "country_code" "birth_currency" "verification_data" "provider_signature" ( expiration "o_pubkey" )` | Create a USER_VERIFY blockchain transaction. |
-| `submitvalidationtx "measurement_id" "measurement_type" ( validation_result "validation_notes" )` | Create a MEASUREMENT_VALIDATION blockchain transaction. |
-| `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data"` | Create a WATER_PRICE blockchain transaction. |
+| `submituserverificationtx "user_id" "identity_provider" "country_code" "birth_currency" "verification_data" "provider_signature" ( expiration "o_pubkey" "timestamp" )` | Create a USER_VERIFY blockchain transaction. |
+| `submitvalidationtx "measurement_id" "measurement_type" ( validation_result "validation_notes" "validator_pubkey" )` | Create a MEASUREMENT_VALIDATION blockchain transaction. |
+| `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data" ( "measurer_pubkey" )` | Create a WATER_PRICE blockchain transaction. |
 
 ## User verification
 
@@ -115,7 +117,7 @@ A command being listed means it is registered, not that what it reports is real.
 |---|---|
 | `estimateexchange "from_currency" "to_currency" amount` | Estimate the result of a currency exchange without executing it. |
 | `exchangecurrency "from_currency" "to_currency" amount "to_address" ( "memo" )` | Exchange one O fiat currency for another using blockchain-defined rates. |
-| `getcrossocurrencyrate "from_o_currency" "to_o_currency"` | Calculate exchange rate between two O currencies via fiat currency bridge. |
+| `getcrossocurrencyrate "from_o_currency" "to_o_currency"` | Rate between two O currencies: the ratio of their measured water prices (1 from = to_water_price / from_water_price to). |
 | `getexchangehistory ( "user_address" days )` | Get exchange history for a user or time range. |
 | `getexchangerate "from_currency" "to_currency"` | Get current exchange rate between two O fiat currencies. |
 | `getexchangestatistics` | Get currency exchange statistics. |
@@ -139,8 +141,7 @@ A command being listed means it is registered, not that what it reports is real.
 | `getstabilizationcoinstats` | Get stabilization coin database statistics. |
 | `getstabilizationconsensushash "block_hash"` | Get the stabilization consensus hash for a block. |
 | `getstabilizationconsensusstats` | Get stabilization consensus validation statistics. |
-| `getstabilizationintegrationstatus` | Get the current status of stabilization integration. |
-| `validatestabilizationblock "block_hash"` | Validate stabilization transactions in a block. |
+| `validatestabilizationblock "block_hash"` | Read the mint a block carries in its reward transaction and check its form. |
 
 ## Layer 2 prototype
 

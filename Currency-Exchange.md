@@ -3,7 +3,7 @@
 <!-- status-2026-12 -->
 > **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
 >
-> **Against the code today:** `exchangecurrency` always fails, and the cross rate is computed from a table of fiat rates written in the source ([#21](https://github.com/cno127/o-blockchain/issues/21)). Whether an exchange is a swap between two holders or a burn and a mint is not decided. The [Layer 2 prototype](Layer-2-Prototype) has a payment with conversion, as a swap, on test credits.
+> **Against the code today:** `exchangecurrency` always fails ([#21](https://github.com/cno127/o-blockchain/issues/21)). The rate between two O currencies is decided and coded: the ratio of their measured water prices, with no margin and no fiat exchange rate. Whether an exchange is a swap between two holders or a burn and a mint is not decided. The [Layer 2 prototype](Layer-2-Prototype) has a payment with conversion, as a swap, on test credits.
 
 ## 💱 **Exchanging Between O Currencies**
 

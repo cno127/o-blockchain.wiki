@@ -3,7 +3,7 @@
 <!-- status-2026-12 -->
 > **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
 >
-> **Against the code today:** no stabilization payment can be put in a block ([#16](https://github.com/cno127/o-blockchain/issues/16)), so no mint has ever happened in a test. The size of a mint is computed in floating point ([#6](https://github.com/cno127/o-blockchain/issues/6)). The recipients are drawn from a seed of block data, and the stability status of each currency is stored and recomputed block by block.
+> **Against the code today:** see **[Stabilization: what is coded](Stabilization-Implementation)**. Since December 2026 a mint travels on the miner's reward transaction and every node checks it; its amount is the gap (as a percentage) times the volume, with no minimum or maximum per recipient. The figures, formulas and examples below are the 2025 design and differ from that. The volume is still a placeholder ([#8](https://github.com/cno127/o-blockchain/issues/8)), the arithmetic is floating point ([#6](https://github.com/cno127/o-blockchain/issues/6)), and no test with several nodes goes through a mint ([#3](https://github.com/cno127/o-blockchain/issues/3)).
 
 ## 🎯 **Core Concept: Bad Actors Reward Good Actors**
 

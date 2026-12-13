@@ -3,7 +3,7 @@
 <!-- status-2026-12 -->
 > **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
 >
-> **Against the code today:** an O message reaches the chain (signed by the wallet, relayed, mined, read by the other nodes), but the flow stops at its first step: no user can be verified on a test network ([#55](https://github.com/cno127/o-blockchain/issues/55)). A measurement is stored without a signature check and an invitation is never marked as used ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+> **Against the code today:** an O message reaches the chain (signed by the wallet, relayed, mined, read by the other nodes), and since December 2026 the flow walks end to end on a test network that has its own identity provider. What this page describes beyond that is not coded: the protocol invites nobody and pays no measurement ([#16](https://github.com/cno127/o-blockchain/issues/16)), and a measurement is stored without a signature check, as validated, with an invitation that is never marked as used ([#19](https://github.com/cno127/o-blockchain/issues/19)). See [Open Problems](Open-Problems), items A and B.
 
 ## 🔍 **Complete Validation Workflow**
 

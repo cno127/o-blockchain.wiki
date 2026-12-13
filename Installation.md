@@ -50,6 +50,37 @@ build/bin/bitcoin-cli -regtest stop
 To try the [Layer 2 prototype](Layer-2-Prototype), start the node with
 `-olayer2prototype=1`.
 
+## A test network with verified users
+
+A user becomes a verified user when a block carries a verification approved by
+an identity provider. No provider is chosen for the real network. On a test
+network only, the node accepts provider keys given at start-up, and whoever
+runs the test network signs the verifications. A main network node refuses the
+option and stops.
+
+```bash
+# once, by whoever runs the test network (needs the Python package cryptography, 45 or later)
+contrib/o-testenv/o_provider_tool.py newkey --id testnet-operator --out provider.json
+#   prints  -otestidentityprovider=testnet-operator:<key>   to start EVERY node with
+
+# for each user: the user gives a public key of their wallet, the operator approves it
+contrib/o-testenv/o_provider_tool.py approve --key provider.json --user-id alice \
+    --country FRA --currency OEUR --pubkey <the user's public key>
+#   prints the submituserverificationtx command the user runs in their own wallet
+```
+
+To know:
+
+- Every node of one test network needs the same provider list, or the nodes
+  stop agreeing on who is verified.
+- `provider.json` holds the secret, unencrypted. It is test equipment.
+- A verification is larger than what a node relays by default: start the nodes
+  with `-datacarriersize=4000`.
+- The measurement commands take the public key to sign with as their last
+  argument; it must be the key the user is verified with.
+
+More: `contrib/o-testenv/README.md`, section 5.
+
 ## Other platforms
 
 macOS, Windows and the BSDs are not built by this project's CI and are not

@@ -31,8 +31,9 @@ The full economic reasoning lives in the
 
 ## Where the code actually stands (honest version)
 
-*Snapshot of December 2026, branch `main`. Every "works" below is checked by a
-test that runs in CI; every "does not" links to its issue.*
+*Snapshot of 13 December 2026, branch `main`. Every "works" below is checked by
+a test that runs in CI, except the one line that says otherwise; every "does
+not" links to its issue.*
 
 The codebase is a fork of Bitcoin Core (the tree identifies itself as
 development version 29.99); the O-specific code is under `src/consensus/`,
@@ -42,11 +43,25 @@ public network, no coin, and the mainnet genesis block is not mined.
 
 **What works**
 
-- An O message (user verification, water price, exchange rate, validation,
-  invitation) is signed by the wallet, relayed, mined and read by the other
-  nodes.
+- The five O messages (user verification, water price, exchange rate,
+  validation, invitation) have a fixed byte form, written and read back the
+  same, signed in the form the node checks.
+- **A user can be verified on a test network**: the node accepts identity
+  provider keys given at start-up, on test networks only.
+- The measurement flow walks end to end on two nodes: each message is signed
+  by a wallet, relayed, mined and read by the other node, from the
+  verification to the validation. *(Checked by the flow tests, which are run
+  by hand, not by CI.)*
+- **A stabilization mint travels in a block**: its amount is the gap between
+  the theoretical and the measured rate times the volume, it is carried on the
+  miner's reward transaction, and every node refuses a block that carries
+  another mint than the one it computes. See
+  [Stabilization: what is coded](Stabilization-Implementation).
+- The rate between two O currencies is the ratio of their water prices.
 - The identity and measurement databases follow the chain: written when a
   block joins it, undone when the block leaves, untouched by a refused block.
+  A node that cannot store or undo a block's records stops.
+- Dates are judged by the time of the block, never by a node's clock.
 - Network-agreed draws (stabilization recipients, endorsers) are seeded from
   block data.
 - The stability status of each currency is stored and recomputed block by
@@ -61,23 +76,23 @@ public network, no coin, and the mainnet genesis block is not mined.
 - CI is green on `main`, meaning: no test fails outside a tracked list of known
   failures. See the [Testing Guide](Testing-Guide).
 
-**What does not work** (the first two stop the whole flow)
+**What does not work** (the first two keep the measurement loop from running)
 
-- **No user can be verified.** A verification needs an identity provider's
-  signature and no provider exists on a test network
-  ([#55](https://github.com/cno127/o-blockchain/issues/55)); who the real
-  providers are is not decided. Invitations, measurements and validations are
-  refused after that point.
-- **No stabilization payment can be put in a block**
-  ([#16](https://github.com/cno127/o-blockchain/issues/16)). No mint has ever
-  happened in a test.
-- A measurement is stored without checking its signature
-  ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- **Nobody is invited by the protocol and nobody is paid for measuring**
+  ([#16](https://github.com/cno127/o-blockchain/issues/16)). The rules are
+  decided; the code accepts an invitation from anybody, creates none itself,
+  and pays no measurement.
+- **A measurement is accepted without being checked**
+  ([#19](https://github.com/cno127/o-blockchain/issues/19)): no signature
+  check, stored as validated at once, a validator's yes or no is never read.
+- The volume a mint is sized with is a placeholder, the same for every
+  currency, because every Layer 1 amount is still a single-currency amount
+  ([#8](https://github.com/cno127/o-blockchain/issues/8)).
 - The size of a mint is computed in floating point
   ([#6](https://github.com/cno127/o-blockchain/issues/6)).
-- The multi-currency output type exists but every Layer 1 amount is still a
-  single-currency amount
-  ([#8](https://github.com/cno127/o-blockchain/issues/8)).
+- A mint is tested on one node only; no test with several nodes goes through
+  one ([#3](https://github.com/cno127/o-blockchain/issues/3)).
+- Who the real identity providers are is not decided.
 - The Layer 2 prototype has no link to Layer 1, no proof of its state and no
   data-availability rule.
 
@@ -121,6 +136,7 @@ repo. Break the assumptions. Write a failing test. Propose a better rule.
 - [RPC Commands](RPC-Commands) — generated from the node's own help
 
 ### What the code holds today
+- [Stabilization: what is coded](Stabilization-Implementation)
 - [Layer 2 Prototype](Layer-2-Prototype)
 - [Basic Income: what is coded](Basic-Income-Implementation)
 - [Planetary Restoration: what is coded](Planetary-Restoration-Implementation)
@@ -156,7 +172,9 @@ at its top how it stands against the code.*
 | Consensus | PoW (hybrid PoW/PoB explored) | |
 | O-currencies | 142 | one per national currency + O_ONLY |
 | Money unit | 100 units per O | two decimal places, in every O currency (decided December 2026) |
-| Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation |
+| Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation; the targets are figures in the code, not decided |
+| A currency is unstable | past 5% for 144 blocks | decided "for now" (December 2026) |
+| Amount of a mint | gap (as a percentage) × volume | no limit but the size of the number; see [Stabilization: what is coded](Stabilization-Implementation) |
 | Retail throughput | **not an L1 goal** | a shared multi-currency Layer 2; a prototype exists, nothing is measured |
 
 No marketing TPS. No claim that a prototype already carries the world.
@@ -174,4 +192,4 @@ something real to measure.
 *O International is a nonprofit (association loi 1901). Code is MIT-licensed.
 Nothing here is for sale.*
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13

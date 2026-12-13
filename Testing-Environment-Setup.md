@@ -110,7 +110,7 @@ python3 test_o_setup_helper.py test-stability
 ./build/bin/bitcoin-cli -regtest getstabilizationstats
 
 # Check integration status
-./build/bin/bitcoin-cli -regtest getstabilizationintegrationstatus
+./build/bin/bitcoin-cli -regtest getstabilitystatus   # (the command first written here was removed in December 2026)
 
 # Check consensus statistics
 ./build/bin/bitcoin-cli -regtest getstabilizationconsensusstats

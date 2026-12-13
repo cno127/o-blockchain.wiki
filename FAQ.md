@@ -100,7 +100,7 @@ See [Measurement System Overview](Measurement-System-Overview) for details.
 
 ### What prevents Sybil attacks?
 
-The design is proof of personhood: one person, one identity. Several verification methods are accepted (government ID, video call, document review, biometrics, third-party providers such as BrightID), and an identity provider signs each verification. **No provider is chosen yet, and on a test network none exists** ([#55](https://github.com/cno127/o-blockchain/issues/55)): today no user can be verified.
+The design is proof of personhood: one person, one identity. Several verification methods are accepted (government ID, video call, document review, biometrics, third-party providers such as BrightID), and an identity provider signs each verification. **No provider is chosen yet for a real network.** On a test network, whoever runs it gives the nodes a provider key at start-up and signs the verifications (see [Installation](Installation)).
 
 ### Is my privacy protected?
 

@@ -10,10 +10,10 @@ Tracking issue: [#48](https://github.com/cno127/o-blockchain/issues/48).*
 > **No basic income is paid by this code.** The rules are written as tested
 > arithmetic in `src/o_basic_income/`. The library is linked into the unit
 > tests only: no node code calls it and no coin is created. Paying it needs
-> two things that do not work yet: a way to put the protocol's own payments in
-> a block ([#16](https://github.com/cno127/o-blockchain/issues/16)) and a
-> working proof of personhood
-> ([#55](https://github.com/cno127/o-blockchain/issues/55)).
+> a decision on who the real identity providers are (a test network has its
+> own since December 2026) and node code that does not exist. The carriage a
+> stabilization mint uses, extra outputs on the miner's reward transaction,
+> could serve.
 
 ## The loop of the article, as functions
 
