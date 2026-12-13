@@ -19,6 +19,7 @@ A command being listed means it is registered, not that what it reports is real.
 - **`exchangecurrency` always fails** ([#21](https://github.com/cno127/o-blockchain/issues/21)). `getcrossocurrencyrate` gives the ratio of two measured water prices; it needs both to be measured.
 - **Stabilization totals are zero** on a node where no currency was unstable for 144 blocks. A mint has been produced in unit tests only.
 - **Amounts**: the unit is 100 per O, but several commands still read or show amounts on the scale inherited from Bitcoin ([#22](https://github.com/cno127/o-blockchain/issues/22)).
+- `submitwaterpricetx` takes the price paid and the container it was paid for (`container_quantity`, `container_unit`; one liter when not given). It accepts one container of 0.9 to 1.1 liters and answers the price per liter. A fluid ounce, pint, quart or gallon must name its system (`US fl oz`, `UK fl oz`): the two are not the same size.
 - The three measurement commands (`submitwaterpricetx`, `submitexchangeratetx`, `submitvalidationtx`) take the public key to sign with as their last argument. Without it they sign with a new key and the measurement is refused.
 - `recalculatecurrencystability` answers an error: the stability status is recomputed block by block.
 - Two commands are written in the source and not registered, so the node does not know them: `doescountryrequirekyc`, `getallowedverificationmethods`.
@@ -47,7 +48,7 @@ A command being listed means it is registered, not that what it reports is real.
 | `submitinvitetx "invite_id" "invited_user_pubkey" "measurement_type" ( "currency_code" ) "expires_at"` | Create a MEASUREMENT_INVITE blockchain transaction. |
 | `submituserverificationtx "user_id" "identity_provider" "country_code" "birth_currency" "verification_data" "provider_signature" ( expiration "o_pubkey" "timestamp" )` | Create a USER_VERIFY blockchain transaction. |
 | `submitvalidationtx "measurement_id" "measurement_type" ( validation_result "validation_notes" "validator_pubkey" )` | Create a MEASUREMENT_VALIDATION blockchain transaction. |
-| `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data" ( "measurer_pubkey" )` | Create a WATER_PRICE blockchain transaction. |
+| `submitwaterpricetx "currency_code" "price" "invite_id" "proof_type" "proof_data" ( "measurer_pubkey" "container_quantity" "container_unit" )` | Create a WATER_PRICE blockchain transaction. |
 
 ## User verification
 

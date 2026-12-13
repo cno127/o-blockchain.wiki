@@ -2,6 +2,8 @@
 
 <!-- status-2026-12 -->
 > **Design page, written in 2025.** It describes the intended design and has not been re-checked line by line against the code. Commands, file names and figures on it may no longer exist. Where it disagrees with [Home](Home) or [Open Problems](Open-Problems), those are right.
+>
+> **Against the code today:** coded in December 2026, differently from this page. A water price is measured on **one container of 0.9 to 1.1 liters** and brought to the price of one liter. The range is there to cover the usual bottle where sizes are not metric (a US quart, 32 or 33.8 US fluid ounces, 35.2 imperial fluid ounces). The US and the imperial fluid ounce, pint, quart and gallon are separate units and none is a default: a size given as "fl oz" alone is refused. The arithmetic is in whole numbers from the exact legal sizes, rounded down (`src/primitives/o_container.h`). The price limits and the country defaults described below do not exist.
 
 ## 🎯 **Purpose: Standardize Water Prices to 1 Liter**
 

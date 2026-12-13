@@ -16,7 +16,7 @@ remove it from the list in the same change.
 
 | Level | Command | Known-failure list |
 |---|---|---|
-| Unit tests | `ctest --test-dir build` then the gate below | `ci/known_failing_unit_tests.txt` (49 of 166 test programs) |
+| Unit tests | `ctest --test-dir build` then the gate below | `ci/known_failing_unit_tests.txt` (49 of 167 test programs) |
 | Functional tests | `build/test/functional/test_runner.py <test>.py` | none: the O tests must pass |
 | Flow tests | `contrib/o-testenv/run_flow_tests.py --build build` | `test/functional/o_flow_known_issues.json` (2 steps) |
 
@@ -59,6 +59,7 @@ The O suites on `main`:
 | `o_mint_amount_tests` | the amount of a mint: formula, threshold, split, a coin counted once per block | passes |
 | `o_coinbase_mint_tests` | a mint carried in the reward transaction on a test chain: accepted, refused when altered, undone, redone | passes |
 | `o_cross_rate_tests` | the rate between two O currencies from their water prices | passes |
+| `o_container_tests` | the price of one liter from the price paid, for metric and non-metric containers; which containers are accepted | passes |
 | `o_reward_credit_tests` | a wallet credited by a reward transaction that carries a large mint | passes |
 | `o_measurement_db_tests` | the measurement database and its index by currency and time | passes |
 | `o_layer2_tests` | the Layer 2 payment state: replay, signatures, conversion, batches | passes |
@@ -102,13 +103,13 @@ contrib/o-testenv/run_flow_tests.py --build build
 ```
 
 It writes `REPORT.md` under `build/o_flow_reports/<time>/`. State on `main`
-(69 steps pass, 2 fail for a listed cause, none is blocked):
+(70 steps pass, 2 fail for a listed cause, none is blocked):
 
 | Test | Nodes | Passes | Fails (listed) | Blocked |
 |---|---:|---:|---:|---:|
 | `feature_o_flow_network` (blocks, restart, split, reorganisation) | 4 | 11 | 0 | 0 |
 | `feature_o_flow_rpc_surface` (which commands exist, their help, their documented result) | 2 | 7 | 1 | 0 |
-| `feature_o_flow_measurement` (verification, invitation, water price, exchange rate, validation) | 2 | 32 | 1 | 0 |
+| `feature_o_flow_measurement` (verification, invitation, water price, a bottle that is not a liter, exchange rate, validation) | 2 | 33 | 1 | 0 |
 | `feature_o_flow_stabilization` (rates, stability status, agreement between nodes) | 3 | 11 | 0 | 0 |
 | `feature_o_flow_volume` (600 payments and 60 O transactions) | 3 | 8 | 0 | 0 |
 

@@ -57,6 +57,8 @@ public network, no coin, and the mainnet genesis block is not mined.
   miner's reward transaction, and every node refuses a block that carries
   another mint than the one it computes. See
   [Stabilization: what is coded](Stabilization-Implementation).
+- A water price is a price per liter whatever the bottle: the message carries
+  the container, metric or not, and the averages read the price of one liter.
 - The rate between two O currencies is the ratio of their water prices.
 - The identity and measurement databases follow the chain: written when a
   block joins it, undone when the block leaves, untouched by a refused block.
@@ -172,6 +174,7 @@ at its top how it stands against the code.*
 | Consensus | PoW (hybrid PoW/PoB explored) | |
 | O-currencies | 142 | one per national currency + O_ONLY |
 | Money unit | 100 units per O | two decimal places, in every O currency (decided December 2026) |
+| Water measured | one container of 0.9 to 1.1 liters, brought to one liter | decided December 2026; US and imperial units are separate |
 | Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation; the targets are figures in the code, not decided |
 | A currency is unstable | past 5% for 144 blocks | decided "for now" (December 2026) |
 | Amount of a mint | gap (as a percentage) × volume | no limit but the size of the number; see [Stabilization: what is coded](Stabilization-Implementation) |

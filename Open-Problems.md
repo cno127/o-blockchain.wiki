@@ -34,6 +34,13 @@ Two things stopped the whole flow at the start of the month. Both are done:
 With them, the measurement flow walks end to end on two nodes: verification,
 invitation, water price, exchange rate, validation.
 
+Also done: **a water price is a price per liter, whatever the bottle.** The
+signed message carries the container (a quantity and a unit; the US and the
+imperial fluid ounce, pint, quart and gallon are separate units), the node
+works out the price of one liter in whole numbers, and the averages read that.
+Decided: only one container of 0.9 to 1.1 liters is a measurement, which
+covers the usual bottle where sizes are not metric.
+
 ## The two things between the code and a working measurement loop
 
 ### A. Nobody is invited by the protocol, and nobody is paid for measuring
@@ -219,8 +226,8 @@ with an honest uncertainty band, and let later direct samples challenge it.
 
 ### 15. Smaller measurement faults, known and not fixed
 
-- The water price average reads the price of the container, not the price per
-  liter.
+- The daily average behind the hand command `calculatedailyaverages` looks
+  water prices up under the O currency code, and has no test.
 - A user verification is larger than what a node relays by default (its
   approval is a 2,490-byte signature): test networks start their nodes with
   `-datacarriersize=4000`.
