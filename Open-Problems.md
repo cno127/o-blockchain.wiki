@@ -91,15 +91,25 @@ Not coded:
 The amounts (50 O for a measurement, 10 O and 80 O for a validation in the
 code today) are not decided.
 
-### B. A measurement is accepted without being checked
+### B. A measurement counts without being validated
 *Issue [#19](https://github.com/cno127/o-blockchain/issues/19) — ready*
 
-`src/consensus/o_tx_validation.cpp` still carries `TODO: Validate signature`
-on the water-price, exchange-rate and validation paths. A measurement is
-stored as validated, with full confidence, the moment it reaches a block. A
-validator's yes or no is never read. (An invitation serves once since December
-2026. The two signatures of a user verification, the user's and the
-provider's, are checked.)
+A measurement is stored as validated, with full confidence, the moment it
+reaches a block. A validator's yes or no is never read, and a validator is not
+chosen: any verified user can validate. The validation rule is not decided.
+
+Coded since December 2026:
+
+- A water price, an exchange rate and a validation are refused unless they are
+  signed by the key they name (the measurer, the validator), over every field
+  of the message (`src/consensus/o_tx_validation.cpp`). Before, the signature
+  was carried and never checked, and since every invitation travels in the
+  open in its block, anybody could answer anybody's invitation.
+- An invitation serves once.
+
+Not coded, from the review of 13 December 2026: a measurement keeps the date
+its sender wrote (decided: the time of the block that stores it), and a
+reported exchange rate has no ceiling and is not compared with the average.
 
 ---
 

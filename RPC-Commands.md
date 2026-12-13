@@ -14,8 +14,8 @@ The node also offers the commands inherited from Bitcoin Core (wallet, blocks, n
 A command being listed means it is registered, not that what it reports is real. Known cases:
 
 - **Users exist only on a test network** started with an identity provider key (`-otestidentityprovider`, see [Installation](Installation)). Without one, the commands that count users, invitations and measurements answer zero or refuse.
-- **`createinvites` and `checkandcreateinvitations` create nothing that reaches the chain**, and the reward commands answer empty lists: the protocol invites nobody and pays no measurement yet ([#16](https://github.com/cno127/o-blockchain/issues/16)).
-- **A measurement submitted is stored without a signature check**, as validated ([#19](https://github.com/cno127/o-blockchain/issues/19)).
+- **`createinvites` and `checkandcreateinvitations` create nothing that reaches the chain**, and the reward commands answer empty lists: the invitations are drawn by every block, and no measurement is paid yet ([#16](https://github.com/cno127/o-blockchain/issues/16)).
+- **A measurement submitted is stored as validated at once** ([#19](https://github.com/cno127/o-blockchain/issues/19)). It must be signed by the invited user, and a validation by its validator: the submit commands sign with the wallet's key.
 - **`exchangecurrency` always fails** ([#21](https://github.com/cno127/o-blockchain/issues/21)). `getcrossocurrencyrate` gives the ratio of two measured water prices; it needs both to be measured.
 - **Stabilization totals are zero** on a node where no currency was unstable for 144 blocks. A mint has been produced in unit tests only.
 - **Amounts**: the unit is 100 per O, but several commands still read or show amounts on the scale inherited from Bitcoin ([#22](https://github.com/cno127/o-blockchain/issues/22)).

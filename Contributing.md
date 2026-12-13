@@ -14,7 +14,7 @@ not just C++.
    missing, with file/line pointers.
 2. Pick something that matches your skills:
    - **C++ / consensus** → P0 items (a test identity provider, carriage of the
-     protocol's own payments, measurement signatures, fixed-point math)
+     protocol's own payments, the validation of a measurement, fixed-point math)
    - **Distributed systems / L2** → the [Layer 2 prototype](Layer-2-Prototype)
      and what it lacks (P3)
    - **Testing** → shorten the list of known failing tests, conservation tests,

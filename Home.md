@@ -89,13 +89,14 @@ public network, no coin, and the mainnet genesis block is not mined.
 
 **What does not work** (the first two keep the measurement loop from running)
 
-- **Nobody is invited by the protocol and nobody is paid for measuring**
-  ([#16](https://github.com/cno127/o-blockchain/issues/16)). The rules are
-  decided; the code accepts an invitation from anybody, creates none itself,
-  and pays no measurement.
-- **A measurement is accepted without being checked**
-  ([#19](https://github.com/cno127/o-blockchain/issues/19)): no signature
-  check, stored as validated at once, a validator's yes or no is never read.
+- **Nobody is paid for measuring**
+  ([#16](https://github.com/cno127/o-blockchain/issues/16)). Every block
+  draws its invitations and nobody else invites; the number sent is a fixed
+  setting, and the code pays no measurement.
+- **A measurement counts without being validated**
+  ([#19](https://github.com/cno127/o-blockchain/issues/19)): it is stored
+  as validated at once and a validator's yes or no is never read. Its
+  signature is checked since December 2026: it must be the invited user's.
 - The volume a mint is sized with is a placeholder, the same for every
   currency, because every Layer 1 amount is still a single-currency amount
   ([#8](https://github.com/cno127/o-blockchain/issues/8)).
