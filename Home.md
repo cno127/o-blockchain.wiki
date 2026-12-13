@@ -59,6 +59,10 @@ public network, no coin, and the mainnet genesis block is not mined.
   [Stabilization: what is coded](Stabilization-Implementation).
 - A water price is a price per liter whatever the bottle: the message carries
   the container, metric or not, and the averages read the price of one liter.
+  The record keeps the container in liters too.
+- An invitation to measure serves once and must be answered within 24 hours
+  online or 72 hours offline, counted from the block that carried it. (The
+  node does not create invitations yet: see [Open Problems](Open-Problems).)
 - The rate between two O currencies is the ratio of their water prices.
 - The identity and measurement databases follow the chain: written when a
   block joins it, undone when the block leaves, untouched by a refused block.

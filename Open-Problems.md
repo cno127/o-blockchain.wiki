@@ -51,13 +51,25 @@ drawn at random from the pool of eligible users; the number sent follows a
 target per currency and the measured rate of invitations to measurements; a
 measurement is paid once validated; one "no" from a validator discards it;
 validators are paid, less than the measurer; the answer time is 24 hours online
-and 72 hours offline.
+and 72 hours offline; someone who holds an unanswered invitation stays in the
+draw.
 
-None of it is coded:
+Coded since December 2026:
 
-- The node never creates an invitation. The list of eligible users is empty
-  and the draw is not seeded (`src/measurement/measurement_helpers.cpp`,
-  `SelectUsersForCurrency`, `SelectWeightedRandom`).
+- The pool of eligible users (verified, verification still running at the time
+  of the block, active, born in the currency) and a draw seeded from block
+  data, the same on every node (`src/measurement/o_invitation_draw.h`). Nothing
+  in the node calls them yet.
+- An invitation serves once, and the answer has 24 hours (a link as proof) or
+  72 hours (a picture and a place), counted from the block that carried the
+  invitation. An invitation is dated by its block, not by what its sender wrote.
+
+Not coded:
+
+- The node never creates an invitation. The older code that would
+  (`src/measurement/measurement_helpers.cpp`, `SelectUsersForCurrency`,
+  `SelectWeightedRandom`) has an empty list of users and a draw that is not
+  seeded; it is to be replaced by the pool and the draw above.
 - Any transaction from anybody that carries an invitation is accepted
   (`ProcessMeasurementInvite`, `src/consensus/o_tx_validation.cpp`).
 - The list of measurements to pay is a placeholder that is always empty
@@ -74,9 +86,9 @@ code today) are not decided.
 `src/consensus/o_tx_validation.cpp` still carries `TODO: Validate signature`
 on the water-price, exchange-rate and validation paths. A measurement is
 stored as validated, with full confidence, the moment it reaches a block. A
-validator's yes or no is never read. An invitation is never marked used, so it
-can carry several measurements. (The two signatures of a user verification,
-the user's and the provider's, are checked.)
+validator's yes or no is never read. (An invitation serves once since December
+2026. The two signatures of a user verification, the user's and the
+provider's, are checked.)
 
 ---
 
