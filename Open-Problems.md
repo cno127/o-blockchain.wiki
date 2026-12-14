@@ -312,6 +312,32 @@ items pass adversarial multi-node tests.**
 
 ---
 
+## What a block costs as the network grows
+
+From the review of 14 December 2026, read in the code, not measured. None of
+it is felt with a few users.
+
+Done in December 2026:
+
+- The journal of a block is stored once, not once per record.
+- The table of users is read once and kept until a user changes. It was read
+  several times per block, and once more per stable currency for a mint.
+
+Not done:
+
+- Each record of a block (an invitation, a measurement, the status of a
+  currency) is still written, and confirmed by the disk, on its own.
+- Every block recomputes the 7-day averages of every currency from the full
+  records, whether or not the currency received a measurement.
+- Nothing removes an old invitation, its index keys, or the journal of an old
+  block. Every node would have to remove the same things at the same block.
+- One log line is written per invitation and per measurement.
+- When a currency is unstable, a mint copies the keys of every user of every
+  stable currency, for each unstable currency.
+- The whole table of users is held in memory.
+
+---
+
 ## P4 — Testing and tooling (good entry points)
 
 *Issue [#24](https://github.com/cno127/o-blockchain/issues/24) — good first issue*
