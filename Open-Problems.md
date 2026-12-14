@@ -175,8 +175,21 @@ a block that is only being checked write nothing. If a block's records cannot
 be stored or put back, the node stops instead of going on with databases that
 no longer match its chain (test `o_state_on_accept_tests`).
 
-Left: when a disk fails in the middle of an undo, the journal is kept, and
-nothing finishes the undo at the next start.
+Since December 2026 the journal of a block is stored once, before the block's
+records are written, instead of once per record; and a journal that is stored
+and cannot be read stops the node instead of counting as "no journal".
+
+Left:
+
+- When a disk fails in the middle of an undo, the journal is kept, and nothing
+  finishes the undo at the next start.
+- Each record is still written, and confirmed by the disk, on its own.
+- A journal above 32 MiB cannot be read back (the node stops). A proof is at
+  most 500 bytes, so it takes a very large block to reach that size.
+- After an unclean stop, blocks are applied a second time on databases that
+  already hold later blocks. Whether that can leave two nodes with different
+  records is not established (review of 13 December 2026).
+- Nothing removes the journal of an old block, or an old invitation.
 
 ### 6. Money unit — decided, audit to do
 *Issue [#22](https://github.com/cno127/o-blockchain/issues/22) — ready*
