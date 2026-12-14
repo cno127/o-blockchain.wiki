@@ -112,6 +112,9 @@ Coded since December 2026:
   characters (`src/primitives/o_transactions.h`). The sizes are settings of
   the code, not decided rules.
 - A stored rate is read back as it was written (it was cut, not rounded).
+- An exchange rate invitation for a currency covers one pair, in one order:
+  the O currency into its fiat currency ("OUSD" into "USD"). A rate of another
+  pair is not stored and does not use the invitation.
 
 Not coded, from the review of 13 December 2026: a measurement keeps the date
 its sender wrote (decided: the time of the block that stores it), and a
