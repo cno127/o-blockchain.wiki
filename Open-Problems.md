@@ -106,10 +106,16 @@ Coded since December 2026:
   was carried and never checked, and since every invitation travels in the
   open in its block, anybody could answer anybody's invitation.
 - An invitation serves once.
+- A reported exchange rate is at most one billion fiat units for one O, the
+  ceiling of a water price. A proof and the notes of a validation are at most
+  500 bytes, and the currency codes of an exchange rate have 3 to 5
+  characters (`src/primitives/o_transactions.h`). The sizes are settings of
+  the code, not decided rules.
+- A stored rate is read back as it was written (it was cut, not rounded).
 
 Not coded, from the review of 13 December 2026: a measurement keeps the date
 its sender wrote (decided: the time of the block that stores it), and a
-reported exchange rate has no ceiling and is not compared with the average.
+reported exchange rate is not compared with the average.
 
 ---
 
