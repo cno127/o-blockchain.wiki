@@ -72,7 +72,8 @@ public network, no coin, and the mainnet genesis block is not mined.
 - The identity and measurement databases follow the chain: written when a
   block joins it, undone when the block leaves, untouched by a refused block.
   A node that cannot store or undo a block's records stops.
-- Dates are judged by the time of the block, never by a node's clock.
+- Dates are judged by the time of the block, never by a node's clock, and a
+  measurement is dated by the block that stores it.
 - Network-agreed draws (stabilization recipients, endorsers) are seeded from
   block data.
 - The stability status of each currency is stored and recomputed block by

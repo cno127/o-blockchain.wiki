@@ -116,9 +116,15 @@ Coded since December 2026:
   the O currency into its fiat currency ("OUSD" into "USD"). A rate of another
   pair is not stored and does not use the invitation.
 
-Not coded, from the review of 13 December 2026: a measurement keeps the date
-its sender wrote (decided: the time of the block that stores it), and a
-reported exchange rate is not compared with the average.
+- A measurement is dated by the block that stores it, not by the date its
+  sender wrote. That date decides which day and which week the measurement
+  counts in.
+- What the node reports (averages, recent measurements) is taken at the later
+  of the node's clock and the time of the last block it applied: a block may
+  be dated ahead of a node's clock.
+
+Not coded, from the review of 13 December 2026: a reported exchange rate is
+not compared with the average.
 
 ---
 
