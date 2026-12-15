@@ -92,8 +92,8 @@ public network, no coin, and the mainnet genesis block is not mined.
 
 - **Nobody is paid for measuring**
   ([#16](https://github.com/cno127/o-blockchain/issues/16)). Every block
-  draws its invitations and nobody else invites; the number sent is a fixed
-  setting, and the code pays no measurement.
+  draws its invitations and nobody else invites; the number sent follows the
+  share of invitations answered, and the code pays no measurement.
 - **A measurement counts without being validated**
   ([#19](https://github.com/cno127/o-blockchain/issues/19)): it is stored
   as validated at once and a validator's yes or no is never read. Its

@@ -63,11 +63,22 @@ Coded since December 2026:
   transaction, drawn from that pool. Every node computes them from the state
   the block before left and refuses a block that carries others
   (`src/measurement/o_block_invitations.h`). Invitations go out at every block
-  until the day's number of measurements is reached. The numbers are settings,
-  generous for a test network, not decided amounts: 200 measurements wanted per
-  currency, per kind, per day; one answer expected for two invitations; at most
-  50 invitations per draw and 1,000 per block. Someone who holds an unanswered
-  invitation stays in the draw, with no limit per person.
+  until the day's number of measurements is reached. Someone who holds an
+  unanswered invitation stays in the draw, with no limit per person.
+- How many a block sends, per currency and per kind of measurement:
+  1. what is missing of the 200 measurements wanted in the last 24 hours;
+  2. divided by the share of invitations answered. That share is measured on
+     invitations whose time to answer is over: those made during the day that
+     ended 72 hours before, and how many of them served. Under 20 of them (and
+     so for the first four days of a chain) one answer for two is assumed. It
+     is never taken above one answer per invitation, nor below one for ten;
+  3. less the invitations still out (not served, made in the last 72 hours);
+  4. at most 50 per draw and 1,000 per block.
+
+  The share follows a change in how people answer three days late. Where
+  nobody answers, a currency has at most 2,000 invitations out for one kind.
+  The 200 a day, the 50 and the 1,000 are settings, generous for a test
+  network, not decided amounts; the floor of one for ten is decided.
 - Nobody invites: an invitation carried by an ordinary transaction is not
   stored and no measurement can use it. The command that built such a
   transaction (`submitinvitetx`) is removed.
@@ -77,9 +88,8 @@ Coded since December 2026:
 
 Not coded:
 
-- The share of invitations answered is a fixed setting. The rule decided is
-  that the share measured per currency sizes the sends; that needs an index of
-  the invitations by date.
+- An invitation that runs out unanswered is never removed from the node's
+  database.
 - The older invitation code (`src/measurement/measurement_helpers.cpp`,
   `SelectUsersForCurrency`, `SelectWeightedRandom`) is still there behind hand
   commands; nothing it makes reaches the chain.
