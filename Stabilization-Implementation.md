@@ -42,7 +42,15 @@ currencies that stayed aligned.
   (`src/consensus/o_block_undo.cpp`). Dates are judged by the block's time,
   never by a node's clock.
 - **When a mint is due.** A currency past the threshold
-  (`STABILITY_THRESHOLD`, `src/consensus/o_stability.h`) for 144 blocks.
+  (`STABILITY_THRESHOLD`, `src/consensus/o_stability.h`) for 24 hours,
+  counted by the time of the blocks (`UNSTABLE_SECONDS`, `IsMintDue`,
+  `src/consensus/stabilization_mining.h`). The record of a currency keeps the
+  time of the block that found it unstable and the time of the last block
+  that checked it; the mint is due when the second is 24 hours after the
+  first. A block checks a currency only when it has enough measurements for
+  a significant average, so time without a check does not count. A currency
+  that was stable in between starts a new wait. It was 144 blocks, whatever
+  time they took, until December 2026.
 - **The amount.** `MintForGap(volume, gap)` in the same file. A coin moved
   several times inside one block counts once.
 - **The recipients.** Drawn with a seed made of block data (previous block

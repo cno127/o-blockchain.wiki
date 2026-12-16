@@ -612,7 +612,7 @@ STABILITY_THRESHOLD = 10%
 
 ### **Time Requirements:**
 ```
-UNSTABLE_TIME_RANGE = 144 blocks (~28.8 minutes at 12s/block)
+24 hours, counted by the time of the blocks (UNSTABLE_SECONDS; it was 144 blocks until December 2026)
 
 Currency must be unstable for full period before triggering
 Prevents temporary fluctuations from causing stabilization
