@@ -49,8 +49,10 @@ covers the usual bottle where sizes are not metric.
 The rules were decided in December 2026: nobody invites; the people asked are
 drawn at random from the pool of eligible users; the number sent follows a
 target per currency and the measured rate of invitations to measurements; a
-measurement is paid once validated; one "no" from a validator discards it;
-validators are paid, less than the measurer; the answer time is 24 hours online
+measurement is paid once validated; validators are drawn and invited like
+measurers, two validations are needed and a third when the two disagree (this
+replaced "one no discards" on 15 December); validators are paid, less than the
+measurer; the answer time is 24 hours online
 and 72 hours offline; someone who holds an unanswered invitation stays in the
 draw.
 
@@ -112,7 +114,14 @@ code today) are not decided.
 
 A measurement is stored as validated, with full confidence, the moment it
 reaches a block. A validator's yes or no is never read, and a validator is not
-chosen: any verified user can validate. The validation rule is not decided.
+chosen: any verified user can validate.
+
+The rule is decided (15 December 2026) and not coded: validators are drawn and
+invited by the block, like measurers; they check the link (online) or the
+picture (offline); two validations are needed, and a third validator is drawn
+when the two disagree; the measurer never validates their own measurement; a
+validator has the same time to answer as a measurer and is replaced when the
+time runs out; a measurement does not count until it has its validations.
 
 Coded since December 2026:
 
