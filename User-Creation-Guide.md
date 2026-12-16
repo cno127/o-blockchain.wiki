@@ -36,7 +36,7 @@ This method creates a blockchain transaction that is stored and synced across al
 - `birth_currency`: Birth currency for UBI ("OUSD", "OEUR", "OMXN") - **IMMUTABLE!**
 - `verification_data`: JSON string with verification data (e.g., '{"score":95}')
 - `provider_signature`: Provider's signature in hex (64 bytes, e.g., "0xabcd...")
-- `expiration`: (Optional) Expiration timestamp, 0 = never expires
+- `expiration`: (Optional) Date the verification ends, as a Unix time. 0 = one year after the time of the verification
 - `o_pubkey`: (Optional) O Blockchain pubkey, defaults to wallet's pubkey
 
 ### Example

@@ -73,7 +73,7 @@ Transaction
   verification_data: "{...JSON...}"  // Provider-specific proof
   provider_sig: [bytes]              // Provider's signature
   timestamp: 1730000000              // Unix timestamp
-  expiration: 1761536000             // Expiration (0 = never)
+  expiration: 1761536000             // Expiration (0 = one year after the timestamp)
   o_pubkey: <CPubKey>                // User's O Blockchain address
   user_sig: [bytes]                  // User's signature
 }
