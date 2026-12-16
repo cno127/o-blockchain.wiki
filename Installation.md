@@ -76,6 +76,10 @@ To know:
 - `provider.json` holds the secret, unencrypted. It is test equipment.
 - A verification is larger than what a node relays by default: start the nodes
   with `-datacarriersize=4000`.
+- Nobody is invited to measure in a currency until 10 people born in it are
+  verified (the minimum pool of a test network; 100 on the main network). On a
+  local regression network the minimum is 1, and `-ominmeasurerpool=<n>`
+  sets another.
 - The measurement commands take the public key to sign with as their last
   argument; it must be the key the user is verified with.
 

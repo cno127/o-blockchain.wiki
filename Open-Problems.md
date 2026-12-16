@@ -65,6 +65,12 @@ Coded since December 2026:
   (`src/measurement/o_block_invitations.h`). Invitations go out at every block
   until the day's number of measurements is reached. Someone who holds an
   unanswered invitation stays in the draw, with no limit per person.
+- A currency is invited only from a minimum number of eligible users: 100 on
+  the main network, 10 on the test networks (decided December 2026). Under
+  it nobody is invited, for the water price or for the exchange rate, so the
+  currency has no measurement and is neither minted nor fined. The pool is
+  counted at every block. On a local regression network the minimum is 1,
+  or what `-ominmeasurerpool=<n>` gives.
 - How many a block sends, per currency and per kind of measurement:
   1. what is missing of the 200 measurements wanted in the last 24 hours;
   2. divided by the share of invitations answered. That share is measured on
