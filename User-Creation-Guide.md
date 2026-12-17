@@ -177,8 +177,19 @@ Users are stored in the **BrightID database** (`brightid_users/`):
 
 ## Notes
 
-1. **Birth Currency is IMMUTABLE**: Once set, the birth currency cannot be changed
-2. **Provider Signature**: For testing, you can use dummy signatures (64 bytes of zeros or random data)
+1. **Birth currency and country are for life**: a later verification that gives others is not
+   accepted (coded December 2026).
+2. **Provider signature**: it is checked. A dummy signature is not accepted; on a test network the
+   operator signs with the key the nodes were started with (see [Installation](Installation)).
+2a. **Renewal and lost key** (coded December 2026):
+   - a verification for an identity that exists is accepted only if the provider dated it later
+     than the one stored;
+   - with the same key it is a renewal, accepted while the verification runs or after its end;
+   - with another key the identity provider links a new key: at most once in 30 days, counted
+     from the block that set the key, the first verification included. The old key stops
+     counting; coins it holds are not recovered;
+   - a key that belongs to another identity is not accepted. Decided and not coded yet: a key an
+     identity has left is never accepted again (today it is free for another identity).
 3. **Identity Provider**: Common providers include:
    - `brightid` - BrightID social graph verification
    - `kyc_usa` - KYC verification for USA

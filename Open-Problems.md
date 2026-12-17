@@ -27,6 +27,11 @@ Two things stopped the whole flow at the start of the month. Both are done:
   accepts identity provider keys given at start-up
   (`-otestidentityprovider`), and a main network node refuses the option
   (issue #55, closed). Who the real providers are is still not decided.
+- **An identity keeps its country and birth currency, and its key can be
+  replaced.** A renewal is accepted while the verification runs; the identity
+  provider links a new key at most once in 30 days and the old key stops
+  counting; a key belongs to one identity; an earlier verification sent again
+  is not accepted. Details in the [User Creation Guide](User-Creation-Guide).
 - **A stabilization mint can be put in a block.** It travels as extra outputs
   on the miner's reward transaction and every node checks it. See
   [Stabilization: what is coded](Stabilization-Implementation).
