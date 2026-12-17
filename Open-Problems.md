@@ -30,8 +30,8 @@ Two things stopped the whole flow at the start of the month. Both are done:
 - **An identity keeps its country and birth currency, and its key can be
   replaced.** A renewal is accepted while the verification runs; the identity
   provider links a new key at most once in 30 days and the old key stops
-  counting; a key belongs to one identity; an earlier verification sent again
-  is not accepted. Details in the [User Creation Guide](User-Creation-Guide).
+  counting; a key belongs to one identity, and a key an identity has left is
+  never accepted again; an earlier verification sent again is not accepted. Details in the [User Creation Guide](User-Creation-Guide).
 - **A stabilization mint can be put in a block.** It travels as extra outputs
   on the miner's reward transaction and every node checks it. See
   [Stabilization: what is coded](Stabilization-Implementation).

@@ -188,8 +188,12 @@ Users are stored in the **BrightID database** (`brightid_users/`):
    - with another key the identity provider links a new key: at most once in 30 days, counted
      from the block that set the key, the first verification included. The old key stops
      counting; coins it holds are not recovered;
-   - a key that belongs to another identity is not accepted. Decided and not coded yet: a key an
-     identity has left is never accepted again (today it is free for another identity).
+   - a key that belongs to another identity is not accepted;
+   - a key an identity has left is never accepted again, for any identity, the one that left
+     it included.
+
+   Decided and not coded yet: a way for the provider to take back a key linked by mistake
+   (today the identity can only move on to a third key, 30 days later).
 3. **Identity Provider**: Common providers include:
    - `brightid` - BrightID social graph verification
    - `kyc_usa` - KYC verification for USA
