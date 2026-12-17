@@ -47,10 +47,19 @@ currencies that stayed aligned.
   `src/consensus/stabilization_mining.h`). The record of a currency keeps the
   time of the block that found it unstable and the time of the last block
   that checked it; the mint is due when the second is 24 hours after the
-  first. A block checks a currency only when it has enough measurements for
-  a significant average, so time without a check does not count. A currency
-  that was stable in between starts a new wait. It was 144 blocks, whatever
-  time they took, until December 2026.
+  first. A currency that was stable in between starts a new wait. It was 144
+  blocks, whatever time they took, until December 2026.
+- **When a currency is judged.** Enough new values trigger the calculation:
+  at least 10 water prices and 10 exchange rates dated in the 24 hours that
+  end at the block (`MIN_NEW_MEASUREMENTS`, `NEW_MEASUREMENTS_SECONDS`). The
+  averages are then taken over the last 7 days, those new values included,
+  and the currency is judged stable or unstable. Without them a currency
+  that was judged becomes neither: nothing is created for it, its users are
+  not among the recipients, its record keeps the last calculated values,
+  and the 24-hour wait starts again when the average comes back (decided 16
+  December 2026). Before, 5 values anywhere in the last 7 days were enough,
+  and an unstable currency no longer measured kept being minted on its last
+  known gap.
 - **The amount.** `MintForGap(volume, gap)` in the same file. A coin moved
   several times inside one block counts once.
 - **The recipients.** Drawn with a seed made of block data (previous block

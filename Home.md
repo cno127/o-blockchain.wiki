@@ -188,6 +188,7 @@ at its top how it stands against the code.*
 | Water measured | one container of 0.9 to 1.1 liters, brought to one liter | decided December 2026; US and imperial units are separate |
 | Measurements | invitation-gated, 50–300/currency/day target | Gaussian-weighted aggregation; the targets are figures in the code, not decided |
 | A currency is unstable | past 5% for 24 hours, counted by the time of the blocks | the 5% decided "for now"; the 24 hours decided (December 2026) |
+| A currency is judged | on 7-day averages, calculated only with 10 new water prices and 10 new exchange rates in the last 24 hours | decided December 2026; without them no reward and no fine |
 | Amount of a mint | gap (as a percentage) × volume | no limit but the size of the number; see [Stabilization: what is coded](Stabilization-Implementation) |
 | Retail throughput | **not an L1 goal** | a shared multi-currency Layer 2; a prototype exists, nothing is measured |
 
