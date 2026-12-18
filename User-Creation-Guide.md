@@ -192,8 +192,11 @@ Users are stored in the **BrightID database** (`brightid_users/`):
    - a key an identity has left is never accepted again, for any identity, the one that left
      it included.
 
-   Decided and not coded yet: a way for the provider to take back a key linked by mistake
-   (today the identity can only move on to a third key, 30 days later).
+   - a key linked by mistake is corrected: after a change of key, the provider may change the
+     key once more within 7 days, counted from the block of the change, without waiting the 30
+     days. One correction for one change; the 30 days are then counted from the correction, and
+     the key linked by mistake is never accepted again. The first verification is not a change
+     of key and has no correction.
 3. **Identity Provider**: Common providers include:
    - `brightid` - BrightID social graph verification
    - `kyc_usa` - KYC verification for USA
